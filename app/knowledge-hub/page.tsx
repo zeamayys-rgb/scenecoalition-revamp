@@ -1,0 +1,8 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ApprovalSlot, PageHero, Shell } from '../components';
+export const metadata:Metadata={title:'Knowledge Hub | SCeNe Coalition',description:'Stories, articles, events and technical notes from nature-based solution work across Southeast Asia.'};
+export default function KnowledgeHub(){return <Shell><main><PageHero title="Learn from the work happening on the ground." intro="Stories, articles, events and technical notes will make field learning useful to frontline organisations, funders and public institutions across the region." image="/images/project-small.jpg" />
+  <section className="hub section"><div className="hub-toolbar"><h2>Knowledge Hub</h2><div role="group" aria-label="Content filters"><button className="active">All</button><button>Stories</button><button>Articles</button><button>Events</button><button>Technical notes</button></div></div><div className="empty-hub"><strong>The publishing structure is ready.</strong><p>The current post export is not available, so the prototype does not invent articles or dates. Once supplied, content will render on the server and can be filtered by type and offer.</p><ApprovalSlot title="Knowledge Hub content export" detail="Provide the CMS export, content owner and publishing cadence. Prioritise one named frontline story for the homepage." /></div></section>
+  <section className="collaborate"><h2>Have knowledge the region can use?</h2><p>Work with SCeNe on a story, technical note or learning event.</p><Link className="button button-light" href="/contact">Talk to us</Link></section>
+  </main></Shell>}
