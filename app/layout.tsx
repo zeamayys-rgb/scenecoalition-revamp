@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'SCeNe Coalition | Nature-based solutions in Southeast Asia',
     description: 'Helping frontline organisations across Southeast Asia design and scale credible nature-based solutions for climate, nature and people.',
-    images: [{ url: '/images/hero-bg.jpg', alt: 'Southeast Asian forest landscape from SCeNe project assets' }],
+    images: [{ url: '/images/asean.png', alt: 'ASEAN regional map from SCeNe project assets' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'SCeNe Coalition | Nature-based solutions in Southeast Asia',
     description: 'Helping frontline organisations across Southeast Asia design and scale credible nature-based solutions for climate, nature and people.',
-    images: ['/images/hero-bg.jpg'],
+    images: ['/images/asean.png'],
   },
 };
 
