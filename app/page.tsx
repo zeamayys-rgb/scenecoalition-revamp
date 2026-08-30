@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ApprovalSlot, AudienceFork, Shell, offers } from './components';
-import RotatingGlobe from './RotatingGlobe';
 import CoalitionRail from './CoalitionRail';
 import ImpactCounters from './ImpactCounters';
-import HeroProjectRadar from './HeroProjectRadar';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 
 const regionalFacts = [['15%', "of the world's tropical forests"],['35%', "of the world's coral reefs"],['650m', 'people living alongside and depending on nature'],['~97%', 'of tropical peatland carbon sinks']];
 const testimonials = [
@@ -31,7 +30,7 @@ const impactFigures = [
 
 export default function Home() {
   return <Shell><main>
-    <section className="hero-home"><div className="hero-image" role="img" aria-label="ASEAN regional map background from the supplied SCeNe project assets" /><HeroProjectRadar /><div className="hero-wash" /><div className="hero-content"><h1>Create real, meaningful benefits for nature, people, and climate</h1><p>We deliver tangible, net-positive impacts to nature, people, and climate across Southeast Asia by supporting frontline organizations in scoping project areas, assessing technical capacity, and showcasing their initiatives to potential investors</p><Link className="button button-light" href="#start-with-what-you-need">Start Making Impact</Link></div><RotatingGlobe /></section>
+    <section className="hero-home"><HeroBackgroundVideo /><div className="hero-wash" /><div className="hero-content"><h1>Create real, meaningful benefits for nature, people, and climate</h1><p>We deliver tangible, net-positive impacts to nature, people, and climate across Southeast Asia by supporting frontline organizations in scoping project areas, assessing technical capacity, and showcasing their initiatives to potential investors</p><Link className="button button-light" href="#start-with-what-you-need">Start Making Impact</Link></div></section>
     <CoalitionRail />
     <AudienceFork />
     <section className="section impact-preview"><div className="section-heading"><h2>Proof will live here, not promises.</h2><p>A snapshot of registered users, supported projects, frontline organisations, countries and landscapes represented across the coalition.</p></div><ImpactCounters figures={impactFigures} /></section>
