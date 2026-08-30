@@ -27,7 +27,7 @@ export default function HeroBackgroundVideo() {
     const syncVisibility = () => {
       if (document.hidden) {
         video.pause();
-      } else if (shouldPlayRef.current) {
+      } else if (shouldPlayRef.current && !video.ended) {
         void video.play().catch(() => setIsPlaying(false));
       }
     };
@@ -59,7 +59,6 @@ export default function HeroBackgroundVideo() {
       ref={videoRef}
       className="hero-video"
       muted
-      loop
       playsInline
       preload="metadata"
       poster="/images/hero-video-poster.jpg"

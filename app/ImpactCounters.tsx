@@ -48,7 +48,7 @@ function AnimatedCounter({ figure, index, active }: { figure: ImpactFigure; inde
 
   const finalValue = formatValue(figure.target, figure.format);
   return <div>
-    <span aria-label={finalValue} data-counter-active={active} style={{ minWidth: `${finalValue.length}ch` }}>{formatValue(value, figure.format)}</span>
+    <span aria-label={finalValue} data-counter-active={active} style={{ minWidth: `min(${finalValue.length}ch, 100%)` }}>{formatValue(value, figure.format)}</span>
     <p>{figure.label}</p>
   </div>;
 }
