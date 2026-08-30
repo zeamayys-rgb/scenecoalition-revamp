@@ -36,3 +36,11 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# typescript build cache
+tsconfig.tsbuildinfo
+
+# design source masters (drone footage, PSD-scale exports, working files).
+# Nothing here is referenced by the build — shipping assets live in public/.
+# Keep originals backed up outside git; they are 85MB and never served.
+/Asset/
