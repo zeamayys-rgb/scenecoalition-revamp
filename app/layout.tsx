@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import ScrollReveal from './ScrollReveal';
+import SmoothScroll from './SmoothScroll';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://scenecoalition.org'),
@@ -29,7 +31,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <noscript>
+          <style>{`.section-heading>*,.gap-intro>*,.facts article,.finance-gap,.offer-list>a,.story-copy>*,.photo-slot,.supporters-copy>*,.supporter-logos li,.fork>div>*,.fork-links a{opacity:1!important;translate:none!important;scale:1!important}`}</style>
+        </noscript>
+      </head>
+      <body>{children}<SmoothScroll /><ScrollReveal /></body>
     </html>
   );
 }

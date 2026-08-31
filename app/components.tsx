@@ -4,9 +4,9 @@ import HeaderNavigation from './HeaderNavigation';
 
 export const offers = [
   { slug: 'tool', name: 'NbS Tool', outcome: 'Understand your area with credible spatial data.', audience: 'Frontline organisations and project teams', detail: 'Assess your area with regional spatial data — baseline and estimated benefits, exportable for project documentation.' },
-  { slug: 'criteria', name: 'NbS Criteria', outcome: 'Build climate, biodiversity and social integrity into the project.', audience: 'Implementers, funders and standards bodies', detail: '| Know the bar: minimum requirements and a progression pathway for high-integrity climate, biodiversity and social outcomes.' },
-  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations with a place to protect', detail: '| Hands-on support to scope, design and launch your project — from pre-feasibility through to carbon sales.' },
-  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: '| A curated showcase of high-integrity, triple-benefit projects — directing market demand and climate finance to where it counts.' },
+  { slug: 'criteria', name: 'NbS Criteria', outcome: 'Build climate, biodiversity and social integrity into the project.', audience: 'Implementers, funders and standards bodies', detail: 'Know the bar: minimum requirements and a progression pathway for high-integrity climate, biodiversity and social outcomes.' },
+  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations with a place to protect', detail: 'Hands-on support to scope, design and launch your project — from pre-feasibility through to carbon sales.' },
+  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects — directing market demand and climate finance to where it counts.' },
 ];
 
 export function Header() {

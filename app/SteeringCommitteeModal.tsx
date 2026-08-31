@@ -27,7 +27,7 @@ export default function SteeringCommitteeModal() {
     }} onClick={(event) => {
       if (event.target === event.currentTarget) dialogRef.current?.close();
     }}>
-      <div className="committee-dialog-shell">
+      <div className="committee-dialog-shell" data-lenis-prevent>
         <header className="committee-dialog-header">
           <div><h2 id="committee-title">Steering Committee</h2><p>Nine leaders from the member organisations guide coalition decisions and shared priorities.</p></div>
           <button className="committee-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Close Steering Committee">×</button>
