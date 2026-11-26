@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ApprovalSlot, AudienceFork, Shell, offers } from './components';
 import CoalitionRail from './CoalitionRail';
 import ImpactCounters from './ImpactCounters';
-import HeroBackgroundVideo from './HeroBackgroundVideo';
+import HeroHome from './HeroHome';
 import HeroProjectRadar from './HeroProjectRadar';
 import CountUpNumber from './CountUpNumber';
 
@@ -32,14 +32,14 @@ const impactFigures = [
 
 export default function Home() {
   return <Shell><main>
-    <section className="hero-home"><HeroBackgroundVideo /><div className="hero-wash" /><div className="hero-content"><h1>Create real, meaningful benefits for nature, people, and climate</h1><p>We deliver tangible, net-positive impacts to nature, people, and climate across Southeast Asia by supporting frontline organizations in scoping project areas, assessing technical capacity, and showcasing their initiatives to potential investors</p><Link className="button button-light" href="#start-with-what-you-need">Start Making Impact</Link></div></section>
+    <HeroHome />
     <CoalitionRail />
     <AudienceFork />
     <section className="section impact-preview"><div className="section-heading"><h2>Proof will live here, not promises.</h2><p>A snapshot of registered users, supported projects, frontline organisations, countries and landscapes represented across the coalition.</p></div><ImpactCounters figures={impactFigures} /></section>
     <section className="gap-section"><HeroProjectRadar /><div className="gap-intro"><h2>Southeast Asia holds an outsized share of the world’s nature and carbon.</h2><p>The people closest to it are already doing the work. The gap is access to the data, documentation and standards that climate finance requires.</p></div><div className="facts">{regionalFacts.map(([n,t],i)=><article key={n}><strong><CountUpNumber value={n} index={i} /></strong><p>{t}</p></article>)}</div><p className="finance-gap">Demand for carbon credits is expected to exceed supply by 635Mt by 2030, representing an estimated $8 to $32 billion funding opportunity.</p></section>
     <section className="section offers"><div className="section-heading"><h2>Four ways to close the gap.</h2><p>Give frontline organisations the data. Define the bar. Help design the project. Put it in front of funders.</p></div><div className="offer-list">{offers.map((o,i)=><Link key={o.slug} href={`/what-we-offer/${o.slug}`}><span className="offer-index">{String(i+1).padStart(2,'0')}</span><div><h3>{o.outcome}</h3><p><span>{o.name} · For {o.audience}</span>{' '}<span className="offer-detail">{o.detail}</span></p></div><span className="arrow" aria-hidden="true">↗</span></Link>)}</div></section>
     <section className="section story-section"><div className="story-copy"><h2>The work needs a name, a place and a human voice.</h2><p>The homepage field story will show one frontline organisation at documentary scale. Until a story and usage-cleared photography are approved, this remains an honest editorial slot.</p><Link className="text-link" href="/knowledge-hub">See the Knowledge Hub</Link></div><ApprovalSlot className="photo-slot" title="Featured field story and photography" detail="Provide a written story plus 4 to 6 attributable images from one project, including location, organisation and people pictured." /></section>
-    <section className="voices"><div className="section-heading"><h2>What partners say.</h2><p>Field leaders on how the NbS Tool strengthens planning, documentation and land management.</p></div><div className="voice-row">{testimonials.map(testimonial=><article key={testimonial.name}><div className="testimonial-image"><Image src={testimonial.image} alt={`${testimonial.name}, ${testimonial.role}`} fill sizes="(max-width: 600px) 82vw, 360px" /></div><blockquote>“{testimonial.quote}”</blockquote><strong>{testimonial.name}</strong><span>{testimonial.role}</span></article>)}</div></section>
+    <section className="voices"><div className="section-heading"><h2>What partners say.</h2><p>Field leaders on how the NbS Tool strengthens planning, documentation and land management.</p></div><div className="voice-row">{testimonials.map(testimonial=><article key={testimonial.name}><div className="testimonial-image"><Image src={testimonial.image} alt={`${testimonial.name}, ${testimonial.role}`} fill sizes="(max-width: 600px) 82vw, (max-width: 900px) 360px, 25vw" /></div><blockquote>“{testimonial.quote}”</blockquote><strong>{testimonial.name}</strong><span>{testimonial.role}</span></article>)}</div></section>
     <section className="supporters"><div className="supporters-copy"><h2>Backed by regional and global partners.</h2><p>Six funders and BCG serve as the coalition’s credibility layer.</p></div><ul className="supporter-logos" aria-label="Funding and advisory partners">{funderLogos.map((logo, index)=><li key={logo.src}><Image src={logo.src} alt={logo.alt} fill sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 18vw" style={{objectFit:'contain'}} className="supporter-logo" priority={index < 3} /></li>)}</ul></section>
     <AudienceFork closing />
   </main></Shell>;

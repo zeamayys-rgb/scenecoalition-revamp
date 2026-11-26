@@ -3,33 +3,36 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
+// x/y are % of public/images/asean.png (1672×941), placed by eye on the image's
+// land. If the map image is swapped, these must be re-placed against the new one.
 const projectLocations = [
-  { id: 'west-sumatra', x: 21, y: 69 },
-  { id: 'mindanao', x: 61, y: 49 },
-  { id: 'kuala-lumpur', x: 27, y: 58 },
-  { id: 'khao-lak', x: 21, y: 43 },
-  { id: 'south-papua', x: 88, y: 79 },
-  { id: 'yangon', x: 20, y: 35 },
-  { id: 'mandalay', x: 20, y: 27 },
-  { id: 'vientiane', x: 27, y: 35 },
-  { id: 'pakse', x: 29, y: 42 },
-  { id: 'phnom-penh', x: 31, y: 46 },
-  { id: 'hanoi', x: 34, y: 28 },
-  { id: 'da-nang', x: 35, y: 39 },
-  { id: 'singapore', x: 30, y: 63 },
-  { id: 'bandar-seri-begawan', x: 43, y: 60 },
-  { id: 'dili', x: 70, y: 88 },
-  { id: 'north-sumatra', x: 17, y: 59 },
-  { id: 'riau', x: 23, y: 64 },
-  { id: 'south-sumatra', x: 25, y: 75 },
-  { id: 'west-java', x: 33, y: 84 },
-  { id: 'central-java', x: 39, y: 87 },
-  { id: 'east-java', x: 45, y: 88 },
+  { id: 'west-sumatra', x: 21.3, y: 75 },
+  { id: 'mindanao', x: 63, y: 49 },
+  { id: 'kuala-lumpur', x: 23.8, y: 64.5 },
+  { id: 'khao-lak', x: 18.8, y: 52 },
+  { id: 'south-papua', x: 88, y: 87 },
+  { id: 'yangon', x: 15, y: 32 },
+  { id: 'mandalay', x: 14, y: 16 },
+  { id: 'vientiane', x: 24, y: 27.5 },
+  { id: 'pakse', x: 29, y: 36 },
+  { id: 'phnom-penh', x: 27.5, y: 45.5 },
+  { id: 'hanoi', x: 29, y: 18.5 },
+  { id: 'da-nang', x: 32, y: 33 },
+  { id: 'singapore', x: 28.6, y: 70 },
+  { id: 'bandar-seri-begawan', x: 43.6, y: 62.4 },
+  { id: 'dili', x: 65, y: 93.8 },
+  { id: 'north-sumatra', x: 18, y: 63 },
+  { id: 'riau', x: 23, y: 71 },
+  { id: 'south-sumatra', x: 27, y: 80 },
+  { id: 'west-java', x: 33, y: 91 },
+  { id: 'central-java', x: 37.7, y: 92.5 },
+  { id: 'east-java', x: 41.5, y: 93.5 },
 ] as const;
 
-type ProjectLocation = (typeof projectLocations)[number];
 
 const POINT_STAGGER = 420;
+// 21 points × 420ms, plus a beat before the map sweeps again.
+const CYCLE_LENGTH = projectLocations.length * POINT_STAGGER + 2600;
 
 function shuffledLocations() {
   const locations = [...projectLocations];
@@ -43,9 +46,17 @@ function shuffledLocations() {
 export default function HeroProjectRadar() {
   const cycleRef = useRef(0);
   const timersRef = useRef<number[]>([]);
+  const layerRef = useRef<HTMLDivElement>(null);
   const [pointPulses, setPointPulses] = useState<Record<string, number>>({});
 
+  /* The sequence used to be driven by 'scene:globe-cycle' / 'scene:globe-reset',
+     dispatched only by RotatingGlobe — which is not mounted anywhere. So it ran
+     once at mount and was already finished by the time anyone scrolled the map
+     into view. It now starts when the section is visible and loops on its own. */
   useEffect(() => {
+    const layer = layerRef.current;
+    if (!layer) return;
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const clearTimers = () => {
@@ -69,24 +80,29 @@ export default function HeroProjectRadar() {
         }, index * POINT_STAGGER);
         timersRef.current.push(timer);
       });
+
+      timersRef.current.push(window.setTimeout(restartSequence, CYCLE_LENGTH));
     };
 
-    restartSequence();
-    window.addEventListener('scene:globe-cycle', restartSequence);
-    window.addEventListener('scene:globe-reset', restartSequence);
+    // Only run while the map is on screen — no timers burning in a background tab.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) restartSequence();
+      else clearTimers();
+    }, { threshold: 0.1 });
+
+    observer.observe(layer);
 
     return () => {
+      observer.disconnect();
       clearTimers();
-      window.removeEventListener('scene:globe-cycle', restartSequence);
-      window.removeEventListener('scene:globe-reset', restartSequence);
     };
   }, []);
 
-  return <div className="hero-radar-layer" aria-hidden="true">
+  return <div className="hero-radar-layer" ref={layerRef} aria-hidden="true"><div className="hero-radar-map">
     {projectLocations.map(location => pointPulses[location.id] ? <span
       className="project-radar"
       key={location.id}
       style={{ '--radar-x': `${location.x}%`, '--radar-y': `${location.y}%` } as CSSProperties}
     ><span className="radar-core" /><span className="radar-pulse" key={`${location.id}-${pointPulses[location.id]}`} /></span> : null)}
-  </div>;
+  </div></div>;
 }

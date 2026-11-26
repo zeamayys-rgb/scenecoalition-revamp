@@ -13,7 +13,7 @@ export default function GovernanceSection() {
       <div className="governance-buttons">
         <SteeringCommitteeModal />
         <button
-          className="button button-primary"
+          className="button button-secondary"
           type="button"
           aria-expanded={showGovernance}
           aria-controls="governance-structure-diagram"

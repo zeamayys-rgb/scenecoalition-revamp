@@ -8,24 +8,27 @@ type ImpactFigure = {
   format?: 'hectares';
 };
 
-const ANIMATION_DURATION = 650;
-const STAGGER_DELAY = 200;
+const ANIMATION_DURATION = 900;
+const STAGGER_DELAY = 140;
 
+// One locale for the whole row. The page is lang="en", so 'id-ID' was printing
+// 9.422.953 next to an unseparated 2310 — two number formats in five figures.
 function formatValue(value: number, format?: ImpactFigure['format']) {
-  if (format === 'hectares') return `${Math.round(value).toLocaleString('id-ID')} ha`;
-  return String(Math.round(value));
+  const n = Math.round(value).toLocaleString('en-GB');
+  return format === 'hectares' ? `${n} ha` : n;
 }
 
 function AnimatedCounter({ figure, index, active }: { figure: ImpactFigure; index: number; active: boolean }) {
-  const [value, setValue] = useState(0);
+  // null until the animation takes over, so the server renders the real figure.
+  // Seeding 0 meant no-JS visitors read "0 projects supported" permanently.
+  const [value, setValue] = useState<number | null>(null);
 
   useEffect(() => {
     if (!active) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(figure.target);
-      return;
-    }
+    // Under reduced motion there is nothing to do: value stays null and the
+    // span below renders the real figure.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let frame = 0;
     let startTime = 0;
@@ -48,7 +51,13 @@ function AnimatedCounter({ figure, index, active }: { figure: ImpactFigure; inde
 
   const finalValue = formatValue(figure.target, figure.format);
   return <div>
-    <span aria-label={finalValue} data-counter-active={active} style={{ minWidth: `min(${finalValue.length}ch, 100%)` }}>{formatValue(value, figure.format)}</span>
+    {/* The hidden copy of the final figure fixes the box width, so the
+        max-content column never resizes while the digits count up. */}
+    <span className="count-stack">
+      <span className="sr-only">{finalValue}</span>
+      <span aria-hidden="true">{finalValue}</span>
+      <span aria-hidden="true">{value === null ? finalValue : formatValue(value, figure.format)}</span>
+    </span>
     <p>{figure.label}</p>
   </div>;
 }

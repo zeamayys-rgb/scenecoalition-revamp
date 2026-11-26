@@ -18,8 +18,7 @@ const offerIcons: Record<string, ReactNode> = {
   portfolio: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>,
 };
 
-// Rendered twice — once in the desktop nav, once in the mobile bar. Only one is
-// ever displayed, so the duplicate never reaches the accessibility tree.
+// Desktop nav only — see the note in the mobile bar below.
 function LanguageToggle() {
   return <div className="lang-toggle" role="group" aria-label="Language">
     <button type="button" className="lang-option" aria-pressed="true">EN</button>
@@ -113,7 +112,9 @@ export default function HeaderNavigation({ offers }: { offers: readonly Offer[] 
       <Link className="nav-action" href="/contact">Get involved</Link>
     </nav>
     <div className="mobile-bar">
-      <LanguageToggle />
+      {/* No language toggle here: ID is not available yet, and a disabled control
+          is not worth a quarter of the mobile header. The footer already says
+          "Bahasa Indonesia next". Restore this when the translation ships. */}
       <details className="mobile-menu" ref={mobileMenuRef}>
         <summary aria-label="Open navigation"><span className="mobile-menu-icon" aria-hidden="true"><span /><span /><span /></span>Menu</summary>
         <nav>

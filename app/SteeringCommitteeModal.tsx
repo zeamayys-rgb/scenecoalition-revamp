@@ -17,12 +17,21 @@ const committee = [
 
 export default function SteeringCommitteeModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // showModal() otherwise lands focus on the scrolling shell div, so a keyboard
+  // user starts on nothing and has to tab blind to find the way out.
+  const open = () => {
+    dialogRef.current?.showModal();
+    closeRef.current?.focus();
+  };
 
   return <>
-    <button className="button button-primary" type="button" onClick={() => dialogRef.current?.showModal()}>
+    <button className="button button-primary" type="button" ref={openerRef} onClick={open}>
       Meet the Steering Committee
     </button>
-    <dialog className="committee-dialog" ref={dialogRef} aria-labelledby="committee-title" onCancel={() => dialogRef.current?.close()} onKeyDown={(event) => {
+    <dialog className="committee-dialog" ref={dialogRef} aria-labelledby="committee-title" onClose={() => openerRef.current?.focus()} onCancel={() => dialogRef.current?.close()} onKeyDown={(event) => {
       if (event.key === 'Escape') dialogRef.current?.close();
     }} onClick={(event) => {
       if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -30,11 +39,11 @@ export default function SteeringCommitteeModal() {
       <div className="committee-dialog-shell" data-lenis-prevent>
         <header className="committee-dialog-header">
           <div><h2 id="committee-title">Steering Committee</h2><p>Nine leaders from the member organisations guide coalition decisions and shared priorities.</p></div>
-          <button className="committee-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Close Steering Committee">×</button>
+          <button className="committee-close" type="button" ref={closeRef} onClick={() => dialogRef.current?.close()} aria-label="Close Steering Committee">×</button>
         </header>
         <div className="committee-grid">
           {committee.map(member => <article key={member.name}>
-            <div className="committee-portrait"><Image src={member.image} alt={`${member.name}, ${member.organisation}`} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 42vw, 28vw" /></div>
+            <div className="committee-portrait"><Image src={member.image} alt={`${member.name}, ${member.organisation}`} fill sizes="124px" /></div>
             <div className="committee-profile"><h3>{member.name}</h3><p>{member.role}</p><strong>{member.organisation}</strong></div>
           </article>)}
         </div>

@@ -44,3 +44,6 @@ tsconfig.tsbuildinfo
 # Nothing here is referenced by the build — shipping assets live in public/.
 # Keep originals backed up outside git; they are 85MB and never served.
 /Asset/
+
+# local scratch (screenshots, PDF build tooling, logs)
+/tmp/

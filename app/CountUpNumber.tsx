@@ -47,11 +47,9 @@ export default function CountUpNumber({ value, index = 0 }: { value: string; ind
   if (!match) return <>{value}</>;
   const [, prefix, , suffix] = match;
 
-  return <span
-    ref={ref}
-    style={{ display: 'inline-block', minWidth: `min(${value.length}ch, 100%)`, fontVariantNumeric: 'tabular-nums' }}
-  >
-    <span aria-hidden="true">{count === null ? value : `${prefix}${count}${suffix}`}</span>
+  return <span ref={ref} className="count-stack">
     <span className="sr-only">{value}</span>
+    <span aria-hidden="true">{value}</span>
+    <span aria-hidden="true">{count === null ? value : `${prefix}${count}${suffix}`}</span>
   </span>;
 }

@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import ScrollReveal from './ScrollReveal';
 import SmoothScroll from './SmoothScroll';
+
+// Code font for typeset content. Body (Poppins) and headings (Acumin Pro Condensed) load in globals.css.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://scenecoalition.org'),
@@ -30,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={jetbrainsMono.variable}>
       <head>
         <noscript>
           <style>{`.section-heading>*,.gap-intro>*,.facts article,.finance-gap,.offer-list>a,.story-copy>*,.photo-slot,.supporters-copy>*,.supporter-logos li,.fork>div>*,.fork-links a{opacity:1!important;translate:none!important;scale:1!important}`}</style>
