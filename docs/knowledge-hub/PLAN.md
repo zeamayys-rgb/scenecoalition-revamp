@@ -1,9 +1,20 @@
 # Knowledge Hub revamp: Phase 0 audit and plan
 
-**Status: waiting for approval.** Nothing has been installed, and no file has changed except this one.
-Prepared 22 November 2026 against "Handoff brief: SCeNe Coalition Knowledge Hub revamp".
+**Status: Phase 1 built locally, waiting for review.**
+Prepared 22 November 2026 against "Handoff brief: SCeNe Coalition Knowledge Hub revamp". Decisions added 26 November 2026.
 
-## Start here: three decisions that block Phase 1
+## Decisions (26 November 2026)
+
+| Question | Decision | Effect on this plan |
+|---|---|---|
+| Production host | **Vercel**, with real Next.js | **Option B (Payload CMS) replaces Option A.** vinext and the OpenAI Sites tooling are removed; the site builds with Next.js 16.4.6. Where this plan says D1, R2 or Drizzle, read Postgres (Neon), Vercel Blob and Payload. |
+| Editor sign-in | Decide later | Payload's own email-and-password accounts for now; SSO can replace it before launch. |
+| New packages | Install as needed | Payload 3.94.2 with the Postgres adapter, the Lexical editor and `sharp`. React patched to 19.2.9. |
+| Database location | Local now, a WRI-owned Vercel team later | Development uses Postgres in Docker (`docker-compose.yml`). Nothing is provisioned in any Vercel account yet. The existing `scenecoalition-revamp` project sits in a personal Hobby team, so a WRI team is needed before launch. |
+
+Still open from the questions below: Q3 (email service), Q4 to Q14.
+
+## Start here: three decisions that block Phase 1 (answered above)
 
 1. **Where does production run?** The brief assumes Next.js. This repo is built with **vinext**, Cloudflare's beta reimplementation of the Next.js API on Vite, and it deploys to **OpenAI Sites** (Cloudflare Workers with D1 and R2). The repo also has a `vercel.json` that would build it with real Next.js on Vercel. The CMS choice depends on the host (section 4).
 2. **How do editors sign in?** On OpenAI Sites the built-in option is "Sign in with ChatGPT", so every Contributor, Reviewer and Admin would need a ChatGPT account. If WRI needs its own login (Microsoft or Google), I need to know now.

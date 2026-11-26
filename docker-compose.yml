@@ -1,0 +1,15 @@
+# Local Postgres for the Knowledge Hub CMS (Payload). Start with `docker compose up -d`.
+# Production uses Neon on Vercel. The password below is for this local container only.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: scene
+      POSTGRES_PASSWORD: scene
+      POSTGRES_DB: scene
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - scene-pg:/var/lib/postgresql/data
+volumes:
+  scene-pg:

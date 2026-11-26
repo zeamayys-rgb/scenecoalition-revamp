@@ -47,7 +47,7 @@ GSAP is available for future orchestrated motion. Current motion is restrained t
 
 ## Tailwind
 
-- Tailwind v4 is active, including its reset (preflight). All `@import` lines must stay at the very top of `app/globals.css`, above `@font-face` and every other rule; an import below any rule is silently dropped.
+- Tailwind v4 is active, including its reset (preflight). All `@import` lines must stay at the very top of `app/(frontend)/globals.css`, above `@font-face` and every other rule; an import below any rule is silently dropped.
 - Site tokens are exposed as Tailwind classes via `@theme inline`: `bg-primary`, `text-muted`, `border-line`, `bg-forest`, `text-spring`, `font-display`, `text-lead`, `rounded-control|card|modal`, `shadow-1|2|3`. `:root` stays the single source of truth.
 - Existing site CSS lives in `@layer components`, so Tailwind utilities override it.
 - Values the site used to inherit from browser defaults are now explicit: heading weight 700, paragraph margins `1em`, base line height `normal`.
@@ -55,4 +55,4 @@ GSAP is available for future orchestrated motion. Current motion is restrained t
 - Colours: Tailwind's default palette is removed (`--color-*: initial`); only SCeNe tokens exist as colour classes. The NbS Tool V3 semantic ramps still need to be added as tokens before status colours are used.
 - Migration: new work uses Tailwind utilities; existing component classes (`.button`, `.section`, `.page-hero` …) stay until they need changing.
 - Reference page: `/design-system` (noindex, not linked from navigation).
-- Long-form content (rendered articles) uses shadcn typeset: wrap it in `<div className="typeset typeset-article max-w-[42em]">`. `app/typeset.css` is an unmodified copy of https://ui.shadcn.com/typeset.css; the `.typeset-article` preset in `globals.css` sets Poppins body, Acumin Pro Condensed headings and JetBrains Mono code. Add `not-typeset` to embedded components that keep their own styles. Used by the Knowledge Hub article template, `/knowledge-hub/[slug]` (noindex until pieces are written).
+- Long-form content (rendered articles) uses shadcn typeset: wrap it in `<div className="typeset typeset-article max-w-[42em]">`. `app/(frontend)/typeset.css` is an unmodified copy of https://ui.shadcn.com/typeset.css; the `.typeset-article` preset in `globals.css` sets Poppins body, Acumin Pro Condensed headings and JetBrains Mono code. Add `not-typeset` to embedded components that keep their own styles. Used by the Knowledge Hub article template, `/knowledge-hub/[slug]` (noindex until pieces are written).
