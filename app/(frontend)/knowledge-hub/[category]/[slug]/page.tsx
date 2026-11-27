@@ -2,15 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import type { Country, Document, Item, Language, Media, Organisation, Topic, Type } from '@/payload-types';
-import { hrefOf, hubHref, itemBySlug, relatedItems, taxonomies } from '@/lib/hub';
+import { rsvpState } from '@/lib/events';
+import { eventItems, hrefOf, hubHref, itemBySlug, relatedItems, rsvpCount, SITE, taxonomies } from '@/lib/hub';
 import { lexicalText } from '@/lib/lexical';
-import { ApprovalSlot, Shell } from '../../../components';
+import { Shell } from '../../../components';
 import { BackLink, CopyLink } from '../../DetailClient';
 import { Album, Body, Citation, Figure, fileFormat, fileSize, Files, readingMinutes, Transcript, YouTube } from '../../detail';
+import { Agenda, EventFacts, Recap, Rsvp } from '../../event';
 import { Card, Sample } from '../../views';
 
 type Props = { params: Promise<{ category: string; slug: string }> };
-const SITE = 'https://scenecoalition.org'; // same as metadataBase in app/(frontend)/layout.tsx
 
 const objs = <T,>(v: unknown): T[] => (Array.isArray(v) ? v : v ? [v] : []).filter((x) => typeof x === 'object' && x) as T[];
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(iso));
@@ -46,6 +47,12 @@ export default async function ItemPage({ params }: Props) {
   const firstFile = objs<Document>(item.files?.[0]?.file)[0];
   const t = item.template;
   const url = `${SITE}${href}`;
+  const isEvent = t === 'event' && Boolean(item.startsAt);
+  const state = isEvent ? rsvpState(item, await rsvpCount(item.id)) : 'none';
+  const linked = state === 'past' ? await eventItems(item.id) : [];
+  // RSVP spam check: minimum time between page render and submit. Server component, so this runs once per request.
+  // eslint-disable-next-line react-hooks/purity
+  const renderedAt = Date.now();
 
   // Metadata rows; filter values link back into the directory (brief 4.3 "tags that link into the directory").
   const rows: [string, React.ReactNode][] = [
@@ -71,7 +78,9 @@ export default async function ItemPage({ params }: Props) {
         </p>
         <h1 className="m-0 mb-4 max-w-[22ch] font-display text-h1 font-semibold leading-[.92] tracking-tight">{item.title}</h1>
         <p className="m-0 max-w-[60ch] text-lead text-muted-foreground">{item.summary}</p>
-        {(firstFile?.url || item.externalUrl) && <div className="mt-8 flex flex-wrap gap-3">
+        {(firstFile?.url || item.externalUrl || isEvent) && <div className="mt-8 flex flex-wrap gap-3">
+          {state === 'open' && <a href="#rsvp" className="button button-primary">RSVP</a>}
+          {isEvent && state !== 'past' && <a href={`${href}/calendar.ics`} download className="button button-secondary">Add to calendar</a>}
           {t === 'publication' && firstFile?.url && <a href={firstFile.url} download className="button button-primary">Download {fileFormat(firstFile)}<span className="ml-2 font-normal">{fileSize(firstFile.filesize)}</span></a>}
           {item.externalUrl && <a href={item.externalUrl} target="_blank" rel="noopener noreferrer" className={`button ${t === 'technical' ? 'button-primary' : 'button-secondary'}`}>
             Open {new URL(item.externalUrl).hostname}<span aria-hidden="true">&nbsp;↗</span><span className="sr-only"> (opens in a new tab)</span>
@@ -92,7 +101,12 @@ export default async function ItemPage({ params }: Props) {
           {(t === 'article' || t === 'technical') && <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} />}
           {t === 'technical' && !item.body && item.externalUrl && <p className="m-0 max-w-[60ch]">The documentation lives on <a className="font-semibold text-primary underline underline-offset-4" href={item.externalUrl} target="_blank" rel="noopener noreferrer">{new URL(item.externalUrl).hostname}</a>.</p>}
           {t === 'publication' && <><Files item={item} /><Citation text={item.citation} /></>}
-          {t === 'event' && <ApprovalSlot className="max-w-[42em]" title="Event page comes in Phase 4" detail="Date, place, agenda, RSVP form and the after-event recap are built in Phase 4." />}
+          {isEvent && <>
+            <EventFacts item={item} />
+            {state === 'past' && <Recap item={item} linked={linked} hrefOf={(i) => hrefOf(i, tx)} />}
+            <Agenda item={item} />
+            <Rsvp item={item} state={state} renderedAt={renderedAt} />
+          </>}
         </div>
 
         <aside className="flex flex-col gap-8" aria-label="About this item">

@@ -10,6 +10,7 @@ export const FACETS = ['type', 'topic', 'country', 'year', 'format', 'lang'] as 
 export type Facet = (typeof FACETS)[number];
 export const SORTS = { newest: '-publishedAt', oldest: 'publishedAt', az: 'title' } as const;
 const PAGE_SIZE = 24;
+export const SITE = 'https://scenecoalition.org'; // same as metadataBase in app/(frontend)/layout.tsx
 
 export const values = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
 const idOf = (v: unknown) => (typeof v === 'object' && v ? (v as { id: number }).id : (v as number));
@@ -131,3 +132,15 @@ export async function relatedItems(item: Item, limit = 3) {
   });
   return [...picked, ...more.docs];
 }
+
+// Everything that points at this event (album, recordings, publications, articles), for its recap.
+export async function eventItems(id: number) {
+  const { types } = await taxonomies();
+  return (await (await payload()).find({
+    collection: 'items', depth: 1, pagination: false, sort: '-publishedAt', overrideAccess: false,
+    where: { and: [{ event: { equals: id } }, { type: { in: types.map((t) => t.id) } }] },
+  })).docs;
+}
+
+// Places taken. A count is not personal data, so it runs with full access; the entries themselves stay Admin-only.
+export const rsvpCount = async (id: number) => (await (await payload()).count({ collection: 'rsvps', where: { event: { equals: id } } })).totalDocs;

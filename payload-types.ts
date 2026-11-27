@@ -40,6 +40,7 @@ export interface Config {
   blocks: {};
   collections: {
     items: Item;
+    rsvps: Rsvp;
     media: Media;
     documents: Document;
     categories: Category;
@@ -57,6 +58,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     items: ItemsSelect<false> | ItemsSelect<true>;
+    rsvps: RsvpsSelect<false> | RsvpsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -184,10 +186,35 @@ export interface Item {
         id?: string | null;
       }[]
     | null;
-  rsvp?: {
+  rsvp: {
     enabled?: boolean | null;
+    /**
+     * Leave empty for no limit.
+     */
     capacity?: number | null;
+    /**
+     * Leave empty to close when the event starts.
+     */
     closesAt?: string | null;
+    /**
+     * Name, email and organisation are always asked.
+     */
+    questions?:
+      | {
+          label: string;
+          required?: boolean | null;
+          /**
+           * One choice per line makes it a drop-down. Leave empty for a text answer.
+           */
+          options?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    consentText: string;
+    /**
+     * Kept after the 90-day clean-up removes personal data.
+     */
+    archivedCount?: number | null;
   };
   recordings?:
     | {
@@ -427,6 +454,31 @@ export interface Language {
   createdAt: string;
 }
 /**
+ * Personal data. Deleted automatically 90 days after the event ends; the count is kept on the event.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rsvps".
+ */
+export interface Rsvp {
+  id: number;
+  event: number | Item;
+  name: string;
+  email: string;
+  organisation?: string | null;
+  answers?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  consent: boolean;
+  consentText?: string | null;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -481,6 +533,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'items';
         value: number | Item;
+      } | null)
+    | ({
+        relationTo: 'rsvps';
+        value: number | Rsvp;
       } | null)
     | ({
         relationTo: 'media';
@@ -606,6 +662,16 @@ export interface ItemsSelect<T extends boolean = true> {
         enabled?: T;
         capacity?: T;
         closesAt?: T;
+        questions?:
+          | T
+          | {
+              label?: T;
+              required?: T;
+              options?: T;
+              id?: T;
+            };
+        consentText?: T;
+        archivedCount?: T;
       };
   recordings?:
     | T
@@ -645,6 +711,28 @@ export interface ItemsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rsvps_select".
+ */
+export interface RsvpsSelect<T extends boolean = true> {
+  event?: T;
+  name?: T;
+  email?: T;
+  organisation?: T;
+  answers?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  consent?: T;
+  consentText?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import { Documents } from './cms/collections/Documents';
 import { Items, timezones } from './cms/collections/Items';
 import { Media } from './cms/collections/Media';
+import { Rsvps } from './cms/collections/Rsvps';
 import { Categories, Countries, Languages, Organisations, Topics, Types } from './cms/collections/taxonomies';
 import { Users } from './cms/collections/Users';
 
@@ -21,7 +22,7 @@ export default buildConfig({
     timezones: { supportedTimezones: timezones, defaultTimezone: 'Asia/Jakarta' },
     components: { beforeNavLinks: ['/cms/admin/CategoryNavLinks'] },
   },
-  collections: [Items, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users],
+  collections: [Items, Rsvps, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

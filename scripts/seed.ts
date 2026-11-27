@@ -223,7 +223,13 @@ for (const [k, title] of titles.event.entries()) {
         { time: '09:30–11:00', title: 'Sample session: working through an example', speaker: 'Sample Speaker', description: filler },
         { time: '11:00–11:30', title: 'Sample session: questions and next steps' },
       ],
-      rsvp: { enabled: plan.rsvp, capacity: plan.rsvp ? 40 : undefined, closesAt: plan.rsvp ? at(plan.days - 3) : undefined },
+      rsvp: {
+        enabled: plan.rsvp, capacity: plan.rsvp ? 40 : undefined, closesAt: plan.rsvp ? at(plan.days - 3) : undefined,
+        questions: plan.rsvp ? [
+          ...(plan.onlineUrl ? [{ label: 'Sample question: how will you join?', required: true, options: 'In person\nOnline' }] : []),
+          { label: 'Sample question: anything we should know (access needs, dietary needs)?' },
+        ] : [],
+      },
       recordings: plan.days < 0 ? [{ label: 'Sample recording', url: 'https://www.youtube.com/watch?v=rpp7cO0YIEs' }] : [],
     } as never,
   });

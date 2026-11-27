@@ -209,7 +209,30 @@ export const Items: CollectionConfig = {
                   type: 'group',
                   fields: [
                     { name: 'enabled', label: 'Accept RSVPs', type: 'checkbox', defaultValue: false },
-                    { type: 'row', fields: [{ name: 'capacity', type: 'number', min: 1 }, { name: 'closesAt', label: 'Closes', type: 'date', admin: { date: dateTime } }] },
+                    { type: 'row', fields: [
+                      { name: 'capacity', type: 'number', min: 1, admin: { description: 'Leave empty for no limit.' } },
+                      { name: 'closesAt', label: 'Closes', type: 'date', admin: { date: dateTime, description: 'Leave empty to close when the event starts.' } },
+                    ] },
+                    {
+                      name: 'questions',
+                      label: 'Extra questions',
+                      type: 'array',
+                      admin: { description: 'Name, email and organisation are always asked.' },
+                      fields: [
+                        { type: 'row', fields: [{ name: 'label', type: 'text', required: true }, { name: 'required', type: 'checkbox', admin: { width: '20%' } }] },
+                        { name: 'options', type: 'textarea', admin: { description: 'One choice per line makes it a drop-down. Leave empty for a text answer.' } },
+                      ],
+                    },
+                    {
+                      name: 'consentText',
+                      label: 'Consent text',
+                      type: 'textarea',
+                      required: true,
+                      // Draft wording; to be confirmed with WRI's privacy contact (PLAN.md Q10).
+                      defaultValue: 'I agree that the SCeNe Coalition may store my name and contact details to manage this event. They are deleted 90 days after the event ends.',
+                    },
+                    { name: 'archivedCount', label: 'RSVPs already deleted', type: 'number', defaultValue: 0, admin: { readOnly: true, description: 'Kept after the 90-day clean-up removes personal data.' } },
+                    { name: 'attendees', type: 'ui', admin: { components: { Field: '/cms/admin/RsvpSummary' } } },
                   ],
                 },
                 {
