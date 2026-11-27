@@ -31,6 +31,7 @@ import { default as default_7244fdccaf6b6dae92fdf4bd10237b8c } from '../../../cm
 import { default as default_d05b99b84883dcfa4e5751dd2da9de92 } from '../../../cms/admin/CategoryNavLinks'
 import { default as default_291ad057b1ab426232b594f379282bff } from '../../../cms/admin/Analytics'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -66,5 +67,6 @@ export const importMap = {
   "/cms/admin/AnalyticsNavLink#default": default_7244fdccaf6b6dae92fdf4bd10237b8c,
   "/cms/admin/CategoryNavLinks#default": default_d05b99b84883dcfa4e5751dd2da9de92,
   "/cms/admin/Analytics#default": default_291ad057b1ab426232b594f379282bff,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

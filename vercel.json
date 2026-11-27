@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "next build"
+  "buildCommand": "npm run ci",
+  "schedules": {
+    "publish-scheduled": { "schedule": "*/5 * * * *", "path": "/api/payload-jobs/run", "requestMethod": "GET" },
+    "rsvp-retention": { "schedule": "0 3 * * *", "timezone": "Asia/Jakarta", "path": "/api/rsvp-retention", "requestMethod": "GET" }
+  }
 }
