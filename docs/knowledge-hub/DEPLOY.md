@@ -31,5 +31,6 @@ After changing a collection or field: `npm run migrate:create <name>`, then comm
 
 ## Notes
 
+- Functions run in Singapore (`regions` in `vercel.json`), next to the Neon database and Blob store.
 - The project is on the Hobby plan: schedules run at most every 15 minutes, with up to 15 minutes of delay, so a scheduled item can go live up to about 30 minutes late. On Pro, change `publish-scheduled` back to `*/5 * * * *`. Hobby is for personal, non-commercial use; move the project to a WRI team before launch.
 - The schedules call public addresses protected by `CRON_SECRET`. Vercel recommends private function targets instead. Switch once `vercel build` shows the function names; see `cms/cron.ts`.
