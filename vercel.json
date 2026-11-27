@@ -3,7 +3,7 @@
   "framework": "nextjs",
   "buildCommand": "npm run ci",
   "schedules": {
-    "publish-scheduled": { "schedule": "*/5 * * * *", "path": "/api/payload-jobs/run", "requestMethod": "GET" },
+    "publish-scheduled": { "schedule": "*/15 * * * *", "path": "/api/payload-jobs/run", "requestMethod": "GET" },
     "rsvp-retention": { "schedule": "0 3 * * *", "timezone": "Asia/Jakarta", "path": "/api/rsvp-retention", "requestMethod": "GET" }
   }
 }

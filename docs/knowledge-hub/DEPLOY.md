@@ -7,7 +7,7 @@ What the code already does, and the steps that need a WRI account. Nothing here 
 - **Database migrations.** `migrations/` holds the full database layout. `npm run ci` (the Vercel build command in `vercel.json`) runs `payload migrate` and then `next build`, so each deploy applies new migrations before the site goes live. Locally the database still updates itself while `npm run dev` runs.
 - **File storage.** When `BLOB_READ_WRITE_TOKEN` is set, images and documents go to Vercel Blob and are served from its CDN. Editors' browsers upload straight to Blob, so files up to the 25 MB limit work (Vercel functions stop at 4.5 MB). Without the token, files stay on disk as now.
 - **Schedules** (`vercel.json`):
-  - `publish-scheduled`, every 5 minutes: publishes items whose scheduled time has passed.
+  - `publish-scheduled`, every 15 minutes (the most the Hobby plan allows; every 5 on Pro): publishes items whose scheduled time has passed.
   - `rsvp-retention`, daily at 03:00 Jakarta time: deletes RSVP details 90 days after an event ends.
   - Both are refused unless the request carries `CRON_SECRET`.
 
@@ -31,5 +31,5 @@ After changing a collection or field: `npm run migrate:create <name>`, then comm
 
 ## Notes
 
-- Schedules on the Hobby plan run at most every 15 minutes, with up to 15 minutes of delay. Scheduled items can then go live up to about 30 minutes late. The Pro plan keeps it to about 5 minutes.
+- The project is on the Hobby plan: schedules run at most every 15 minutes, with up to 15 minutes of delay, so a scheduled item can go live up to about 30 minutes late. On Pro, change `publish-scheduled` back to `*/5 * * * *`. Hobby is for personal, non-commercial use; move the project to a WRI team before launch.
 - The schedules call public addresses protected by `CRON_SECRET`. Vercel recommends private function targets instead. Switch once `vercel build` shows the function names; see `cms/cron.ts`.
