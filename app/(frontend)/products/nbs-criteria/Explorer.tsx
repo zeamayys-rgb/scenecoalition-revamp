@@ -52,8 +52,9 @@ const option = 'flex min-h-11 cursor-pointer items-center gap-2 rounded-control 
 const disc = 'flex size-9 flex-none items-center justify-center rounded-full bg-pillar font-display text-xl font-semibold leading-none text-forest';
 
 // `live` is false for the copy in the page's HTML. While the page loads, both copies can be in the document at once,
-// and the browser lets only one <details> of a named group be open, so only the live copy names its group.
+// and the browser allows one open <details> and one checked radio per named group. So the two copies use different names.
 function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
+  const group = live ? 'nc' : 'nc-static';
   const { pillar, criterion, sub, arc } = sel;
   const cell = arc ? sub.arcs?.[arc] : undefined;
   const trail = [pillar.label, t.criterion(criterion.id), ...(sub.arcs ? [sub.code] : []), ...(arc ? [t.arc(arc)] : [])];
@@ -66,9 +67,10 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
       <span className="sr-only">{t.explorer.trail}: </span>
       {trail.map((place, i) => <Fragment key={place}>{i > 0 && <><span className="sr-only">, </span><span className="mx-2 text-muted-foreground" aria-hidden="true">›</span></>}{place}</Fragment>)}
     </p>
+    <noscript><p className="mb-0 mt-4 px-[var(--pad-x)] text-sm text-muted-foreground">{t.explorer.noScript}</p></noscript>
 
     <div className="px-[var(--pad-x)] pt-8 xl:flex xl:items-start xl:gap-12">
-      <Filters sel={sel} />
+      <Filters sel={sel} group={group} />
 
       <div className="min-w-0 max-w-4xl flex-1 max-xl:mt-10">
         {sub.arcs
@@ -101,11 +103,16 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
                   <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
                   <span><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm">{t.explorer.notCovered}</span></span>
                 </div>;
-                return <details key={a.id} name={live ? 'nc-arc' : undefined} open={arc === a.id} className="group border-b border-line" onToggle={(event) => { if (event.currentTarget.open && arc !== a.id) go(select(sub, a.id)); }}>
+                return <details key={a.id} name={`${group}-arc`} open={arc === a.id} className="group border-b border-line" onToggle={(event) => {
+                  if (!event.currentTarget.open || arc === a.id) return;
+                  go(select(sub, a.id));
+                  // The row that just closed above can pull this one off the top of the screen. Bring its heading back into view.
+                  event.currentTarget.querySelector('summary')?.scrollIntoView({ block: 'nearest' });
+                }}>
                   <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
                     <span className="flex-1"><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm text-muted-foreground">{t.explorer.counts(cell.minimum.length, cell.enhanced.length)}</span></span>
-                    <ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                    <ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180 print:hidden" aria-hidden="true" />
                   </summary>
                   <div className="pb-8 pt-2"><Levels cell={cell} /></div>
                 </details>;
@@ -123,7 +130,7 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
 // The cascade: group → criterion → sub-criterion. Each control asks one question and offers at most three options.
 // A level with a single option is shown as plain text, not as a control. Changing a level resets the ones below it
 // to their first option and keeps the arc when the new sub-criterion has a table for it.
-function Filters({ sel }: { sel: Selection }) {
+function Filters({ sel, group }: { sel: Selection; group: string }) {
   const options = criteriaOf(sel.pillar);
   const subs = sel.criterion.subCriteria;
   return <div className="nc-side grid flex-none gap-6 xl:w-88">
@@ -131,7 +138,7 @@ function Filters({ sel }: { sel: Selection }) {
       <legend className={legend}>{t.explorer.group}</legend>
       <div className="grid grid-cols-3 gap-2">
         {pillars.map((p) => <label key={p.id} data-pillar={p.id} className={`${option} justify-center`}>
-          <input className="sr-only" type="radio" name="nc-group" checked={p === sel.pillar} onChange={() => go(select(criteriaOf(p)[0].subCriteria[0], sel.arc))} />
+          <input className="sr-only" type="radio" name={`${group}-group`} checked={p === sel.pillar} onChange={() => go(select(criteriaOf(p)[0].subCriteria[0], sel.arc))} />
           <span className="size-3 flex-none rounded-full bg-pillar" aria-hidden="true" />{p.label}
         </label>)}
       </div>
@@ -142,7 +149,7 @@ function Filters({ sel }: { sel: Selection }) {
         <legend className={legend}>{t.explorer.criterion}</legend>
         <div className="grid gap-2">
           {options.map((c) => <label key={c.id} className={`${option} items-start gap-3 py-3`}>
-            <input className="sr-only" type="radio" name="nc-criterion" checked={c === sel.criterion} onChange={() => go(select(c.subCriteria[0], sel.arc))} />
+            <input className="sr-only" type="radio" name={`${group}-criterion`} checked={c === sel.criterion} onChange={() => go(select(c.subCriteria[0], sel.arc))} />
             <span className={disc} aria-hidden="true">{c.id}</span>
             <span className="font-normal leading-snug" {...EN}><span className="sr-only">{t.criterion(c.id)}: </span>{c.title}</span>
           </label>)}
@@ -158,7 +165,7 @@ function Filters({ sel }: { sel: Selection }) {
         <legend className={legend}>{t.explorer.sub}</legend>
         <div className="flex flex-wrap gap-2">
           {subs.map((s) => <label key={s.code} className={`${option} min-w-16 justify-center`}>
-            <input className="sr-only" type="radio" name="nc-sub" checked={s === sel.sub} onChange={() => go(select(s, sel.arc))} />{s.code}
+            <input className="sr-only" type="radio" name={`${group}-sub`} checked={s === sel.sub} onChange={() => go(select(s, sel.arc))} />{s.code}
           </label>)}
         </div>
       </fieldset>
@@ -173,8 +180,8 @@ function Filters({ sel }: { sel: Selection }) {
 function Description({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   return <div className="mt-4">
-    <p className={`m-0 leading-relaxed text-muted-foreground ${open ? '' : 'line-clamp-3'}`} {...EN}>{text}</p>
-    <button type="button" className="mt-2 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t.explorer.readLess : t.explorer.readMore}</button>
+    <p className={`m-0 leading-relaxed text-muted-foreground print:line-clamp-none ${open ? '' : 'line-clamp-3'}`} {...EN}>{text}</p>
+    <button type="button" className="mt-2 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-primary underline-offset-4 hover:underline print:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t.explorer.readLess : t.explorer.readMore}</button>
   </div>;
 }
 
@@ -186,7 +193,7 @@ function Levels({ cell }: { cell: Cell }) {
     <div className="mb-4 grid grid-cols-2 gap-2 md:hidden print:hidden" role="group" aria-label={t.explorer.level}>
       {levels.map((level) => <button key={level.id} type="button" aria-pressed={shown === level.id} onClick={() => setShown(level.id)} className="min-h-11 cursor-pointer rounded-control border border-line bg-surface px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-pillar-tint aria-pressed:ring-1 aria-pressed:ring-ink">{level.label} ({cell[level.id].length})</button>)}
     </div>
-    <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+    <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] print:grid-cols-1">
       {levels.map((level, i) => <Fragment key={level.id}>
         {i > 0 && <ArrowRight className="mt-6 size-5 text-muted-foreground max-md:hidden print:hidden" aria-hidden="true" />}
         <div className={`rounded-card border p-6 ${i > 0 ? 'border-pillar bg-pillar-tint' : 'border-line bg-surface'} ${shown === level.id ? '' : 'max-md:hidden print:block'}`}>
@@ -234,7 +241,7 @@ function Disclosures({ pillar }: { pillar: Pillar }) {
   const lists = [[t.explorer.safeguards(pillar.safeguards.length), pillar.safeguards], [t.explorer.indicators(pillar.exampleIndicators.length), pillar.exampleIndicators]] as const;
   return <div className="mt-10 border-t border-line">
     {lists.map(([title, items]) => items.length > 0 && <details key={title} className="group border-b border-line">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">{title}<ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180" aria-hidden="true" /></summary>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">{title}<ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180 print:hidden" aria-hidden="true" /></summary>
       <ul className="m-0 grid list-disc gap-3 pb-6 pl-5 text-sm leading-relaxed wrap-break-word" {...EN}>
         {items.map((item) => <li key={item}>{item}</li>)}
       </ul>

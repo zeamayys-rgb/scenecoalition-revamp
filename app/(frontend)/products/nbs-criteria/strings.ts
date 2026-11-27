@@ -36,6 +36,7 @@ export const t = {
     arcTab: (id: string, name: string, minimum: number, enhanced: number) => `Arc ${id}, ${name}: ${minimum} minimum ${minimum === 1 ? 'activity' : 'activities'}, ${enhanced} enhanced ${enhanced === 1 ? 'activity' : 'activities'}`,
     arcTabOff: (id: string, name: string) => `Arc ${id}, ${name}: not covered`,
     fanNote: 'Each dot is one activity listed in the publication. The numbers are activity counts, not scores.',
+    noScript: 'Changing the selection needs JavaScript. Every criterion, arc and activity is in the PDF.',
     safeguards: (n: number) => `Safeguards every project must meet (${n})`,
     indicators: (n: number) => `Example indicators (${n})`,
     noTables: { subs: 'Sub-criteria', related: 'Related progression arcs', link: 'ICVCM Core Carbon Principles', newTab: 'opens in a new tab' },

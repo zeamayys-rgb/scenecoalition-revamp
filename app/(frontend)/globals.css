@@ -176,6 +176,14 @@
    the header whether it is showing or not, so the controls never move under the pointer. */
 .nc-trail{@apply sticky top-0 z-10 transition-[top] duration-300 ease-out}
 .site-header:not([data-nav-hidden])~main .nc-trail{top:var(--header-h)}
+/* Keyboard focus is never hidden behind the header, nor, inside the explorer, behind the header and the trail. */
+.nc-page :is(a,button,input,summary,[tabindex]){scroll-margin-top:calc(var(--header-h) + --spacing(4))}
+#explorer :is(a,button,input,summary,[tabindex]){scroll-margin-top:calc(var(--header-h) + --spacing(16))}
+/* Print: nothing sticks, and every arc row and disclosure is printed open. */
+@media print{
+  .nc-trail,.nc-side{position:static}
+  #explorer details::details-content{content-visibility:visible;height:auto}
+}
 /* A wedge of the fan with no table behind it: dashed outline. */
 .nc-fan-off{stroke-dasharray:--spacing(1.5) --spacing(1.5)}
 @media(width >= theme(--breakpoint-xl)){

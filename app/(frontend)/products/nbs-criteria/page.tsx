@@ -93,7 +93,7 @@ function Primer() {
 
 // The page answers four questions in order: What, Why, How, Who. Sections on a light surface take the ink focus ring.
 export default function NbsCriteria() {
-  return <Shell><main>
+  return <Shell><main className="nc-page">
     <section id="what" className="bg-forest px-[var(--pad-x)] py-[var(--section-y)] text-on-dark">
       <p className="m-0 max-w-3xl text-sm font-semibold text-spring">{meta.title} · {t.version(meta.version)}</p>
       <h1 className="mb-6 mt-4 font-display text-h1 font-semibold leading-none tracking-tight text-surface">{page.what.heading}</h1>
