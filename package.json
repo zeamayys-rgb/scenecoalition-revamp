@@ -14,6 +14,7 @@
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "seed": "payload run scripts/seed.ts",
+    "seed:taxonomies": "payload run scripts/seed.ts no-samples",
     "rsvp:retention": "payload run scripts/rsvp-retention.ts",
     "import:live": "payload run scripts/import-live.ts",
     "check:cutover": "node scripts/cutover-check.mjs",

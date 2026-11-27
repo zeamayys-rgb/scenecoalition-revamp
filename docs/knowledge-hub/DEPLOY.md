@@ -20,7 +20,7 @@ What the code already does, and the steps that need a WRI account. Nothing here 
 5. Deploy. The first build creates all tables.
 6. Create the first Admin: open `/admin` on the deployed site and fill in the first-user form. Do this straight after the first deploy, because whoever gets there first becomes Admin.
 7. Bring in content, from a computer with the production `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` in `.env`:
-   - `npm run seed` only adds types, topics and countries, plus the clearly marked samples. Delete the samples afterwards, or ask for a seed option that skips them.
+   - `npm run seed:taxonomies` adds the types, topics, countries and languages, without the sample items. (Plain `npm run seed` also adds the 35 samples; use it only on preview databases.)
    - `npm run import:live` re-imports the 12 old posts and their 21 images straight from the live site into Blob. The local copies are not needed.
 8. Check the Schedules tab in the Vercel project: both schedules should show a next run. Use **Run Schedule** once on each and expect a 200.
 9. Before switching the domain, run `npm run check:cutover` against the new site. It should show no failures once the 12 imported posts are published.

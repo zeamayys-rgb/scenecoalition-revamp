@@ -95,7 +95,7 @@ export default async function ItemPage({ params }: Props) {
         {(firstFile?.url || item.externalUrl || isEvent) && <div className="mt-8 flex flex-wrap gap-3">
           {state === 'open' && <a href="#rsvp" className="button button-primary">RSVP</a>}
           {isEvent && state !== 'past' && <a href={`${href}/calendar.ics`} download className="button button-secondary">Add to calendar</a>}
-          {t === 'publication' && firstFile?.url && <a href={firstFile.url} download className="button button-primary">Download {fileFormat(firstFile)}<span className="ml-2 font-normal">{fileSize(firstFile.filesize)}</span></a>}
+          {t === 'publication' && firstFile?.url && <a href={`/knowledge-hub/files/${firstFile.id}?item=${item.id}`} download className="button button-primary">Download {fileFormat(firstFile)}<span className="ml-2 font-normal">{fileSize(firstFile.filesize)}</span></a>}
           {item.externalUrl && <a href={item.externalUrl} target="_blank" rel="noopener noreferrer" className={`button ${t === 'technical' ? 'button-primary' : 'button-secondary'}`}>
             Open {new URL(item.externalUrl).hostname}<span aria-hidden="true">&nbsp;↗</span><span className="sr-only"> (opens in a new tab)</span>
           </a>}

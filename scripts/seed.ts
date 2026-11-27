@@ -1,5 +1,5 @@
 // Seeds Knowledge Hub taxonomies and clearly marked sample items for layout review.
-// Run with `npm run seed`. Safe to re-run: taxonomies are matched by slug, samples are replaced.
+// Run with `npm run seed`, or `npm run seed:taxonomies` for production (no samples). Safe to re-run: taxonomies are matched by slug, samples are replaced.
 // Sample text is placeholder copy only — no statistics, quotes or claims about real work.
 import path from 'path';
 import { getPayload } from 'payload';
@@ -83,6 +83,11 @@ for (const [i, [slug, name, group]] of countryRows.entries()) countries.push(awa
 
 await upsert('languages', 'en', { name: 'English' });
 const scene = await upsert('organisations', 'scene-coalition', { name: 'SCeNe Coalition', url: 'https://scenecoalition.org' });
+
+if (process.argv.includes('no-samples') /* payload run passes words, not --flags */) {
+  payload.logger.info(`Seed done: ${typeRows.length} types, ${topics.length} topics, ${countries.length} countries; no samples added.`);
+  process.exit(0);
+}
 
 // --- Sample files -----------------------------------------------------------------------------
 
