@@ -7,9 +7,12 @@ type Question = { label: string; required?: boolean | null; options?: string | n
 
 // Uses the site's global form styles (labels wrap their inputs, two columns, `.wide` spans both).
 // Works without JavaScript: the server action re-renders the page with the result.
-export default function RsvpForm({ event, renderedAt, questions, consentText }: { event: number; renderedAt: number; questions: Question[]; consentText: string }) {
+export default function RsvpForm({ event, questions, consentText }: { event: number; questions: Question[]; consentText: string }) {
   const [state, action, pending] = useActionState<RsvpResult, FormData>(submitRsvp, {});
   const message = useRef<HTMLDivElement>(null);
+  const shownAt = useRef<HTMLInputElement>(null);
+  // Spam check: when the form appeared in this browser (the page itself is cached, so its render time would be stale).
+  useEffect(() => { if (shownAt.current) shownAt.current.value = String(Date.now()); }, []);
   useEffect(() => { if (state.ok || state.error) message.current?.focus(); }, [state]);
   const f = state.fields ?? {};
 
@@ -21,7 +24,7 @@ export default function RsvpForm({ event, renderedAt, questions, consentText }: 
   return <form action={action} className="max-[600px]:grid-cols-1">
     {state.error && <div ref={message} tabIndex={-1} role="alert" className="wide rounded-card border-l-4 border-destructive bg-surface-2 p-4 text-sm">{state.error}</div>}
     <input type="hidden" name="event" value={event} />
-    <input type="hidden" name="t" value={renderedAt} />
+    <input type="hidden" name="t" ref={shownAt} defaultValue="0" />
     {/* Honeypot: hidden from people and screen readers; bots that fill every field are ignored. */}
     <div aria-hidden="true" className="absolute -left-[9999px]"><label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <label>Name<input type="text" name="name" required autoComplete="name" defaultValue={f.name} /></label>

@@ -47,7 +47,7 @@ export function Gallery({ photos, item }: { photos: Photo[]; item: number }) {
     <ul ref={grid} className="m-0 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
       {photos.map((ph, n) => <li key={ph.full}>
         <figure className="m-0 flex flex-col gap-2">
-          <a href={ph.full} className="relative block aspect-[4/3] overflow-hidden rounded-card bg-surface-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-spring"
+          <a href={ph.full} className="relative block aspect-[4/3] overflow-hidden rounded-card bg-surface-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={(e) => { e.preventDefault(); setI(n); dialog.current?.showModal(); track({ m: 'gallery_open', k: String(item), item }); }}>
             <Image src={ph.thumb} alt={ph.alt} fill sizes="(max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 hover:scale-[1.025]" />
             <span className="sr-only">, open larger (photo {n + 1} of {photos.length})</span>

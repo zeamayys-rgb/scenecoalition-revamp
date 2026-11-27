@@ -7,6 +7,7 @@ import {
 } from '@payloadcms/richtext-lexical';
 import type { Block, CollectionBeforeChangeHook, CollectionConfig, Field, Validate } from 'payload';
 import { lexicalText } from '../../lib/lexical';
+import { refreshHubPages } from '../../lib/revalidate';
 import { slugify } from '../../lib/slug';
 import { youtubeId } from '../../lib/youtube';
 import { isAdmin, publishedOrSignedIn, signedIn } from '../access';
@@ -120,10 +121,11 @@ export const Items: CollectionConfig = {
   hooks: {
     beforeOperation: [rememberDraftFlag],
     beforeChange: [indexForDirectory, enforceReview, keepPublishedSlug],
-    afterChange: [writeReviewEffects],
+    // Draft saves (autosave) never change the public page; live writes do.
+    afterChange: [({ req }) => { if (!req.context.draftSave) refreshHubPages(); }, writeReviewEffects],
     // Comments belong to the item; the audit log keeps the title.
     beforeDelete: [async ({ id, req }) => { await req.payload.delete({ collection: 'review-comments', where: { item: { equals: id } }, req, overrideAccess: true }); }],
-    afterDelete: [async ({ doc, req }) => { if (req.user) await req.payload.create({ collection: 'audit-log', data: { action: 'deleted', user: req.user?.id, itemTitle: doc.title }, req, overrideAccess: true }); }],
+    afterDelete: [() => refreshHubPages(), async ({ doc, req }) => { if (req.user) await req.payload.create({ collection: 'audit-log', data: { action: 'deleted', user: req.user?.id, itemTitle: doc.title }, req, overrideAccess: true }); }],
   },
   endpoints: [{ path: '/:id/review', method: 'post', handler: reviewEndpoint }],
   fields: [

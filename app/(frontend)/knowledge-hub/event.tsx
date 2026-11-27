@@ -48,7 +48,7 @@ const CLOSED: Record<Exclude<RsvpState, 'open' | 'none' | 'past'>, string> = {
   full: 'This event is full. RSVPs are closed.',
 };
 
-export function Rsvp({ item, state, renderedAt }: { item: Item; state: RsvpState; renderedAt: number }) {
+export function Rsvp({ item, state }: { item: Item; state: RsvpState }) {
   if (state === 'none' || state === 'past') return null;
   const closes = item.rsvp?.closesAt;
   return <section id="rsvp" aria-labelledby="rsvp-h" className="max-w-[42em]">
@@ -56,7 +56,7 @@ export function Rsvp({ item, state, renderedAt }: { item: Item; state: RsvpState
     {state === 'open'
       ? <>
         {closes && <p className="m-0 mb-6 text-sm text-muted-foreground">RSVPs close on {new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: item.startsAt_tz ?? 'Asia/Jakarta' }).format(new Date(closes))}.</p>}
-        <RsvpForm event={item.id} renderedAt={renderedAt} consentText={item.rsvp!.consentText} questions={(item.rsvp?.questions ?? []).map(({ label, required, options }) => ({ label, required, options }))} />
+        <RsvpForm event={item.id} consentText={item.rsvp!.consentText} questions={(item.rsvp?.questions ?? []).map(({ label, required, options }) => ({ label, required, options }))} />
       </>
       : <p className="m-0 rounded-card bg-surface-2 p-6">{CLOSED[state]}</p>}
   </section>;

@@ -545,7 +545,7 @@ export interface Rsvp {
 export interface ReviewComment {
   id: number;
   item: number | Item;
-  author: number | User;
+  author?: (number | null) | User;
   step?: string | null;
   body: string;
   updatedAt: string;

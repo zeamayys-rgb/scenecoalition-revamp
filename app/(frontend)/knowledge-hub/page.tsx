@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { Type } from '@/payload-types';
-import { directory, hrefOf, hubHref, type Params, upcomingEvents } from '@/lib/hub';
+import { directory, hrefOf, hubHref, listingMeta, type Params, upcomingEvents } from '@/lib/hub';
 import { Shell } from '../components';
 import Directory from './Directory';
 import { EventRow } from './views';
 
-export const metadata: Metadata = {
-  title: 'Knowledge Hub | SCeNe Coalition',
-  description: 'Publications, articles, events, photos, videos and technical resources on nature-based solutions in Southeast Asia.',
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Params> }): Promise<Metadata> {
+  return {
+    title: 'Knowledge Hub | SCeNe Coalition',
+    description: 'Publications, articles, events, photos, videos and technical resources on nature-based solutions in Southeast Asia.',
+    ...listingMeta('/knowledge-hub', await searchParams),
+  };
+}
 
 // Hub index (brief 4.1): compact header with search, category tiles, upcoming events, then the latest items.
 // While a search or filter is on, or past page 1, the tiles and events strip step aside and the page is just results.

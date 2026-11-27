@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { directory, type Params, taxonomies } from '@/lib/hub';
+import { directory, listingMeta, type Params, taxonomies } from '@/lib/hub';
 import { Shell } from '../../components';
 import Directory from '../Directory';
 
 type Props = { params: Promise<{ category: string }>; searchParams: Promise<Params> };
 const find = async (slug: string) => (await taxonomies()).categories.find((c) => c.slug === slug);
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const c = await find((await params).category);
-  return c ? { title: `${c.name} | Knowledge Hub | SCeNe Coalition`, description: c.description ?? undefined } : {};
+  return c ? { title: `${c.name} | Knowledge Hub | SCeNe Coalition`, description: c.description ?? undefined, ...listingMeta(`/knowledge-hub/${c.slug}`, await searchParams) } : {};
 }
 
 // A category is the same directory with its types fixed; the layout follows the category (brief 4.2).

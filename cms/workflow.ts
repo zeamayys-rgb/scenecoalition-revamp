@@ -100,8 +100,9 @@ async function flush(req: PayloadRequest, doc: Doc) {
 // --- Hooks on the items collection -------------------------------------------------------------
 
 // beforeChange cannot tell a draft save from a live write, so remember the flag here.
-export const rememberDraftFlag: CollectionBeforeOperationHook = ({ args, req }) => {
-  req.context.draftSave = Boolean((args as { draft?: boolean }).draft);
+// Writes only: reads of items (e.g. checking an audit entry's item link) must not reset it mid-save.
+export const rememberDraftFlag: CollectionBeforeOperationHook = ({ args, operation, req }) => {
+  if (operation === 'create' || operation === 'update') req.context.draftSave = Boolean((args as { draft?: boolean }).draft);
   return args;
 };
 

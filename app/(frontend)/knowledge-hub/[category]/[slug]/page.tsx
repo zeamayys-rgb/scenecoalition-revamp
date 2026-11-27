@@ -5,6 +5,7 @@ import type { Country, Document, Item, Language, Media, Organisation, Topic, Typ
 import { rsvpState } from '@/lib/events';
 import { eventItems, hrefOf, hubHref, itemByPreviousSlug, itemBySlug, relatedItems, rsvpCount, SITE, taxonomies } from '@/lib/hub';
 import { lexicalText } from '@/lib/lexical';
+import { itemJsonLd, jsonLdString } from '@/lib/seo';
 import { Shell } from '../../../components';
 import { BackLink, CopyLink } from '../../DetailClient';
 import { Album, Body, Citation, Figure, fileFormat, fileSize, Files, readingMinutes, Transcript, YouTube } from '../../detail';
@@ -16,14 +17,24 @@ type Props = { params: Promise<{ category: string; slug: string }> };
 const objs = <T,>(v: unknown): T[] => (Array.isArray(v) ? v : v ? [v] : []).filter((x) => typeof x === 'object' && x) as T[];
 const day = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(iso));
 
+// Cached for five minutes; publishing or unpublishing an item refreshes it at once (cms/collections/Items.ts).
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const item = await itemBySlug((await params).slug);
+  const [item, tx] = await Promise.all([itemBySlug((await params).slug), taxonomies()]);
   if (!item) return {};
   const image = objs<Media>(item.seo?.image ?? item.cover)[0];
+  const title = item.seo?.title || item.title;
+  const description = item.seo?.description || item.summary;
+  const href = hrefOf(item, tx);
+  const images = image?.url ? [{ url: image.sizes?.wide?.url ?? image.url, alt: image.alt }] : [{ url: '/images/asean.png', alt: 'ASEAN regional map from SCeNe project assets' }];
   return {
-    title: `${item.seo?.title || item.title} | SCeNe Coalition`,
-    description: item.seo?.description || item.summary,
-    openGraph: { title: item.seo?.title || item.title, description: item.seo?.description || item.summary, images: image?.url ? [image.sizes?.wide?.url ?? image.url] : undefined },
+    title: `${title} | SCeNe Coalition`,
+    description,
+    alternates: { canonical: href },
+    openGraph: { type: 'article', url: href, siteName: 'SCeNe Coalition', title, description, images, publishedTime: item.publishedAt, modifiedTime: item.updatedAt },
+    twitter: { card: 'summary_large_image', title, description, images: images.map((i) => i.url) },
     // Samples exist only to review layouts; keep them out of search engines.
     robots: item.isSample ? { index: false, follow: false } : undefined,
   };
@@ -54,9 +65,7 @@ export default async function ItemPage({ params }: Props) {
   const isEvent = t === 'event' && Boolean(item.startsAt);
   const state = isEvent ? rsvpState(item, await rsvpCount(item.id)) : 'none';
   const linked = state === 'past' ? await eventItems(item.id) : [];
-  // RSVP spam check: minimum time between page render and submit. Server component, so this runs once per request.
-  // eslint-disable-next-line react-hooks/purity
-  const renderedAt = Date.now();
+  const jsonLd = itemJsonLd(item, url, SITE, [{ name: 'Knowledge Hub', url: `${SITE}/knowledge-hub` }, { name: cat.name, url: `${SITE}${catPath}` }]);
 
   // Metadata rows; filter values link back into the directory (brief 4.3 "tags that link into the directory").
   const rows: [string, React.ReactNode][] = [
@@ -74,6 +83,7 @@ export default async function ItemPage({ params }: Props) {
 
   const share = 'button button-secondary min-h-10 px-4';
   return <Shell><main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
     <article>
       <header className="border-b border-line bg-surface px-[var(--pad-x)] pb-10 pt-10">
         <BackLink href={catPath} label={`All ${cat.name.toLowerCase()}`} />
@@ -110,7 +120,7 @@ export default async function ItemPage({ params }: Props) {
             {state === 'past' && <Recap item={item} linked={linked} hrefOf={(i) => hrefOf(i, tx)} />}
             <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} item={item.id} />
             <Agenda item={item} />
-            <Rsvp item={item} state={state} renderedAt={renderedAt} />
+            <Rsvp item={item} state={state} />
           </>}
         </div>
 

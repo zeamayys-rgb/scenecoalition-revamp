@@ -29,7 +29,7 @@ function Title({ item, href, className }: { item: Item; href: string; className:
     <Link href={href} className="after:absolute after:inset-0 group-hover:text-primary focus-visible:outline-none">{item.title}</Link>
   </h3>;
 }
-const card = 'group relative flex min-w-0 flex-col bg-surface has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-spring';
+const card = 'group relative flex min-w-0 flex-col bg-surface has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary';
 
 function Tags({ item, tagHref }: { item: Item; tagHref: (topic: Topic) => string }) {
   const topics = (item.topics ?? []).map((t) => obj<Topic>(t)).filter((t): t is Topic => Boolean(t));
@@ -75,7 +75,7 @@ export function MediaTile({ item, href }: { item: Item; href: string }) {
 export function PublicationRow({ item, href }: { item: Item; href: string }) {
   const files = (item.files ?? []).map((f) => ({ ...f, doc: obj<Document>(f.file) })).filter((f) => f.doc?.url);
   const first = files[0]?.doc;
-  return <article className="group relative grid gap-4 bg-surface p-6 md:grid-cols-[64px_minmax(0,1fr)_auto] md:items-center has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-spring">
+  return <article className="group relative grid gap-4 bg-surface p-6 md:grid-cols-[64px_minmax(0,1fr)_auto] md:items-center has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
     <span className="w-fit rounded-control bg-primary-tint px-2 py-1 text-xs font-semibold text-primary-deep">{format(first) || 'Link'}</span>
     <div className="flex min-w-0 flex-col gap-2">
       <span className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wide text-primary">{typeName(item)}{item.year && <span className="text-muted-foreground">{item.year}</span>}<Sample item={item} /></span>
@@ -90,7 +90,7 @@ export function PublicationRow({ item, href }: { item: Item; href: string }) {
 
 export function EventRow({ item, href }: { item: Item; href: string }) {
   const start = item.startsAt;
-  return <article className="group relative grid grid-cols-[64px_minmax(0,1fr)] gap-4 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-spring">
+  return <article className="group relative grid grid-cols-[64px_minmax(0,1fr)] gap-4 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
     {start && <time dateTime={start} className="flex flex-col items-center justify-center rounded-card border border-line py-2 text-primary">
       <span className="font-display text-3xl font-semibold leading-none">{day(start, item.startsAt_tz, { day: 'numeric' })}</span>
       <span className="text-xs font-semibold uppercase">{day(start, item.startsAt_tz, { month: 'short' })}</span>
@@ -107,7 +107,7 @@ export function EventRow({ item, href }: { item: Item; href: string }) {
 }
 
 export function ResourceRow({ item, href }: { item: Item; href: string }) {
-  return <article className="group relative flex flex-col gap-2 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-spring">
+  return <article className="group relative flex flex-col gap-2 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
     <span className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wide text-primary">
       {typeName(item)}{item.version && <span className="text-muted-foreground">v{item.version.replace(/^v/, '')}</span>}<Sample item={item} />
     </span>

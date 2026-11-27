@@ -6,6 +6,7 @@ import { headers } from 'next/headers';
 import { getPayload } from 'payload';
 import { record } from '@/cms/stats';
 import { sendEmail } from '@/lib/email';
+import { refreshHubPages } from '@/lib/revalidate';
 import { ics, rsvpState } from '@/lib/events';
 import { hrefOf, SITE, taxonomies } from '@/lib/hub';
 
@@ -56,6 +57,7 @@ export async function submitRsvp(_: RsvpResult, form: FormData): Promise<RsvpRes
   if (!existing.totalDocs) {
     await payload.create({ collection: 'rsvps', data: { event: id, name, email, organisation: fields.organisation?.trim().slice(0, 200), answers, consent: true, consentText: event.rsvp?.consentText, ipHash } });
     await record(payload, [{ m: 'rsvp', k: String(id), item: id }]); // a count only; kept after the RSVP itself is deleted
+    if (event.rsvp?.capacity) refreshHubPages(); // the cached page must show "full" once it is
   }
 
   const url = SITE + hrefOf(event, await taxonomies());

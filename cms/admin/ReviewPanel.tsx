@@ -37,7 +37,7 @@ export default async function ReviewPanel({ id, payload, req }: UIFieldServerPro
             {comments.map((c) => (
               <li key={c.id} style={{ borderLeft: '3px solid var(--theme-elevation-150)', paddingLeft: 12 }}>
                 <p style={{ margin: 0, ...muted, fontSize: 13 }}>
-                  {typeof c.author === 'object' ? c.author.name : 'Someone'} · {STEP_LABEL[c.step ?? 'comment'] ?? 'Commented'} · {when(c.createdAt)}
+                  {c.author && typeof c.author === 'object' ? c.author.name : 'Someone'} · {STEP_LABEL[c.step ?? 'comment'] ?? 'Commented'} · {when(c.createdAt)}
                 </p>
                 <p style={{ margin: '4px 0 0', whiteSpace: 'pre-wrap' }}>{c.body}</p>
               </li>

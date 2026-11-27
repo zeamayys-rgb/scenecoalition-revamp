@@ -149,3 +149,13 @@ export async function eventItems(id: number) {
 
 // Places taken. A count is not personal data, so it runs with full access; the entries themselves stay Admin-only.
 export const rsvpCount = async (id: number) => (await (await payload()).count({ collection: 'rsvps', where: { event: { equals: id } } })).totalDocs;
+
+// Directory metadata: filtered and sorted views point search engines at the plain list (page 2+ keeps its page);
+// search results are not indexed, but their links are followed.
+export function listingMeta(path: string, params: Params) {
+  const page = Number(params.page) > 1 ? Number(params.page) : 1;
+  return {
+    alternates: { canonical: page > 1 ? `${path}?page=${page}` : path },
+    robots: params.q ? { index: false, follow: true } : undefined,
+  };
+}

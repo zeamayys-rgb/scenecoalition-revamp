@@ -11,7 +11,8 @@ export const ReviewComments: CollectionConfig = {
   defaultSort: 'createdAt',
   fields: [
     { name: 'item', type: 'relationship', relationTo: 'items', required: true, index: true },
-    { name: 'author', type: 'relationship', relationTo: 'users', required: true },
+    // Not required: deleting a user keeps their comments, shown as "Someone".
+    { name: 'author', type: 'relationship', relationTo: 'users' },
     { name: 'step', type: 'text' },
     { name: 'body', type: 'textarea', required: true },
   ],
