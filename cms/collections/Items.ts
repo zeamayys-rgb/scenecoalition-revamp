@@ -52,7 +52,7 @@ const pulloutBlock: Block = {
 const body: Field = {
   name: 'body',
   type: 'richText',
-  admin: { condition: when('article', 'technical') },
+  admin: { condition: when('article', 'technical', 'event'), description: 'The main text. For events: the description, speakers and practical details (the agenda has its own field).' },
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       // h1 is the page title, so the body starts at h2.
@@ -79,6 +79,16 @@ const ids = (v: unknown): number[] =>
 
 // Copies what the public directory filters and searches on into plain columns, so it is one query (brief 4.4).
 // ponytail: topic and file names are copied at save time; renaming a topic updates the index when each item is next saved.
+// Publishing under a new slug keeps the old one, so shared links still reach the item.
+const keepPublishedSlug: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
+  if (operation !== 'update' || data._status !== 'published' || !originalDoc?.id) return data;
+  const live = await req.payload.findByID({ collection: 'items', id: originalDoc.id, depth: 0, draft: false, req, overrideAccess: true, disableErrors: true });
+  if (live?._status === 'published' && live.slug && data.slug && live.slug !== data.slug) {
+    data.previousSlugs = [...new Set([...(originalDoc.previousSlugs ?? []), live.slug])].filter((x) => x !== data.slug);
+  }
+  return data;
+};
+
 const indexForDirectory: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
   const doc = { ...originalDoc, ...data };
   const lookup = async (collection: 'topics' | 'documents', list: number[]) =>
@@ -109,7 +119,7 @@ export const Items: CollectionConfig = {
   defaultSort: '-publishedAt',
   hooks: {
     beforeOperation: [rememberDraftFlag],
-    beforeChange: [indexForDirectory, enforceReview],
+    beforeChange: [indexForDirectory, enforceReview, keepPublishedSlug],
     afterChange: [writeReviewEffects],
     // Comments belong to the item; the audit log keeps the title.
     beforeDelete: [async ({ id, req }) => { await req.payload.delete({ collection: 'review-comments', where: { item: { equals: id } }, req, overrideAccess: true }); }],
@@ -346,6 +356,14 @@ export const Items: CollectionConfig = {
       defaultValue: () => new Date().toISOString(),
       admin: { position: 'sidebar' },
     },
+    {
+      name: 'editorNotes',
+      label: 'Notes for editors',
+      type: 'textarea',
+      admin: { position: 'sidebar', description: 'Never shown on the site. The import lists what to check here.' },
+    },
+    // Slugs this item was published under before; the detail page redirects them here (PLAN.md 7.4).
+    { name: 'previousSlugs', type: 'text', hasMany: true, index: true, admin: { hidden: true } },
     { name: 'isSample', label: 'Sample item', type: 'checkbox', defaultValue: false, index: true, admin: { position: 'sidebar', description: 'Placeholder content for reviewing layouts. Never shown as real work.' } },
     // Filled by indexForDirectory on every save; never edited by hand.
     { name: 'searchText', type: 'textarea', admin: { hidden: true } },

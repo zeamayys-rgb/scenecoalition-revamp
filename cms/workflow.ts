@@ -48,7 +48,7 @@ export function refuse(action: Action, who: { role: Role; edited: boolean }, sta
 }
 
 // Fingerprint of everything a reader sees. Approval stores it; publishing needs the same fingerprint.
-const SKIP = new Set(['id', 'review', '_status', 'createdAt', 'updatedAt', 'searchText', 'formats', 'filterYear', 'archivedCount', 'attendees']);
+const SKIP = new Set(['id', 'review', '_status', 'createdAt', 'updatedAt', 'searchText', 'formats', 'filterYear', 'archivedCount', 'attendees', 'editorNotes', 'previousSlugs']);
 const norm = (v: unknown, top = false): unknown => {
   if (Array.isArray(v)) return v.length ? v.map((x) => norm(x)) : undefined;
   if (v && typeof v === 'object') {

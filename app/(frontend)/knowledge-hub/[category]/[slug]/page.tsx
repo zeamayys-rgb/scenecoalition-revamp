@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import type { Country, Document, Item, Language, Media, Organisation, Topic, Type } from '@/payload-types';
 import { rsvpState } from '@/lib/events';
-import { eventItems, hrefOf, hubHref, itemBySlug, relatedItems, rsvpCount, SITE, taxonomies } from '@/lib/hub';
+import { eventItems, hrefOf, hubHref, itemByPreviousSlug, itemBySlug, relatedItems, rsvpCount, SITE, taxonomies } from '@/lib/hub';
 import { lexicalText } from '@/lib/lexical';
 import { Shell } from '../../../components';
 import { BackLink, CopyLink } from '../../DetailClient';
@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ItemPage({ params }: Props) {
   const { category, slug } = await params;
   const [item, tx] = await Promise.all([itemBySlug(slug), taxonomies()]);
-  if (!item) notFound();
+  if (!item) {
+    const moved = await itemByPreviousSlug(slug);
+    if (moved) permanentRedirect(hrefOf(moved, tx));
+    notFound();
+  }
   const href = hrefOf(item, tx);
   if (href !== `/knowledge-hub/${category}/${slug}`) redirect(href); // the category in the URL follows the item's type
 
@@ -97,13 +101,14 @@ export default async function ItemPage({ params }: Props) {
             <Transcript text={item.transcript} />
           </div>}
           {t === 'gallery' && <Album item={item} />}
-          {(t === 'article' || t === 'technical') && cover && <Figure media={cover} priority />}
+          {(t === 'article' || t === 'technical' || isEvent) && cover && <Figure media={cover} priority />}
           {(t === 'article' || t === 'technical') && <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} item={item.id} />}
           {t === 'technical' && !item.body && item.externalUrl && <p className="m-0 max-w-[60ch]">The documentation lives on <a className="font-semibold text-primary underline underline-offset-4" href={item.externalUrl} target="_blank" rel="noopener noreferrer">{new URL(item.externalUrl).hostname}</a>.</p>}
           {t === 'publication' && <><Files item={item} /><Citation text={item.citation} /></>}
           {isEvent && <>
             <EventFacts item={item} />
             {state === 'past' && <Recap item={item} linked={linked} hrefOf={(i) => hrefOf(i, tx)} />}
+            <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} item={item.id} />
             <Agenda item={item} />
             <Rsvp item={item} state={state} renderedAt={renderedAt} />
           </>}

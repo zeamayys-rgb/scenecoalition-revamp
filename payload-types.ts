@@ -142,6 +142,9 @@ export interface Item {
    * Where the resource lives elsewhere, e.g. a GitHub repository, external docs or a publisher page.
    */
   externalUrl?: string | null;
+  /**
+   * The main text. For events: the description, speakers and practical details (the agenda has its own field).
+   */
   body?: {
     root: {
       type: string;
@@ -283,6 +286,11 @@ export interface Item {
    */
   slug: string;
   publishedAt: string;
+  /**
+   * Never shown on the site. The import lists what to check here.
+   */
+  editorNotes?: string | null;
+  previousSlugs?: string[] | null;
   /**
    * Placeholder content for reviewing layouts. Never shown as real work.
    */
@@ -884,6 +892,8 @@ export interface ItemsSelect<T extends boolean = true> {
       };
   slug?: T;
   publishedAt?: T;
+  editorNotes?: T;
+  previousSlugs?: T;
   isSample?: T;
   searchText?: T;
   formats?: T;

@@ -115,6 +115,11 @@ export async function upcomingEvents(limit = 3) {
   })).docs;
 }
 
+// A published item that used to live at this slug (renamed after publishing).
+export async function itemByPreviousSlug(slug: string) {
+  return (await (await payload()).find({ collection: 'items', where: { previousSlugs: { in: [slug] } }, depth: 0, limit: 1, overrideAccess: false })).docs[0];
+}
+
 export async function itemBySlug(slug: string) {
   // depth 2 so uploads inside the article body and gallery images arrive with their URLs and sizes.
   return (await (await payload()).find({ collection: 'items', where: { slug: { equals: slug } }, depth: 2, limit: 1, overrideAccess: false })).docs[0];

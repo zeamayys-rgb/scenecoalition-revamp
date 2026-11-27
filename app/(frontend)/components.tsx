@@ -11,10 +11,20 @@ export const offers = [
   { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects — directing market demand and climate finance to where it counts.' },
 ];
 
+// Knowledge Hub menu. Slugs match the CMS categories; descriptions are the categories' own.
+// ponytail: listed here so the header needs no database call on every page; update it if a category is added or renamed.
+export const hubCategories = [
+  { slug: 'publications', name: 'Publications', outcome: 'Reports, modules and papers to download.' },
+  { slug: 'articles', name: 'Articles', outcome: 'News, press releases, blogs and stories from the field.' },
+  { slug: 'events', name: 'Events', outcome: 'Upcoming and past events, with agendas and recordings.' },
+  { slug: 'gallery', name: 'Gallery', outcome: 'Photos, event albums and videos.' },
+  { slug: 'technical-resources', name: 'Technical Resources', outcome: 'API references and developer documentation.' },
+];
+
 export function Header() {
   return <header className="site-header">
     <Link className="brand" href="/" aria-label="SCeNe Coalition home"><Image src="/images/scene-logo.png" alt="SCeNe Coalition" width={360} height={133} priority /></Link>
-    <HeaderNavigation offers={offers} />
+    <HeaderNavigation offers={offers} hub={hubCategories} />
   </header>;
 }
 
