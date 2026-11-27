@@ -5,7 +5,7 @@ import {
   lexicalEditor,
   UploadFeature,
 } from '@payloadcms/richtext-lexical';
-import type { Block, CollectionConfig, Field, Validate } from 'payload';
+import type { Block, CollectionBeforeChangeHook, CollectionConfig, Field, Validate } from 'payload';
 import { slugify } from '../../lib/slug';
 import { youtubeId } from '../../lib/youtube';
 import { isAdmin, publishedOrSignedIn, signedIn } from '../access';
@@ -72,6 +72,34 @@ export const timezones = [
 
 const dateTime = { pickerAppearance: 'dayAndTime' as const };
 
+// Plain text of a Lexical body, including pull-out and caption text, for the search index.
+const lexicalText = (node: unknown): string => {
+  if (!node || typeof node !== 'object') return '';
+  const n = node as { text?: string; root?: unknown; children?: unknown[]; fields?: { text?: string; caption?: string } };
+  return [n.text, n.fields?.text, n.fields?.caption, lexicalText(n.root), ...(n.children ?? []).map(lexicalText)].filter(Boolean).join(' ');
+};
+
+const ids = (v: unknown): number[] =>
+  (Array.isArray(v) ? v : v ? [v] : []).map((x) => (typeof x === 'object' ? (x as { id: number }).id : x)).filter(Boolean);
+
+// Copies what the public directory filters and searches on into plain columns, so it is one query (brief 4.4).
+// ponytail: topic and file names are copied at save time; renaming a topic updates the index when each item is next saved.
+const indexForDirectory: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
+  const doc = { ...originalDoc, ...data };
+  const lookup = async (collection: 'topics' | 'documents', list: number[]) =>
+    list.length ? (await req.payload.find({ collection, where: { id: { in: list } }, depth: 0, limit: list.length, pagination: false, req })).docs : [];
+  const topics = (await lookup('topics', ids(doc.topics))) as { name: string }[];
+  const files = (await lookup('documents', ids((doc.files ?? []).map((f: { file: unknown }) => f.file)))) as { filename?: string | null; mimeType?: string | null }[];
+  data.searchText = [
+    doc.title, doc.summary, lexicalText(doc.body), doc.transcript, doc.citation, doc.venue,
+    ...(doc.authors ?? []).map((a: { name: string }) => a.name), ...topics.map((t) => t.name), ...files.map((f) => f.filename),
+  ].filter(Boolean).join(' ').replace(/\s+/g, ' ');
+  data.formats = [...new Set(files.map((f) => (f.mimeType === 'application/pdf' ? 'pdf' : 'docx')))];
+  const when = doc.template === 'event' ? doc.startsAt : doc.publishedAt;
+  data.filterYear = doc.year ?? (when ? new Date(when).getUTCFullYear() : undefined);
+  return data;
+};
+
 export const Items: CollectionConfig = {
   slug: 'items',
   labels: { singular: 'Hub item', plural: 'Hub items' },
@@ -84,6 +112,7 @@ export const Items: CollectionConfig = {
   access: { read: publishedOrSignedIn, create: signedIn, update: signedIn, delete: isAdmin },
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
   defaultSort: '-publishedAt',
+  hooks: { beforeChange: [indexForDirectory] },
   fields: [
     {
       type: 'tabs',
@@ -270,6 +299,10 @@ export const Items: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'isSample', label: 'Sample item', type: 'checkbox', defaultValue: false, index: true, admin: { position: 'sidebar', description: 'Placeholder content for reviewing layouts. Never shown as real work.' } },
+    // Filled by indexForDirectory on every save; never edited by hand.
+    { name: 'searchText', type: 'textarea', admin: { hidden: true } },
+    { name: 'formats', type: 'select', hasMany: true, options: ['pdf', 'docx'], admin: { hidden: true } },
+    { name: 'filterYear', type: 'number', index: true, admin: { hidden: true } },
     { name: 'legacyId', label: 'Old site ID', type: 'number', index: true, admin: { position: 'sidebar', readOnly: true, description: 'From scenecoalition.org/knowledge-hub/post/{id}. Used for redirects.' } },
   ],
 };

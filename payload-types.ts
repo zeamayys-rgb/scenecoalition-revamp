@@ -236,6 +236,9 @@ export interface Item {
    * Placeholder content for reviewing layouts. Never shown as real work.
    */
   isSample?: boolean | null;
+  searchText?: string | null;
+  formats?: ('pdf' | 'docx')[] | null;
+  filterYear?: number | null;
   /**
    * From scenecoalition.org/knowledge-hub/post/{id}. Used for redirects.
    */
@@ -635,6 +638,9 @@ export interface ItemsSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   isSample?: T;
+  searchText?: T;
+  formats?: T;
+  filterYear?: T;
   legacyId?: T;
   updatedAt?: T;
   createdAt?: T;

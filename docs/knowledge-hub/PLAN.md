@@ -1,6 +1,6 @@
 # Knowledge Hub revamp: Phase 0 audit and plan
 
-**Status: Phase 1 built locally, waiting for review.**
+**Status: Phases 1 and 2 built locally; Phase 2 waiting for review.**
 Prepared 22 November 2026 against "Handoff brief: SCeNe Coalition Knowledge Hub revamp". Decisions added 26 November 2026.
 
 ## Decisions (26 November 2026)

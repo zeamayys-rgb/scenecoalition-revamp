@@ -173,7 +173,8 @@ const titles: Record<string, string[]> = {
 
 const removed = await payload.delete({ collection: 'items', where: { isSample: { equals: true } } });
 const day = 86_400_000;
-const at = (offsetDays: number, hour = 9) => new Date(Math.floor(Date.now() / day) * day + offsetDays * day + hour * 3_600_000).toISOString();
+// `hour` is Jakarta time (UTC+7), matching the events' Asia/Jakarta time zone.
+const at = (offsetDays: number, hour = 9) => new Date(Math.floor(Date.now() / day) * day + offsetDays * day + (hour - 7) * 3_600_000).toISOString();
 
 // Events first, so albums and videos can point at the past one.
 const eventPlans = [
