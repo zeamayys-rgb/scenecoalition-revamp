@@ -8,5 +8,14 @@ export const t = {
   explore: 'Explore the Criteria',
   downloadPdf: 'Download the full PDF',
   fileNote: (megabytes: number) => `PDF, ${megabytes} MB`,
+  criterion: (id: number) => `Criterion ${id}`,
+  arc: (id: string) => `Arc ${id}`,
+  // "How it works": the primer that makes the explorer readable.
+  primer: {
+    criteria: { heading: 'The criteria', hint: 'Select a criterion to open it in the explorer.' },
+    arcs: { heading: 'The progression arcs', hint: 'Select an arc to open it in the explorer.' },
+    levels: { heading: 'The two levels', diagram: 'Half-circle diagram: the inner ring is Minimum, the outer ring is Enhanced.' },
+    handover: 'Pick a criterion, then read it arc by arc.',
+  },
   closing: { heading: 'Read the full Criteria.' },
 };
