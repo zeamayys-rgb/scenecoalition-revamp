@@ -1,11 +1,22 @@
 'use client';
 
+import { Fragment, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
-import { parseSelection, toQuery } from '@/lib/nbs-criteria';
-import type { ArcId } from '@/lib/nbs-criteria';
+import { useSearchParams } from 'next/navigation';
+import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
+import { arcs, criteriaOf, levels, parseSelection, pillars, select, toQuery } from '@/lib/nbs-criteria';
+import type { ArcId, Cell, Criterion, LevelId, Pillar, Selection } from '@/lib/nbs-criteria';
+import { t } from './strings';
 
-// A link from the primer into the explorer. It puts the selection in the URL (the explorer reads it from there),
-// then moves the view and the keyboard focus to the explorer. Without JavaScript it is a plain link to the same view.
+// The explorer shows one cell of the Criteria at a time: sub-criterion × arc × level → a list of activities.
+// The URL is its only state (?c=1A&arc=A): links can be shared, Back works, and nothing is fetched when a filter changes.
+
+const EN = { lang: 'en' } as const; // Criteria text is English in every language of the site
+const DEFAULT = parseSelection();
+const go = (next: Selection) => window.history.pushState(null, '', toQuery(next));
+
+// A link from the primer into the explorer. It puts the selection in the URL, then moves the view and the keyboard
+// focus to the explorer. Without JavaScript it is a plain link to the same view.
 export function SelectLink({ criterion, arc, className, children }: { criterion?: number; arc?: ArcId; className?: string; children: ReactNode }) {
   return <a
     className={className}
@@ -16,11 +27,201 @@ export function SelectLink({ criterion, arc, className, children }: { criterion?
       const now = new URLSearchParams(window.location.search);
       // An arc link keeps the sub-criterion the visitor is on, unless that one has no table for the arc.
       const kept = parseSelection(criterion ? String(criterion) : now.get('c'), arc ?? now.get('arc'));
-      const next = arc && kept.arc !== arc ? parseSelection(null, arc) : kept;
-      window.history.pushState(null, '', toQuery(next));
+      go(arc && kept.arc !== arc ? parseSelection(null, arc) : kept);
       const explorer = document.getElementById('explorer');
       explorer?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       explorer?.focus({ preventScroll: true });
     }}
   >{children}</a>;
+}
+
+// The default view (1.A, Arc A) is the fallback, so it is in the page's HTML and shows before, or without, JavaScript.
+export default function Explorer() {
+  return <Suspense fallback={<View sel={DEFAULT} />}><FromUrl /></Suspense>;
+}
+
+function FromUrl() {
+  const params = useSearchParams();
+  return <View live sel={parseSelection(params.get('c'), params.get('arc'))} />;
+}
+
+const legend = 'mb-2 block p-0 text-xs font-semibold text-muted-foreground';
+// One option of a filter: a real radio button, drawn as a button. Selected is shown by an ink ring and the group's tint, not by colour alone.
+const option = 'flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line bg-surface px-3 py-2 text-sm font-semibold transition-colors duration-150 hover:border-ink has-checked:border-ink has-checked:bg-pillar-tint has-checked:ring-1 has-checked:ring-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink';
+const disc = 'flex size-9 flex-none items-center justify-center rounded-full bg-pillar font-display text-xl font-semibold leading-none text-forest';
+
+// `live` is false for the copy in the page's HTML. While the page loads, both copies can be in the document at once,
+// and the browser lets only one <details> of a named group be open, so only the live copy names its group.
+function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
+  const { pillar, criterion, sub, arc } = sel;
+  const trail = [pillar.label, t.criterion(criterion.id), ...(sub.arcs ? [sub.code] : []), ...(arc ? [t.arc(arc)] : [])];
+
+  return <section id="explorer" tabIndex={-1} aria-labelledby="explorer-title" data-pillar={pillar.id} className="bg-surface pb-[var(--section-y)] pt-[var(--section-y)] outline-none">
+    <h2 id="explorer-title" className="px-[var(--pad-x)]">{t.explorer.heading}</h2>
+
+    {/* Where you are, always in view. It is also the live region: a screen reader hears the new place after each change. */}
+    <p className="nc-trail mb-0 mt-8 flex min-h-11 items-center border-y border-line bg-surface px-[var(--pad-x)] py-2 text-sm font-semibold" aria-live="polite" aria-atomic="true">
+      <span className="sr-only">{t.explorer.trail}: </span>
+      {trail.map((place, i) => <Fragment key={place}>{i > 0 && <><span className="sr-only">, </span><span className="mx-2 text-muted-foreground" aria-hidden="true">›</span></>}{place}</Fragment>)}
+    </p>
+
+    <div className="px-[var(--pad-x)] pt-8 xl:flex xl:items-start xl:gap-12">
+      <Filters sel={sel} />
+
+      <div className="min-w-0 max-w-4xl flex-1 max-xl:mt-10">
+        {sub.arcs
+          ? <>
+            <h3 className="m-0 font-display text-2xl font-semibold leading-snug">
+              <span className="mb-3 flex w-fit items-center rounded-control bg-pillar px-3 py-1 text-3xl leading-none text-forest">{sub.code}</span>
+              <span {...EN}>{sub.statement}</span>
+            </h3>
+            {sub.description && <Description key={sub.code} text={sub.description} />}
+
+            <div className="mt-8 border-t border-line">
+              {arcs.map((a) => {
+                const cell = sub.arcs?.[a.id];
+                if (!cell) return <div key={a.id} className="flex items-center gap-4 border-b border-line py-4 text-muted-foreground">
+                  <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
+                  <span><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm">{t.explorer.notCovered}</span></span>
+                </div>;
+                return <details key={a.id} name={live ? 'nc-arc' : undefined} open={arc === a.id} className="group border-b border-line" onToggle={(event) => { if (event.currentTarget.open && arc !== a.id) go(select(sub, a.id)); }}>
+                  <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                    <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
+                    <span className="flex-1"><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm text-muted-foreground">{t.explorer.counts(cell.minimum.length, cell.enhanced.length)}</span></span>
+                    <ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="pb-8 pt-2"><Levels cell={cell} /></div>
+                </details>;
+              })}
+            </div>
+            {pillar.arcNote && arcs.some((a) => !sub.arcs?.[a.id]) && <p className="mb-0 mt-4 text-sm leading-relaxed text-muted-foreground" {...EN}>{pillar.arcNote}</p>}
+          </>
+          : <NoTables criterion={criterion} />}
+
+        <Disclosures pillar={pillar} />
+      </div>
+    </div>
+  </section>;
+}
+
+// The cascade: group → criterion → sub-criterion. Each control asks one question and offers at most three options.
+// A level with a single option is shown as plain text, not as a control. Changing a level resets the ones below it
+// to their first option and keeps the arc when the new sub-criterion has a table for it.
+function Filters({ sel }: { sel: Selection }) {
+  const options = criteriaOf(sel.pillar);
+  const subs = sel.criterion.subCriteria;
+  return <div className="nc-side grid flex-none gap-6 xl:w-88">
+    <fieldset className="m-0 min-w-0 border-0 p-0">
+      <legend className={legend}>{t.explorer.group}</legend>
+      <div className="grid grid-cols-3 gap-2">
+        {pillars.map((p) => <label key={p.id} data-pillar={p.id} className={`${option} justify-center`}>
+          <input className="sr-only" type="radio" name="nc-group" checked={p === sel.pillar} onChange={() => go(select(criteriaOf(p)[0].subCriteria[0], sel.arc))} />
+          <span className="size-3 flex-none rounded-full bg-pillar" aria-hidden="true" />{p.label}
+        </label>)}
+      </div>
+    </fieldset>
+
+    {options.length > 1
+      ? <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={legend}>{t.explorer.criterion}</legend>
+        <div className="grid gap-2">
+          {options.map((c) => <label key={c.id} className={`${option} items-start gap-3 py-3`}>
+            <input className="sr-only" type="radio" name="nc-criterion" checked={c === sel.criterion} onChange={() => go(select(c.subCriteria[0], sel.arc))} />
+            <span className={disc} aria-hidden="true">{c.id}</span>
+            <span className="font-normal leading-snug" {...EN}><span className="sr-only">{t.criterion(c.id)}: </span>{c.title}</span>
+          </label>)}
+        </div>
+      </fieldset>
+      : <div>
+        <span className={legend}>{t.explorer.criterion}</span>
+        <p className="m-0 flex items-start gap-3 text-sm leading-snug"><span className={disc} aria-hidden="true">{sel.criterion.id}</span><span {...EN}><span className="sr-only">{t.criterion(sel.criterion.id)}: </span>{sel.criterion.title}</span></p>
+      </div>}
+
+    {sel.sub.arcs && (subs.length > 1
+      ? <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={legend}>{t.explorer.sub}</legend>
+        <div className="flex flex-wrap gap-2">
+          {subs.map((s) => <label key={s.code} className={`${option} min-w-16 justify-center`}>
+            <input className="sr-only" type="radio" name="nc-sub" checked={s === sel.sub} onChange={() => go(select(s, sel.arc))} />{s.code}
+          </label>)}
+        </div>
+      </fieldset>
+      : <div>
+        <span className={legend}>{t.explorer.sub}</span>
+        <p className="m-0 text-sm font-semibold">{sel.sub.code}</p>
+      </div>)}
+  </div>;
+}
+
+// A sub-criterion's description, clamped to three lines until asked for.
+function Description({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return <div className="mt-4">
+    <p className={`m-0 leading-relaxed text-muted-foreground ${open ? '' : 'line-clamp-3'}`} {...EN}>{text}</p>
+    <button type="button" className="mt-2 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold text-primary underline-offset-4 hover:underline" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t.explorer.readLess : t.explorer.readMore}</button>
+  </div>;
+}
+
+// One arc of one sub-criterion: the two lists of activities, verbatim. Side by side on wide screens, with an arrow for
+// the direction of progress. On narrow screens a two-option switch shows one list at a time; print shows both.
+function Levels({ cell }: { cell: Cell }) {
+  const [shown, setShown] = useState<LevelId>('minimum');
+  return <>
+    <div className="mb-4 grid grid-cols-2 gap-2 md:hidden print:hidden" role="group" aria-label={t.explorer.level}>
+      {levels.map((level) => <button key={level.id} type="button" aria-pressed={shown === level.id} onClick={() => setShown(level.id)} className="min-h-11 cursor-pointer rounded-control border border-line bg-surface px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-pillar-tint aria-pressed:ring-1 aria-pressed:ring-ink">{level.label} ({cell[level.id].length})</button>)}
+    </div>
+    <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      {levels.map((level, i) => <Fragment key={level.id}>
+        {i > 0 && <ArrowRight className="mt-6 size-5 text-muted-foreground max-md:hidden print:hidden" aria-hidden="true" />}
+        <div className={`rounded-card border p-6 ${i > 0 ? 'border-pillar bg-pillar-tint' : 'border-line bg-surface'} ${shown === level.id ? '' : 'max-md:hidden print:block'}`}>
+          <h5 className="m-0 text-sm font-semibold" {...EN}>{level.pdfLabel}</h5>
+          <p className="mb-4 mt-1 text-xs">{t.explorer.activities(cell[level.id].length)}</p>
+          <ul className="m-0 grid list-disc gap-3 pl-5 text-sm leading-relaxed wrap-break-word" {...EN}>
+            {cell[level.id].map((activity) => <li key={activity}>{activity}</li>)}
+          </ul>
+        </div>
+      </Fragment>)}
+    </div>
+  </>;
+}
+
+// Criterion 5 has no arc tables: its sub-criteria are statements only, and the publication points to the ICVCM for detail.
+function NoTables({ criterion }: { criterion: Criterion }) {
+  return <>
+    <h3 className="m-0 font-display text-2xl font-semibold leading-snug">
+      <span className="mb-3 flex w-fit items-center rounded-control bg-pillar px-3 py-1 text-3xl leading-none text-forest">{t.criterion(criterion.id)}</span>
+      <span {...EN}>{criterion.title}</span>
+    </h3>
+    <p className="mb-0 mt-4 leading-relaxed text-muted-foreground" {...EN}>{criterion.intro}</p>
+
+    <h4 className="mb-0 mt-10 text-sm font-semibold">{t.explorer.noTables.subs}</h4>
+    <ul className="m-0 mt-3 list-none border-t border-line p-0" {...EN}>
+      {criterion.subCriteria.map((s) => <li key={s.code} className="flex gap-4 border-b border-line py-3 leading-relaxed"><strong className="w-10 flex-none font-semibold">{s.code}</strong><span>{s.statement}</span></li>)}
+    </ul>
+
+    <p className="mb-0 mt-8 rounded-card border border-pillar bg-pillar-tint p-6 leading-relaxed" {...EN}>{criterion.noTableNote}</p>
+
+    <h4 className="mb-0 mt-10 text-sm font-semibold">{t.explorer.noTables.related}</h4>
+    <ul className="m-0 mt-3 list-none border-t border-line p-0" {...EN}>
+      {criterion.relatedArcs?.map((related) => <li key={related.arc} className="flex gap-4 border-b border-line py-4">
+        <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{related.arc}</span>
+        <span><strong className="block font-semibold"><span className="sr-only">{t.arc(related.arc)}: </span>{arcs.find((a) => a.id === related.arc)?.name}</strong><span className="mt-1 block text-sm leading-relaxed">{related.text}</span></span>
+      </li>)}
+    </ul>
+
+    <a className="button button-secondary mt-8" href="https://icvcm.org" target="_blank" rel="noopener noreferrer">{t.explorer.noTables.link} ({t.explorer.noTables.newTab})<ExternalLink className="ml-2 size-4" aria-hidden="true" /></a>
+  </>;
+}
+
+// Conditions and measures that belong to the whole group, closed until asked for. A group with none shows nothing.
+function Disclosures({ pillar }: { pillar: Pillar }) {
+  const lists = [[t.explorer.safeguards(pillar.safeguards.length), pillar.safeguards], [t.explorer.indicators(pillar.exampleIndicators.length), pillar.exampleIndicators]] as const;
+  return <div className="mt-10 border-t border-line">
+    {lists.map(([title, items]) => items.length > 0 && <details key={title} className="group border-b border-line">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">{title}<ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180" aria-hidden="true" /></summary>
+      <ul className="m-0 grid list-disc gap-3 pb-6 pl-5 text-sm leading-relaxed wrap-break-word" {...EN}>
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </details>)}
+  </div>;
 }

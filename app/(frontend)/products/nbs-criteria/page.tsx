@@ -5,7 +5,7 @@ import { Download } from 'lucide-react';
 import { arcs, audiences, counts, criteriaOf, levels, meta, page, pillars } from '@/lib/nbs-criteria';
 import { CRITERIA_PDF, products } from '@/lib/products';
 import { Shell } from '../../components';
-import { SelectLink } from './Explorer';
+import Explorer, { SelectLink } from './Explorer';
 import { t } from './strings';
 
 export const metadata: Metadata = { title: `${meta.shortName} | SCeNe Coalition`, description: page.what.lead };
@@ -127,7 +127,7 @@ export default function NbsCriteria() {
 
     <div id="how" className="focus-ink">
       <Primer />
-      <div id="explorer" tabIndex={-1} />
+      <Explorer />
     </div>
 
     <section id="who" className="section focus-ink bg-surface-2">

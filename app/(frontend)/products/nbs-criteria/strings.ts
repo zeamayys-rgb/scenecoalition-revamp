@@ -17,5 +17,23 @@ export const t = {
     levels: { heading: 'The two levels', diagram: 'Half-circle diagram: the inner ring is Minimum, the outer ring is Enhanced.' },
     handover: 'Pick a criterion, then read it arc by arc.',
   },
+  // The explorer: one sub-criterion, one arc, two levels at a time.
+  explorer: {
+    heading: 'Explore the Criteria',
+    trail: 'You are here',
+    group: 'Group',
+    criterion: 'Criterion',
+    sub: 'Sub-criterion',
+    level: 'Level',
+    readMore: 'Read more',
+    readLess: 'Show less',
+    notCovered: 'Not covered',
+    // These are counts of the activities listed in the publication. They are not scores.
+    counts: (minimum: number, enhanced: number) => `Activities: ${minimum} minimum · ${enhanced} enhanced`,
+    activities: (n: number) => `${n} ${n === 1 ? 'activity' : 'activities'}`,
+    safeguards: (n: number) => `Safeguards every project must meet (${n})`,
+    indicators: (n: number) => `Example indicators (${n})`,
+    noTables: { subs: 'Sub-criteria', related: 'Related progression arcs', link: 'ICVCM Core Carbon Principles', newTab: 'opens in a new tab' },
+  },
   closing: { heading: 'Read the full Criteria.' },
 };
