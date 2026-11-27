@@ -11,6 +11,7 @@ import { AuditLog, ReviewComments } from './cms/collections/review';
 import { Rsvps } from './cms/collections/Rsvps';
 import { Categories, Countries, Languages, Organisations, Topics, Types } from './cms/collections/taxonomies';
 import { Users } from './cms/collections/Users';
+import { Stats, trackEndpoint } from './cms/stats';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -21,9 +22,14 @@ export default buildConfig({
     meta: { titleSuffix: ' · SCeNe Knowledge Hub' },
     // Events are entered in the organiser's local time; the secretariat sits in Jakarta.
     timezones: { supportedTimezones: timezones, defaultTimezone: 'Asia/Jakarta' },
-    components: { beforeNavLinks: ['/cms/admin/CategoryNavLinks'], beforeDashboard: ['/cms/admin/ReviewQueue'] },
+    components: {
+      beforeNavLinks: ['/cms/admin/AnalyticsNavLink', '/cms/admin/CategoryNavLinks'],
+      beforeDashboard: ['/cms/admin/ReviewQueue'],
+      views: { analytics: { Component: '/cms/admin/Analytics', path: '/analytics', meta: { title: 'Analytics' } } },
+    },
   },
-  collections: [Items, Rsvps, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users, ReviewComments, AuditLog],
+  collections: [Items, Rsvps, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users, ReviewComments, AuditLog, Stats],
+  endpoints: [trackEndpoint],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

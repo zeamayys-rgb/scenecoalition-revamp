@@ -92,13 +92,13 @@ export default async function ItemPage({ params }: Props) {
       <div className={`grid gap-12 bg-surface px-[var(--pad-x)] py-12 lg:justify-between ${t === 'gallery' || t === 'video' ? 'lg:grid-cols-[minmax(0,1fr)_300px]' : 'lg:grid-cols-[minmax(0,760px)_300px]'}`}>
         <div className="flex min-w-0 flex-col gap-12">
           {t === 'video' && item.youtubeUrl && <div className="flex flex-col gap-4">
-            <YouTube url={item.youtubeUrl} title={item.title} />
+            <YouTube url={item.youtubeUrl} title={item.title} item={item.id} />
             {item.duration && <p className="m-0 text-sm text-muted-foreground">Duration {item.duration}</p>}
             <Transcript text={item.transcript} />
           </div>}
           {t === 'gallery' && <Album item={item} />}
           {(t === 'article' || t === 'technical') && cover && <Figure media={cover} priority />}
-          {(t === 'article' || t === 'technical') && <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} />}
+          {(t === 'article' || t === 'technical') && <Body data={item.body} hrefOfItem={(i) => hrefOf(i, tx)} item={item.id} />}
           {t === 'technical' && !item.body && item.externalUrl && <p className="m-0 max-w-[60ch]">The documentation lives on <a className="font-semibold text-primary underline underline-offset-4" href={item.externalUrl} target="_blank" rel="noopener noreferrer">{new URL(item.externalUrl).hostname}</a>.</p>}
           {t === 'publication' && <><Files item={item} /><Citation text={item.citation} /></>}
           {isEvent && <>

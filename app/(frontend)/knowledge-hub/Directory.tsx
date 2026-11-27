@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Item, Topic } from '@/payload-types';
 import { type DirectoryData, type Facet, FACETS, hrefOf, hubHref, type Params } from '@/lib/hub';
-import HubForm from './HubForm';
+import HubForm, { TrackDirectory } from './HubForm';
 import { Card, EventRow, MediaTile, PublicationRow, ResourceRow } from './views';
 
 // The one directory used by the hub index and every category page (brief 4.2). Server-rendered; works without JavaScript.
@@ -135,6 +135,7 @@ export default function Directory({ d, path, params, title, intro, crumb, childr
       </div>
     </header>
     {children}
+    <TrackDirectory q={d.q} empty={empty} page={d.page} filters={FACETS.flatMap((f) => d.selected[f].map((v) => `${f}=${v}`))} />
     <section className="bg-surface-2 px-[var(--pad-x)] pb-[var(--section-y)] pt-10" aria-labelledby="hub-results">
       <h2 id="hub-results" className="sr-only">Results</h2>
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">

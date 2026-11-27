@@ -82,7 +82,7 @@ export function PublicationRow({ item, href }: { item: Item; href: string }) {
       <Title item={item} href={href} className="text-xl leading-tight" />
       <p className="m-0 line-clamp-2 text-sm text-muted-foreground">{item.summary}</p>
     </div>
-    {first && <a className="button button-secondary relative z-10" href={first.url!} download>
+    {first && <a className="button button-secondary relative z-10" href={`/knowledge-hub/files/${first.id}?item=${item.id}`} download>
       {files.length > 1 ? `Download (${files.length} files)` : `Download ${format(first)}`}{first.filesize ? <span className="ml-2 font-normal">{size(first.filesize)}</span> : null}
     </a>}
   </article>;

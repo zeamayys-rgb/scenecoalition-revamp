@@ -25,8 +25,11 @@ import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_e1aad6c791c6e7e5d64ad5fd38f95e21 } from '../../../cms/admin/RsvpSummary'
 import { default as default_8825eaa7ad52f5e17b0779b3833c3420 } from '../../../cms/admin/ReviewPanel'
+import { default as default_8c79b9fc8f7013c39bcf37b78e034dee } from '../../../cms/admin/ItemNumbers'
 import { default as default_17c3c29870dba8e502cff6f844409c6c } from '../../../cms/admin/ReviewQueue'
+import { default as default_7244fdccaf6b6dae92fdf4bd10237b8c } from '../../../cms/admin/AnalyticsNavLink'
 import { default as default_d05b99b84883dcfa4e5751dd2da9de92 } from '../../../cms/admin/CategoryNavLinks'
+import { default as default_291ad057b1ab426232b594f379282bff } from '../../../cms/admin/Analytics'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -58,7 +61,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/cms/admin/RsvpSummary#default": default_e1aad6c791c6e7e5d64ad5fd38f95e21,
   "/cms/admin/ReviewPanel#default": default_8825eaa7ad52f5e17b0779b3833c3420,
+  "/cms/admin/ItemNumbers#default": default_8c79b9fc8f7013c39bcf37b78e034dee,
   "/cms/admin/ReviewQueue#default": default_17c3c29870dba8e502cff6f844409c6c,
+  "/cms/admin/AnalyticsNavLink#default": default_7244fdccaf6b6dae92fdf4bd10237b8c,
   "/cms/admin/CategoryNavLinks#default": default_d05b99b84883dcfa4e5751dd2da9de92,
+  "/cms/admin/Analytics#default": default_291ad057b1ab426232b594f379282bff,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

@@ -52,6 +52,7 @@ export interface Config {
     users: User;
     'review-comments': ReviewComment;
     'audit-log': AuditLog;
+    stats: Stat;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -73,6 +74,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'review-comments': ReviewCommentsSelect<false> | ReviewCommentsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
+    stats: StatsSelect<false> | StatsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -560,6 +562,20 @@ export interface AuditLog {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stats".
+ */
+export interface Stat {
+  id: number;
+  day: string;
+  metric: string;
+  key: string;
+  item?: (number | null) | Item;
+  count: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -725,6 +741,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-log';
         value: number | AuditLog;
+      } | null)
+    | ({
+        relationTo: 'stats';
+        value: number | Stat;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1074,6 +1094,19 @@ export interface AuditLogSelect<T extends boolean = true> {
   item?: T;
   itemTitle?: T;
   detail?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stats_select".
+ */
+export interface StatsSelect<T extends boolean = true> {
+  day?: T;
+  metric?: T;
+  key?: T;
+  item?: T;
+  count?: T;
   updatedAt?: T;
   createdAt?: T;
 }

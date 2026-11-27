@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import PageView from './PageView';
 import ScrollReveal from './ScrollReveal';
 import SmoothScroll from './SmoothScroll';
 
@@ -43,7 +44,7 @@ export default function RootLayout({
           <style>{`.section-heading>*,.gap-intro>*,.facts article,.finance-gap,.offer-list>a,.story-copy>*,.photo-slot,.supporters-copy>*,.supporter-logos li,.fork>div>*,.fork-links a{opacity:1!important;translate:none!important;scale:1!important}`}</style>
         </noscript>
       </head>
-      <body>{children}<SmoothScroll /><ScrollReveal /></body>
+      <body>{children}<SmoothScroll /><ScrollReveal /><PageView /></body>
     </html>
   );
 }

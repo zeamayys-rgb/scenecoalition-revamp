@@ -2,7 +2,7 @@ import { type JSXConvertersFunction, LinkJSXConverter, RichText } from '@payload
 import Image from 'next/image';
 import type { Document, Item, Media } from '@/payload-types';
 import { youtubeId } from '@/lib/youtube';
-import { type Photo, Gallery } from './DetailClient';
+import { type Photo, Gallery, YouTubePlayer } from './DetailClient';
 
 // Embedded pieces are `not-typeset`, so they set their own my-8 instead of typeset's flow spacing.
 // Body of each detail template (brief 4.3). The page around them (header, metadata, tags, share, related) is shared.
@@ -12,13 +12,9 @@ export const fileSize = (bytes?: number | null) => (!bytes ? '' : bytes < 1e6 ? 
 export const fileFormat = (d?: Document) => (d?.mimeType === 'application/pdf' ? 'PDF' : 'DOCX');
 const h2 = 'm-0 mb-4 p-0 text-3xl';
 
-// ponytail: plain lazy iframe on the privacy-enhanced domain; swap for a click-to-load facade if consent rules require it (Phase 6).
-export function YouTube({ url, title }: { url: string; title: string }) {
+export function YouTube({ url, title, item }: { url: string; title: string; item?: number }) {
   const id = youtubeId(url);
-  return id ? <div className="not-typeset relative aspect-video overflow-hidden rounded-card bg-forest">
-    <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy" className="absolute inset-0 size-full border-0"
-      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" />
-  </div> : null;
+  return id ? <YouTubePlayer id={id} title={title} item={item} /> : null;
 }
 
 const caption = (m: Media, text?: string | null) => [text ?? m.caption, m.credit].filter(Boolean).join(' · ');
@@ -33,7 +29,7 @@ export function Figure({ media, text, priority }: { media: Media; text?: string 
   </figure>;
 }
 
-export function Body({ data, hrefOfItem }: { data: Item['body']; hrefOfItem: (i: Item) => string }) {
+export function Body({ data, hrefOfItem, item }: { data: Item['body']; hrefOfItem: (i: Item) => string; item: number }) {
   if (!data) return null;
   const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     ...defaultConverters,
@@ -49,7 +45,7 @@ export function Body({ data, hrefOfItem }: { data: Item['body']; hrefOfItem: (i:
     blocks: {
       youtube: ({ node }: { node: { fields: unknown } }) => {
         const f = node.fields as { url: string; caption?: string };
-        return <figure className="not-typeset mx-0 my-8 flex flex-col gap-2"><YouTube url={f.url} title={f.caption || 'Embedded video'} />
+        return <figure className="not-typeset mx-0 my-8 flex flex-col gap-2"><YouTube url={f.url} title={f.caption || 'Embedded video'} item={item} />
           {f.caption && <figcaption className="text-xs text-muted-foreground">{f.caption}</figcaption>}</figure>;
       },
       pullout: ({ node }: { node: { fields: unknown } }) => {
@@ -77,7 +73,7 @@ export function Files({ item }: { item: Item }) {
           <span className="font-semibold break-words">{label || doc!.filename}</span>
           <span className="text-xs text-muted-foreground">{[fileSize(doc!.filesize), doc!.pageCount && `${doc!.pageCount} ${doc!.pageCount === 1 ? 'page' : 'pages'}`].filter(Boolean).join(' · ')}</span>
         </span>
-        <a href={doc!.url!} download className="button button-primary">Download<span className="sr-only"> {label || doc!.filename}</span></a>
+        <a href={`/knowledge-hub/files/${doc!.id}?item=${item.id}`} download className="button button-primary">Download<span className="sr-only"> {label || doc!.filename}</span></a>
       </li>)}
     </ul>
     {/* Closed <details> keeps the lazy iframe from loading the PDF until someone asks for the preview. */}
@@ -100,7 +96,7 @@ export function Album({ item }: { item: Item }) {
     thumb: m.sizes?.card?.url ?? m.url!, full: m.sizes?.wide?.url ?? m.url!, alt: m.alt, caption: m.caption, credit: m.credit,
     width: m.width ?? 1600, height: m.height ?? 1200,
   }));
-  return photos.length ? <Gallery photos={photos} /> : null;
+  return photos.length ? <Gallery photos={photos} item={item.id} /> : null;
 }
 
 export function Transcript({ text }: { text?: string | null }) {

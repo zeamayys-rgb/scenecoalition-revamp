@@ -294,6 +294,10 @@ export const Items: CollectionConfig = {
           fields: [{ name: 'reviewPanel', type: 'ui', admin: { components: { Field: '/cms/admin/ReviewPanel' } } }],
         },
         {
+          label: 'Numbers',
+          fields: [{ name: 'numbers', type: 'ui', admin: { components: { Field: '/cms/admin/ItemNumbers' } } }],
+        },
+        {
           label: 'SEO',
           fields: [
             {

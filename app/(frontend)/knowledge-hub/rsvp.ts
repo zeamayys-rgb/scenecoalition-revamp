@@ -4,6 +4,7 @@ import config from '@payload-config';
 import { createHash } from 'node:crypto';
 import { headers } from 'next/headers';
 import { getPayload } from 'payload';
+import { record } from '@/cms/stats';
 import { sendEmail } from '@/lib/email';
 import { ics, rsvpState } from '@/lib/events';
 import { hrefOf, SITE, taxonomies } from '@/lib/hub';
@@ -54,6 +55,7 @@ export async function submitRsvp(_: RsvpResult, form: FormData): Promise<RsvpRes
   const existing = await payload.count({ collection: 'rsvps', where: { and: [{ event: { equals: id } }, { email: { equals: email } }] } });
   if (!existing.totalDocs) {
     await payload.create({ collection: 'rsvps', data: { event: id, name, email, organisation: fields.organisation?.trim().slice(0, 200), answers, consent: true, consentText: event.rsvp?.consentText, ipHash } });
+    await record(payload, [{ m: 'rsvp', k: String(id), item: id }]); // a count only; kept after the RSVP itself is deleted
   }
 
   const url = SITE + hrefOf(event, await taxonomies());

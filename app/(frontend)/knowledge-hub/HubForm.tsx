@@ -3,6 +3,7 @@
 import Form from 'next/form';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef } from 'react';
+import { track } from '@/lib/track';
 import { LAST_RESULTS } from './DetailClient';
 
 // The whole directory is one GET form, so search, sort and filters always travel together in the URL and work
@@ -42,4 +43,16 @@ export default function HubForm({ action, children }: { action: string; children
     onClick={(e) => { if ((e.target as Element).closest('[data-close]')) close(e.currentTarget); }}
     onKeyDown={(e) => { if (e.key === 'Escape') close(e.currentTarget); }}
   >{children}</Form>;
+}
+
+// Counts each search and each filter used, once per results view (page 1 only, so paging is not a new search).
+export function TrackDirectory({ q, empty, filters, page }: { q: string; empty: boolean; filters: string[]; page: number }) {
+  const key = [q, empty, ...filters].join('|');
+  const last = useRef('');
+  useEffect(() => {
+    if (page !== 1 || (!q && !filters.length) || last.current === key) return;
+    last.current = key;
+    track(...(q ? [{ m: empty ? 'search_empty' : 'search', k: q } as const] : []), ...filters.map((k) => ({ m: 'filter' as const, k })));
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps -- key holds every input
+  return null;
 }
