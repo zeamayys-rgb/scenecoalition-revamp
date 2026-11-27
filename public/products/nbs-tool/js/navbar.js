@@ -44,8 +44,8 @@
         '<a class="ssm-item" href="index.html" aria-current="page">' +
           '<img src="assets/logos/nbs-tool_horizontal_dark.svg" alt="NbS Tool" width="274" height="76" loading="lazy" />' +
           '<span class="ssm-current">Current</span></a>' +
-        // TODO(design): Criteria and Portfolio need real destinations; rendered as non-links until then.
-        '<div class="ssm-item"><img src="assets/logos/nbs-criteria_horizontal_dark.svg" alt="NbS Criteria" width="340" height="76" loading="lazy" /></div>' +
+        // NbS Criteria is a page of the SCeNe website. TODO(design): Portfolio needs a real destination; a non-link until then.
+        '<a class="ssm-item" href="/products/nbs-criteria"><img src="assets/logos/nbs-criteria_horizontal_dark.svg" alt="NbS Criteria" width="340" height="76" loading="lazy" /></a>' +
         '<div class="ssm-item is-disabled" aria-disabled="true"><img src="assets/logos/nbs-portfolio_horizontal_dark.svg" alt="NbS Portfolio" width="356" height="76" loading="lazy" />' +
           '<span class="ssm-tag ssm-soon">Coming soon</span></div>' +
       '</div>' +

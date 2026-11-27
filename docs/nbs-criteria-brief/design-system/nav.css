@@ -1,0 +1,391 @@
+/* ============================================================
+   NbS Tool — Shared Site Navigation
+   ============================================================ */
+
+.sitenav {
+  height: 68px;
+  background: #fff;
+  border-bottom: 1px solid #eaebf0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-48);
+  gap: var(--space-40);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  font-family: var(--font-text);
+}
+
+/* ── Logo ── */
+.sitenav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.sitenav-logo img { height: 40px; width: auto; }
+.sitenav-logo-scene { height: 44px; }
+.sitenav-logo-nbs { height: 34px; }
+.sitenav-logo-rule { width: 1px; height: 30px; background: var(--neutral-700); flex-shrink: 0; }
+
+/* ── Brand product switcher (chevron beside the SCeNe mark) ── */
+.sitenav-brand { position: relative; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.sitenav-switch {
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: none; border: none; border-radius: var(--radius-sm);
+  color: var(--text-base-second); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.sitenav-switch:hover { background: var(--neutral-500); color: var(--text-base-main); }
+.sitenav-switch .chev { width: 16px; height: 16px; transition: transform .18s; }
+.sitenav-switch[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.sitenav-switch-menu {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 260;
+  width: 320px; max-width: calc(100vw - 40px);
+  background: var(--base-white); border: 1px solid var(--stroke-base);
+  border-radius: var(--radius-lg); box-shadow: 0 18px 44px rgba(4, 38, 32, .16);
+  padding: 6px; overflow: hidden;
+}
+.ssm-head {
+  margin: 0; padding: 8px 12px 10px;
+  font-family: var(--font-text); font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--text-base-second);
+}
+.ssm-item {
+  display: block; padding: 10px 12px; border-radius: var(--radius-md);
+  text-decoration: none; font-family: var(--font-text);
+}
+.ssm-item b { display: block; font-size: 14px; font-weight: 700; color: var(--text-base-main); }
+.ssm-item span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--text-base-second); }
+a.ssm-item:hover { background: var(--primary-25); }
+a.ssm-item.is-current b { color: var(--text-primary); }
+.ssm-item.is-unavailable { opacity: .45; cursor: default; }
+
+/* ── Centre links ── */
+.sitenav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin: 0 auto;
+}
+.sitenav-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: #68727d;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.sitenav-link:hover { color: #252525; }
+.sitenav-link.active { color: #066653; border-color: #066653; }
+
+/* ── Right actions ── */
+.sitenav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Login button (solid) */
+.sitenav-login {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: var(--radius-md);
+  background: #066653;
+  color: #fff;
+  border: none;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+  letter-spacing: -0.01em;
+}
+.sitenav-login:hover { background: #077f68; }
+a.sitenav-login,
+a.sitenav-signup { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Sign up button (outline) */
+.sitenav-signup {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #066653;
+  border: 2px solid #066653;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s;
+  letter-spacing: -0.01em;
+}
+.sitenav-signup:hover { background: #e9f8f1; }
+
+/* Profile button (solid with dropdown) */
+.sitenav-profile-wrap { position: relative; }
+.sitenav-profile {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: #066653;
+  color: #fff;
+  border: none;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .15s;
+  letter-spacing: -0.01em;
+}
+.sitenav-profile:hover { background: #077f68; }
+.sitenav-profile svg { flex-shrink: 0; }
+.sitenav-profile .chev { width: 14px; height: 14px; transition: transform .2s; }
+.sitenav-profile-wrap.open .chev { transform: rotate(180deg); }
+
+/* Profile dropdown */
+.sitenav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fff;
+  border: 1px solid #eaebf0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  min-width: 200px;
+  overflow: hidden;
+  display: none;
+  z-index: 300;
+}
+.sitenav-profile-wrap.open .sitenav-dropdown { display: block; }
+.sitenav-dropdown a,
+.sitenav-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  color: #444a51;
+  text-decoration: none;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s;
+  border-bottom: 1px solid #eaebf0;
+}
+.sitenav-dropdown a:last-child,
+.sitenav-dropdown button:last-child { border-bottom: none; }
+.sitenav-dropdown a:hover,
+.sitenav-dropdown button:hover { background: #e9f8f1; }
+.sitenav-dropdown a[aria-current="page"] { color: var(--text-primary); background: var(--primary-25); }
+.sitenav-dropdown .logout { color: rgb(172,26,19); }
+.sitenav-dropdown .logout:hover { background: rgb(255,240,240); }
+
+/* Language selector */
+.sitenav-lang {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  border: 1.5px solid #eaebf0;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color .15s;
+  color: #444a51;
+}
+.sitenav-lang:hover { border-color: #066653; }
+.sitenav-lang svg { width: 12px; height: 12px; flex-shrink: 0; color: #68727d; }
+
+/* Help — "?" icon at the far right, tooltip on hover / keyboard focus (DEC-39) */
+.sitenav-help {
+  position: relative;
+  width: var(--space-40);
+  height: var(--space-40);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-full);
+  /* TODO(design): white on --logo-orange is about 2.2:1, under the 3:1 WCAG asks of icons. */
+  background: var(--logo-orange);
+  border: 1.5px solid var(--logo-orange); /* width matches .sitenav-lang */
+  color: var(--text-on-color);
+  text-decoration: none;
+  transition: filter var(--motion-fast), box-shadow var(--motion-fast);
+}
+.sitenav-help svg { width: var(--space-20); height: var(--space-20); flex-shrink: 0; }
+.sitenav-help:hover { filter: brightness(.92); } /* no darker logo-orange step exists */
+.sitenav-help[aria-current="page"] { box-shadow: var(--ring-warning); }
+.sitenav-help-tip {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  left: 50%;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--text-title);
+  color: var(--text-on-color);
+  font-size: 12px; /* no type-size scale yet, see tokens.json type-scale TODO */
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-1 * var(--space-4)));
+  transition: opacity var(--motion-fast), transform var(--motion-fast);
+  z-index: 300;
+}
+.sitenav-help:hover .sitenav-help-tip,
+.sitenav-help:focus-visible .sitenav-help-tip { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .sitenav-help-tip { transition: none; }
+}
+
+/* Profile avatar info inside dropdown */
+.sitenav-user-info {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid #eaebf0;
+}
+.sitenav-user-name { font-family: var(--font-text); font-size: 13px; font-weight: 700; color: #252525; }
+.sitenav-user-email { font-family: var(--font-text); font-size: 11px; color: #68727d; margin-top: 2px; }
+
+/* ── Hamburger (injected by nav-mobile.js; hidden on desktop) ── */
+.sitenav-burger {
+  display: none;
+  width: 44px; height: 44px;
+  align-items: center; justify-content: center;
+  background: none; border: 1.5px solid var(--stroke-base);
+  border-radius: var(--radius-md); color: var(--text-base-main);
+  cursor: pointer; flex-shrink: 0;
+}
+.sitenav-burger svg { width: 22px; height: 22px; }
+
+/* Narrow desktop: four links (DEC-97) need the bar's spacing tightened so it
+   fits without a horizontal scrollbar before the drawer takes over at 860px. */
+@media (min-width: 861px) and (max-width: 1160px) {
+  .sitenav { padding: 0 var(--space-24); gap: var(--space-16); }
+  .sitenav-links { gap: var(--space-20); }
+}
+
+/* ============================================================
+   RESPONSIVE — shared site nav collapses to a hamburger menu
+   ============================================================ */
+@media (max-width: 860px) {
+  .sitenav {
+    height: auto; min-height: 64px;
+    flex-wrap: wrap; row-gap: 0; column-gap: 12px;
+    padding: 10px 20px;
+    justify-content: space-between;
+  }
+  .sitenav-brand { order: 1; }
+  .sitenav-switch-menu { width: min(320px, calc(100vw - 40px)); }
+  .sitenav-logo { gap: 8px; }
+  .sitenav-logo-scene { height: 34px; }
+  .sitenav-logo-nbs { height: 26px; }
+  .sitenav-logo-rule { height: 24px; }
+  .sitenav-burger { display: inline-flex; order: 2; }
+
+  .sitenav-links,
+  .sitenav-actions {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+  .sitenav.open .sitenav-links,
+  .sitenav.open .sitenav-actions { display: flex; }
+
+  .sitenav-links {
+    gap: 2px;
+    padding-top: 8px; margin-top: 6px;
+    border-top: 1px solid var(--stroke-base);
+  }
+  .sitenav-link {
+    font-size: 16px;
+    padding: 13px 6px;
+    border-bottom: 1px solid var(--stroke-base);
+  }
+  .sitenav-link.active { border-bottom-color: #066653; }
+
+  .sitenav-actions {
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+  .sitenav-login,
+  .sitenav-signup,
+  .sitenav-profile { width: 100%; height: 48px; justify-content: center; }
+  .sitenav-profile-wrap { width: 100%; }
+  .sitenav-dropdown {
+    position: static; display: block;
+    min-width: 0; width: 100%;
+    border: 1px solid var(--stroke-base); box-shadow: none;
+    margin-top: 8px;
+  }
+  .sitenav-lang { align-self: flex-start; height: 44px; }
+  /* In the drawer there is no hover, so the tooltip becomes a visible label. */
+  .sitenav-help { align-self: flex-start; width: auto; height: 44px; padding: 0 var(--space-16) 0 var(--space-12); border-radius: var(--radius-pill); }
+  .sitenav-help-tip,
+  .sitenav-help:hover .sitenav-help-tip,
+  .sitenav-help:focus-visible .sitenav-help-tip {
+    position: static; opacity: 1; transform: none;
+    padding: 0; background: none; color: inherit; font-size: 14px;
+  }
+}
+
+/* ============================================================
+   DESKTOP-RECOMMENDED NOTICE — shown only on small screens for
+   data-dense tool screens. Markup: <div class="desktop-notice">…</div>
+   ============================================================ */
+.desktop-notice { display: none; }
+@media (max-width: 760px) {
+  .desktop-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 16px 20px 0;
+    padding: 14px 16px;
+    background: var(--bg-info-second);
+    border: 1px solid #b8d2f0;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-text);
+  }
+  .desktop-notice svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--text-info); margin-top: 1px; }
+  .desktop-notice .dn-body { font-size: 12.5px; line-height: 1.5; color: var(--text-base-main); }
+  .desktop-notice .dn-body strong { color: var(--text-info); font-weight: 700; }
+  .desktop-notice .dn-x {
+    margin-left: auto; flex-shrink: 0;
+    width: 28px; height: 28px; border: none; background: none;
+    color: var(--text-base-second); cursor: pointer;
+    display: grid; place-items: center; border-radius: var(--radius-sm);
+  }
+  .desktop-notice .dn-x:hover { background: rgba(0,0,0,.05); }
+  .desktop-notice.dismissed { display: none; }
+}
+
+/* ── Breadcrumb bar (P-10 — F03, F05.1.1, F06) ── */
+.crumbbar {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-text); font-size: 13px; color: var(--text-base-second);
+  padding: 12px 40px; border-bottom: 1px solid var(--stroke-base);
+  background: var(--bg-base-main);
+}
+.crumbbar a { color: var(--text-base-second); text-decoration: none; transition: color var(--motion-fast); }
+.crumbbar a:hover { color: var(--text-primary); }

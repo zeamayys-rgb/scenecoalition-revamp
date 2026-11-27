@@ -35,7 +35,8 @@ export function Footer() {
   </footer>;
 }
 
-export function Shell({ children }: { children: React.ReactNode }) { return <><MaintenanceBanner /><Header />{children}<Footer /></>; }
+// The skip link lands on an empty anchor just before the page's <main>, so no page has to carry an id for it.
+export function Shell({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main">Skip to main content</a><MaintenanceBanner /><Header /><div id="main" tabIndex={-1} />{children}<Footer /></>; }
 
 export function ApprovalSlot({ title, detail, className='' }: { title: string; detail: string; className?: string }) {
   return <aside className={`approval-slot ${className}`} aria-label={`Content requiring confirmation: ${title}`}><span>Needs your confirmation</span><strong>{title}</strong><p>{detail}</p></aside>;
