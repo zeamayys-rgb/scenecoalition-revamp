@@ -1,6 +1,6 @@
 # Knowledge Hub revamp: Phase 0 audit and plan
 
-**Status: Phases 1–4 built locally; Phase 4 waiting for review. RSVP confirmation emails are logged, not sent, until Q3 is answered.**
+**Status: Phases 1–5 built locally; Phase 5 waiting for review. RSVP confirmations and review notifications are logged, not sent, until Q3 is answered. Review rules use the Q7/Q8 defaults (Admins only see RSVPs; approver must not have edited the version; Admins may publish without approval with a recorded reason).**
 Prepared 22 November 2026 against "Handoff brief: SCeNe Coalition Knowledge Hub revamp". Decisions added 26 November 2026.
 
 ## Decisions (26 November 2026)

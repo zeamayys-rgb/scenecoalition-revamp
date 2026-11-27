@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import { Documents } from './cms/collections/Documents';
 import { Items, timezones } from './cms/collections/Items';
 import { Media } from './cms/collections/Media';
+import { AuditLog, ReviewComments } from './cms/collections/review';
 import { Rsvps } from './cms/collections/Rsvps';
 import { Categories, Countries, Languages, Organisations, Topics, Types } from './cms/collections/taxonomies';
 import { Users } from './cms/collections/Users';
@@ -20,9 +21,9 @@ export default buildConfig({
     meta: { titleSuffix: ' · SCeNe Knowledge Hub' },
     // Events are entered in the organiser's local time; the secretariat sits in Jakarta.
     timezones: { supportedTimezones: timezones, defaultTimezone: 'Asia/Jakarta' },
-    components: { beforeNavLinks: ['/cms/admin/CategoryNavLinks'] },
+    components: { beforeNavLinks: ['/cms/admin/CategoryNavLinks'], beforeDashboard: ['/cms/admin/ReviewQueue'] },
   },
-  collections: [Items, Rsvps, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users],
+  collections: [Items, Rsvps, Media, Documents, Categories, Types, Topics, Countries, Languages, Organisations, Users, ReviewComments, AuditLog],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -32,4 +33,8 @@ export default buildConfig({
   // so deployed uploads need Vercel Blob client uploads (Phase 1 provisioning step).
   upload: { limits: { fileSize: 25 * 1024 * 1024 } },
   sharp,
+  // Scheduled publishing runs as a job. Locally it runs every minute inside the dev server.
+  // ponytail: on Vercel, add a Vercel Schedule that calls /api/payload-jobs/run every few minutes (Phase 8 deploy step).
+  // Only inside `next dev`: a running cron would keep CLI commands (seed, generate:types) from exiting.
+  jobs: process.env.NEXT_RUNTIME && process.env.NODE_ENV === 'development' ? { autoRun: [{ cron: '* * * * *', queue: 'default' }] } : {},
 });

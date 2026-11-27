@@ -12,6 +12,7 @@ import { youtubeId } from '../../lib/youtube';
 import { isAdmin, publishedOrSignedIn, signedIn } from '../access';
 import type { Template } from '../templates';
 import { templates } from '../templates';
+import { enforceReview, rememberDraftFlag, reviewEndpoint, statuses, writeReviewEffects } from '../workflow';
 
 // Every Knowledge Hub item lives in this one collection, so the public directory is a single query.
 // The template decides which fields the form shows; the type (data) decides the label and category.
@@ -100,13 +101,21 @@ export const Items: CollectionConfig = {
   admin: {
     group: 'Knowledge Hub',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'template', 'type', '_status', 'publishedAt'],
+    defaultColumns: ['title', 'template', 'type', 'review.status', '_status', 'publishedAt'],
     listSearchableFields: ['title', 'summary', 'slug'],
   },
   access: { read: publishedOrSignedIn, create: signedIn, update: signedIn, delete: isAdmin },
-  versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 50 },
+  versions: { drafts: { autosave: { interval: 2000 }, schedulePublish: true }, maxPerDoc: 50 },
   defaultSort: '-publishedAt',
-  hooks: { beforeChange: [indexForDirectory] },
+  hooks: {
+    beforeOperation: [rememberDraftFlag],
+    beforeChange: [indexForDirectory, enforceReview],
+    afterChange: [writeReviewEffects],
+    // Comments belong to the item; the audit log keeps the title.
+    beforeDelete: [async ({ id, req }) => { await req.payload.delete({ collection: 'review-comments', where: { item: { equals: id } }, req, overrideAccess: true }); }],
+    afterDelete: [async ({ doc, req }) => { if (req.user) await req.payload.create({ collection: 'audit-log', data: { action: 'deleted', user: req.user?.id, itemTitle: doc.title }, req, overrideAccess: true }); }],
+  },
+  endpoints: [{ path: '/:id/review', method: 'post', handler: reviewEndpoint }],
   fields: [
     {
       type: 'tabs',
@@ -281,6 +290,10 @@ export const Items: CollectionConfig = {
           ],
         },
         {
+          label: 'Review',
+          fields: [{ name: 'reviewPanel', type: 'ui', admin: { components: { Field: '/cms/admin/ReviewPanel' } } }],
+        },
+        {
           label: 'SEO',
           fields: [
             {
@@ -295,6 +308,20 @@ export const Items: CollectionConfig = {
             },
           ],
         },
+      ],
+    },
+    {
+      // Set only by cms/workflow.ts; whatever the form sends is ignored.
+      name: 'review',
+      type: 'group',
+      admin: { position: 'sidebar', description: 'Change it on the Review tab.' },
+      fields: [
+        { name: 'status', label: 'Review status', type: 'select', options: [...statuses], defaultValue: 'draft', index: true, admin: { readOnly: true } },
+        // Shown in words on the Review tab; read-only pickers here looked editable.
+        { name: 'approvedBy', type: 'relationship', relationTo: 'users', admin: { hidden: true } },
+        { name: 'approvedAt', type: 'date', admin: { hidden: true } },
+        { name: 'editors', type: 'relationship', relationTo: 'users', hasMany: true, admin: { hidden: true } },
+        { name: 'approvedHash', type: 'text', admin: { hidden: true } },
       ],
     },
     {

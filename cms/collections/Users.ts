@@ -22,6 +22,16 @@ export const Users: CollectionConfig = {
         return data;
       },
     ],
+    // Role changes decide who can approve and publish, so they go into the audit log.
+    afterChange: [
+      async ({ doc, previousDoc, operation, req }) => {
+        if (operation === 'create' || previousDoc?.role !== doc.role) {
+          const detail = operation === 'create' ? `${doc.name} added as ${doc.role}` : `${doc.name}: ${previousDoc?.role} → ${doc.role}`;
+          await req.payload.create({ collection: 'audit-log', data: { action: operation === 'create' ? 'user added' : 'role changed', detail, user: req.user?.id }, req, overrideAccess: true });
+        }
+        return doc;
+      },
+    ],
   },
   fields: [
     { name: 'name', type: 'text', required: true },
