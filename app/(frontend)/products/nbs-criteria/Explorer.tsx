@@ -99,20 +99,22 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
             <div className="mt-8 border-t border-line md:hidden print:block">
               {arcs.map((a) => {
                 const cell = sub.arcs?.[a.id];
-                if (!cell) return <div key={a.id} className="flex items-center gap-4 border-b border-line py-4 text-muted-foreground">
+                if (!cell) return <h4 key={a.id} className="m-0 flex items-center gap-4 border-b border-line py-4 font-normal text-muted-foreground">
                   <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
                   <span><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm">{t.explorer.notCovered}</span></span>
-                </div>;
+                </h4>;
                 return <details key={a.id} name={`${group}-arc`} open={arc === a.id} className="group border-b border-line" onToggle={(event) => {
                   if (!event.currentTarget.open || arc === a.id) return;
                   go(select(sub, a.id));
                   // The row that just closed above can pull this one off the top of the screen. Bring its heading back into view.
                   event.currentTarget.querySelector('summary')?.scrollIntoView({ block: 'nearest' });
                 }}>
-                  <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                    <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
-                    <span className="flex-1"><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm text-muted-foreground">{t.explorer.counts(cell.minimum.length, cell.enhanced.length)}</span></span>
-                    <ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180 print:hidden" aria-hidden="true" />
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <h4 className="m-0 flex items-center gap-4 py-4 font-normal">
+                      <span className="w-8 flex-none font-display text-3xl font-semibold leading-none" aria-hidden="true">{a.id}</span>
+                      <span className="flex-1"><strong className="block font-semibold" {...EN}><span className="sr-only">{t.arc(a.id)}: </span>{a.name}</strong><span className="text-sm text-muted-foreground">{t.explorer.counts(cell.minimum.length, cell.enhanced.length)}</span></span>
+                      <ChevronDown className="size-5 flex-none transition-transform duration-200 group-open:rotate-180 print:hidden" aria-hidden="true" />
+                    </h4>
                   </summary>
                   <div className="pb-8 pt-2"><Levels cell={cell} /></div>
                 </details>;

@@ -12,7 +12,15 @@ import { t } from './strings';
 // The wedges are also the arc selector: a tablist with roving focus.
 
 // The drawing's only geometry, in the SVG's own units. Angles run from 180° (left) to 0° (right).
-const FAN = { width: 720, height: 400, cx: 360, cy: 350, hub: 62, bands: { minimum: [74, 168], enhanced: [174, 268] }, letter: 296, badge: 18, pip: 3.5, pipGap: 12, labelDrop: 26 } as const;
+const FAN = {
+  width: 720, height: 400, cx: 360, cy: 350, // the half-circle's centre sits on its baseline
+  hub: 62, hubText: 24, // hub radius, and how far above the baseline the code is printed
+  bands: { minimum: [74, 168], enhanced: [174, 268] }, // inner and outer radius of each ring
+  letter: 296, badge: 18, // where the arc letters sit, and the disc behind the selected one
+  pip: 3.5, pipGap: 12, // one dot per activity
+  off: { inset: 4, trim: 1.5, line: 18 }, // a wedge with no table: drawn slightly smaller, its two words on two lines
+  labelDrop: 26, // ring labels, below the baseline
+} as const;
 const SWEEP = 180 / arcs.length;
 
 const point = (radius: number, degrees: number) => `${(FAN.cx + radius * Math.cos((degrees * Math.PI) / 180)).toFixed(2)} ${(FAN.cy - radius * Math.sin((degrees * Math.PI) / 180)).toFixed(2)}`;
@@ -62,9 +70,9 @@ export default function Fan({ sel, onSelect }: { sel: Selection; onSelect: (arc:
           })
           // No table for this arc under this sub-criterion: neutral, dashed, named in text, not selectable.
           : <>
-            <path className="nc-fan-off fill-surface-3 stroke-muted-foreground stroke-2" d={slice(innerEdge + 4, outerEdge - 4, start - 1.5, end + 1.5)} />
+            <path className="nc-fan-off fill-surface-3 stroke-muted-foreground stroke-2" d={slice(innerEdge + FAN.off.inset, outerEdge - FAN.off.inset, start - FAN.off.trim, end + FAN.off.trim)} />
             <text className="fill-muted-foreground text-sm font-semibold" textAnchor="middle" dominantBaseline="central">
-              {t.explorer.notCovered.split(' ').map((word, n, words) => <tspan key={word} x={point((innerEdge + outerEdge) / 2, middle).split(' ')[0]} y={Number(point((innerEdge + outerEdge) / 2, middle).split(' ')[1]) + (n - (words.length - 1) / 2) * 18}>{word}</tspan>)}
+              {t.explorer.notCovered.split(' ').map((word, n, words) => <tspan key={word} x={point((innerEdge + outerEdge) / 2, middle).split(' ')[0]} y={Number(point((innerEdge + outerEdge) / 2, middle).split(' ')[1]) + (n - (words.length - 1) / 2) * FAN.off.line}>{word}</tspan>)}
             </text>
           </>}
         {/* The arc's letter. The selected one sits in an ink disc, so selection never rests on colour alone. */}
@@ -79,7 +87,7 @@ export default function Fan({ sel, onSelect }: { sel: Selection; onSelect: (arc:
 
     <g aria-hidden="true">
       <path className="fill-pillar" d={`M${FAN.cx - FAN.hub} ${FAN.cy}A${FAN.hub} ${FAN.hub} 0 0 1 ${FAN.cx + FAN.hub} ${FAN.cy}Z`} />
-      <text className="fill-forest font-display text-3xl font-semibold" x={FAN.cx} y={FAN.cy - FAN.hub / 2.6} textAnchor="middle" dominantBaseline="central">{sel.sub.code}</text>
+      <text className="fill-forest font-display text-3xl font-semibold" x={FAN.cx} y={FAN.cy - FAN.hubText} textAnchor="middle" dominantBaseline="central">{sel.sub.code}</text>
       {/* The ring labels, printed at both ends of each ring as in the publication. */}
       {levels.map((level) => { const [from, to] = FAN.bands[level.id]; return [-1, 1].map((side) => <text key={`${level.id}${side}`} className="fill-ink text-xs font-semibold uppercase tracking-widest" x={FAN.cx + (side * (from + to)) / 2} y={FAN.cy + FAN.labelDrop} textAnchor="middle">{level.label}</text>); })}
     </g>

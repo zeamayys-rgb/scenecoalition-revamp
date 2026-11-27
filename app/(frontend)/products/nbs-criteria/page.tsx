@@ -8,6 +8,7 @@ import { Shell } from '../../components';
 import Explorer, { SelectLink } from './Explorer';
 import { t } from './strings';
 
+// Title and description as the other pages set them. TODO(design): the social image is the site's default; a Criteria image would be new artwork.
 export const metadata: Metadata = { title: `${meta.shortName} | SCeNe Coalition`, description: page.what.lead };
 
 // Read from the file itself, at build. If the PDF is missing the build stops here, so a download link never ships pointing at nothing.
@@ -25,9 +26,9 @@ function Primer() {
   const [minimum, enhanced] = levels;
   const partHeading = 'm-0 font-display text-3xl font-semibold';
   const partIntro = 'mb-8 mt-3 max-w-3xl text-muted-foreground';
-  return <section className="section bg-surface-2">
+  return <section aria-labelledby="how-title" className="section bg-surface-2">
     <div className="max-w-3xl">
-      <h2>{page.how.heading}</h2>
+      <h2 id="how-title">{page.how.heading}</h2>
       <p className="mb-0 mt-6 text-lead text-muted-foreground">{page.how.lead}</p>
     </div>
 
@@ -94,9 +95,10 @@ function Primer() {
 // The page answers four questions in order: What, Why, How, Who. Sections on a light surface take the ink focus ring.
 export default function NbsCriteria() {
   return <Shell><main className="nc-page">
-    <section id="what" className="bg-forest px-[var(--pad-x)] py-[var(--section-y)] text-on-dark">
+    {/* TODO(design): no hero image. The publication's photographs are credited to member organisations, so none is used here. */}
+    <section id="what" aria-labelledby="what-title" className="bg-forest px-[var(--pad-x)] py-[var(--section-y)] text-on-dark">
       <p className="m-0 max-w-3xl text-sm font-semibold text-spring">{meta.title} · {t.version(meta.version)}</p>
-      <h1 className="mb-6 mt-4 font-display text-h1 font-semibold leading-none tracking-tight text-surface">{page.what.heading}</h1>
+      <h1 id="what-title" className="mb-6 mt-4 font-display text-h1 font-semibold leading-none tracking-tight text-surface">{page.what.heading}</h1>
       <p className="m-0 max-w-3xl text-lg leading-relaxed md:text-xl">{page.what.lead}</p>
       <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
         <a className="button button-spring" href="#explorer">{t.explore}</a>
@@ -115,9 +117,9 @@ export default function NbsCriteria() {
       </p>
     </section>
 
-    <section id="why" className="section focus-ink grid gap-x-20 gap-y-10 lg:grid-cols-2">
+    <section id="why" aria-labelledby="why-title" className="section focus-ink grid gap-x-20 gap-y-10 lg:grid-cols-2">
       <div>
-        <h2>{page.why.heading}</h2>
+        <h2 id="why-title">{page.why.heading}</h2>
         <p className="mb-0 mt-6 max-w-xl text-lead text-muted-foreground">{page.why.lead}</p>
       </div>
       <ul className="m-0 list-none border-t border-line p-0">
@@ -130,9 +132,9 @@ export default function NbsCriteria() {
       <Explorer />
     </div>
 
-    <section id="who" className="section focus-ink bg-surface-2">
+    <section id="who" aria-labelledby="who-title" className="section focus-ink bg-surface-2">
       <div className="mb-[var(--heading-gap)] max-w-3xl">
-        <h2>{page.who.heading}</h2>
+        <h2 id="who-title">{page.who.heading}</h2>
         <p className="mb-0 mt-6 text-lead text-muted-foreground">{page.who.lead}</p>
       </div>
       <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3" lang="en">
@@ -144,8 +146,8 @@ export default function NbsCriteria() {
       </ul>
     </section>
 
-    <section className="offer-cta max-md:flex-col max-md:items-start">
-      <div><h2>{t.closing.heading}</h2><p className="mb-0">{tip}.</p></div>
+    <section aria-labelledby="closing-title" className="offer-cta max-md:flex-col max-md:items-start">
+      <div><h2 id="closing-title">{t.closing.heading}</h2><p className="mb-0">{tip}.</p></div>
       <div className="flex flex-none flex-col items-start gap-3 md:items-end">
         <a className="button button-light" href={CRITERIA_PDF} download>{downloadIcon}{t.downloadPdf}</a>
         <span className="text-sm text-on-brand-muted">{t.fileNote(pdfMegabytes)}</span>
