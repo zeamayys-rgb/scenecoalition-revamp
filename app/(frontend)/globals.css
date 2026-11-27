@@ -159,8 +159,8 @@
 .nav-tip{@apply invisible absolute right-0 top-full z-30 mt-2 -translate-y-1 rounded-sm bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-surface opacity-0 transition duration-200 ease-out}
 .nav-tip::before{content:"";@apply absolute inset-x-0 bottom-full h-2} /* bridges the gap so the pointer can move onto the tooltip */
 .nav-tip-host:is(:hover,:focus-within):not([data-dismissed])>.nav-tip{@apply visible translate-y-0 opacity-100}
-/* The spring-green focus ring is made for dark surfaces. On a product's white bar it is too faint, so the ring is ink there. */
-.site-header:has(.brand-product) :focus-visible{outline-color:var(--ink)}
+/* The spring-green focus ring is made for dark surfaces. On a product's white bar, and in sections marked .focus-ink, it is too faint, so the ring is ink there. */
+.site-header:has(.brand-product) :focus-visible,.focus-ink :focus-visible{outline-color:var(--ink)}
 /* The switcher's hover tooltip is one unwrapped line that reaches past a phone's right edge and makes the page scroll sideways.
    Phones have no hover, so it is not drawn there. Scoped to product pages; the same rule without :has() would fix every page. */
 @media(max-width:900px){.site-header:has(.brand-product) .product-switch-tip{display:none}}
