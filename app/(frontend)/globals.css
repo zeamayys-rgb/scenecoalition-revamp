@@ -176,6 +176,8 @@
    the header whether it is showing or not, so the controls never move under the pointer. */
 .nc-trail{@apply sticky top-0 z-10 transition-[top] duration-300 ease-out}
 .site-header:not([data-nav-hidden])~main .nc-trail{top:var(--header-h)}
+/* A wedge of the fan with no table behind it: dashed outline. */
+.nc-fan-off{stroke-dasharray:--spacing(1.5) --spacing(1.5)}
 @media(width >= theme(--breakpoint-xl)){
   .nc-side{@apply sticky overflow-y-auto;top:calc(var(--header-h) + --spacing(17));max-height:calc(100dvh - var(--header-h) - --spacing(20))}
 }

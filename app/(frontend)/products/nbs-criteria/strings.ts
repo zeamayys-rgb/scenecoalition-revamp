@@ -31,6 +31,11 @@ export const t = {
     // These are counts of the activities listed in the publication. They are not scores.
     counts: (minimum: number, enhanced: number) => `Activities: ${minimum} minimum · ${enhanced} enhanced`,
     activities: (n: number) => `${n} ${n === 1 ? 'activity' : 'activities'}`,
+    // The fan: six wedges, one per arc. Each wedge is a tab with a full name.
+    arcs: 'Progression arcs',
+    arcTab: (id: string, name: string, minimum: number, enhanced: number) => `Arc ${id}, ${name}: ${minimum} minimum ${minimum === 1 ? 'activity' : 'activities'}, ${enhanced} enhanced ${enhanced === 1 ? 'activity' : 'activities'}`,
+    arcTabOff: (id: string, name: string) => `Arc ${id}, ${name}: not covered`,
+    fanNote: 'Each dot is one activity listed in the publication. The numbers are activity counts, not scores.',
     safeguards: (n: number) => `Safeguards every project must meet (${n})`,
     indicators: (n: number) => `Example indicators (${n})`,
     noTables: { subs: 'Sub-criteria', related: 'Related progression arcs', link: 'ICVCM Core Carbon Principles', newTab: 'opens in a new tab' },

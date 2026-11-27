@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { arcs, criteriaOf, levels, parseSelection, pillars, select, toQuery } from '@/lib/nbs-criteria';
 import type { ArcId, Cell, Criterion, LevelId, Pillar, Selection } from '@/lib/nbs-criteria';
+import Fan from './Fan';
 import { t } from './strings';
 
 // The explorer shows one cell of the Criteria at a time: sub-criterion × arc × level → a list of activities.
@@ -54,6 +55,7 @@ const disc = 'flex size-9 flex-none items-center justify-center rounded-full bg-
 // and the browser lets only one <details> of a named group be open, so only the live copy names its group.
 function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
   const { pillar, criterion, sub, arc } = sel;
+  const cell = arc ? sub.arcs?.[arc] : undefined;
   const trail = [pillar.label, t.criterion(criterion.id), ...(sub.arcs ? [sub.code] : []), ...(arc ? [t.arc(arc)] : [])];
 
   return <section id="explorer" tabIndex={-1} aria-labelledby="explorer-title" data-pillar={pillar.id} className="bg-surface pb-[var(--section-y)] pt-[var(--section-y)] outline-none">
@@ -77,7 +79,22 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
             </h3>
             {sub.description && <Description key={sub.code} text={sub.description} />}
 
-            <div className="mt-8 border-t border-line">
+            {/* From 768px: the fan picks the arc and the panel below it shows that arc. */}
+            <div className="mt-10 max-md:hidden print:hidden">
+              <Fan sel={sel} onSelect={(id) => go(select(sub, id))} />
+              <p className="mx-auto mb-0 mt-3 max-w-180 text-center text-xs text-muted-foreground">{t.explorer.fanNote}</p>
+            </div>
+            {pillar.arcNote && arcs.some((a) => !sub.arcs?.[a.id]) && <p className="mb-0 mt-6 text-sm leading-relaxed text-muted-foreground" {...EN}>{pillar.arcNote}</p>}
+            {arc && cell && <div role="tabpanel" id="nc-panel" aria-labelledby={`nc-tab-${arc}`} tabIndex={0} className="mt-10 rounded-card outline-offset-4 outline-ink focus-visible:outline-3 max-md:hidden print:hidden">
+              <h4 className="mb-6 mt-0 flex items-center gap-4 text-xl font-semibold">
+                <span className="font-display text-4xl font-semibold leading-none" aria-hidden="true">{arc}</span>
+                <span {...EN}><span className="sr-only">{t.arc(arc)}: </span>{arcs.find((a) => a.id === arc)?.name}</span>
+              </h4>
+              <Levels cell={cell} />
+            </div>}
+
+            {/* Under 768px, and in print, the fan gives way to six rows that open in place, one at a time. */}
+            <div className="mt-8 border-t border-line md:hidden print:block">
               {arcs.map((a) => {
                 const cell = sub.arcs?.[a.id];
                 if (!cell) return <div key={a.id} className="flex items-center gap-4 border-b border-line py-4 text-muted-foreground">
@@ -94,7 +111,6 @@ function View({ sel, live = false }: { sel: Selection; live?: boolean }) {
                 </details>;
               })}
             </div>
-            {pillar.arcNote && arcs.some((a) => !sub.arcs?.[a.id]) && <p className="mb-0 mt-4 text-sm leading-relaxed text-muted-foreground" {...EN}>{pillar.arcNote}</p>}
           </>
           : <NoTables criterion={criterion} />}
 
