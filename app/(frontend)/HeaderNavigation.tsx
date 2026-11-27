@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
@@ -27,6 +28,16 @@ const hubIcons: Record<string, ReactNode> = {
   all: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>,
 };
 
+// "Other Product" switcher beside the SCeNe mark, same pattern as the NbS Tool's nav.sitenav.
+// NbS Tool opens its mockup in public/products; the others go to their offer page; Portfolio stays disabled until it launches, as in the NbS Tool.
+const products = [
+  { slug: 'tool', name: 'NbS Tool', logo: '/images/products/nbs-tool.svg', width: 274, href: '/products/nbs-tool' },
+  { slug: 'criteria', name: 'NbS Criteria', logo: '/images/products/nbs-criteria.svg', width: 340 },
+  { slug: 'portfolio', name: 'NbS Portfolio', logo: '/images/products/nbs-portfolio.svg', width: 356, soon: true },
+];
+
+const caret = <svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+
 // Desktop nav only — see the note in the mobile bar below.
 function LanguageToggle() {
   return <div className="lang-toggle" role="group" aria-label="Language">
@@ -36,14 +47,14 @@ function LanguageToggle() {
 }
 
 export default function HeaderNavigation({ offers, hub }: { offers: readonly Offer[]; hub: readonly Offer[] }) {
-  const desktopMenuRef = useRef<HTMLDetailsElement>(null);
+  const switchRef = useRef<HTMLDetailsElement>(null);
   const hubMenuRef = useRef<HTMLDetailsElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
   // Native details menus do not close on outside clicks, so both menus share explicit dismissal behavior.
   useEffect(() => {
-    const menus = [desktopMenuRef, hubMenuRef, mobileMenuRef];
+    const menus = [switchRef, hubMenuRef, mobileMenuRef];
 
     const closeOnOutsidePointer = (event: PointerEvent) => {
       for (const menuRef of menus) {
@@ -83,7 +94,7 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
     const update = () => {
       queued = false;
       const y = window.scrollY;
-      const menuOpen = Boolean(desktopMenuRef.current?.open || hubMenuRef.current?.open || mobileMenuRef.current?.open);
+      const menuOpen = Boolean(switchRef.current?.open || hubMenuRef.current?.open || mobileMenuRef.current?.open);
       // Hiding the bar out from under an open menu is disorienting, so keep it while one is open.
       header.toggleAttribute('data-nav-hidden', !menuOpen && y > lastY && y > REVEAL_ZONE);
       lastY = y;
@@ -103,7 +114,7 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
   }, []);
 
   const closeDesktopMenu = () => {
-    if (desktopMenuRef.current) desktopMenuRef.current.open = false;
+    if (switchRef.current) switchRef.current.open = false;
     if (hubMenuRef.current) hubMenuRef.current.open = false;
   };
 
@@ -112,12 +123,22 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
   };
 
   return <>
+    <div className="brand-wrap">
+      <Link className="brand" href="/" aria-label="SCeNe Coalition home"><Image src="/images/scene-logo.png" alt="SCeNe Coalition" width={360} height={133} priority /></Link>
+      <span className="brand-rule" aria-hidden="true" />
+      <details className="product-switch" ref={switchRef}>
+        <summary aria-describedby="product-switch-tip"><span>Other<br />Product</span>{caret}<span className="product-switch-tip" id="product-switch-tip" aria-hidden="true">See other SCeNe Coalition NbS digital products</span></summary>
+        <div className="product-switch-menu">
+          <Link className="psm-item psm-scene" href="/" aria-current="page" onClick={closeDesktopMenu}><Image src="/images/scene-logo.png" alt="" width={360} height={133} />SCeNe Coalition<span className="psm-tag">Current</span></Link>
+          <hr className="psm-rule" />
+          {products.map((p) => p.soon
+            ? <div key={p.slug} className="psm-item is-disabled" aria-disabled="true"><Image src={p.logo} alt={p.name} width={p.width} height={76} unoptimized /><span className="psm-tag psm-soon">Coming soon</span></div>
+            : <Link key={p.slug} className="psm-item" href={p.href ?? `/what-we-offer/${p.slug}`} onClick={closeDesktopMenu}><Image src={p.logo} alt={p.name} width={p.width} height={76} unoptimized /></Link>)}
+        </div>
+      </details>
+    </div>
     <nav className="desktop-nav" aria-label="Primary navigation" ref={navRef}>
       <Link href="/about">About</Link>
-      <details className="nav-menu" ref={desktopMenuRef}>
-        <summary>What we offer<svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-        <div className="nav-popover">{offers.map((offer) => <Link key={offer.slug} href={`/what-we-offer/${offer.slug}`} onClick={closeDesktopMenu}><span className="nav-popover-icon" aria-hidden="true">{offerIcons[offer.slug]}</span><span className="nav-popover-copy"><strong>{offer.name}</strong><span>{offer.outcome}</span></span></Link>)}</div>
-      </details>
       <details className="nav-menu nav-menu-end" ref={hubMenuRef}>
         <summary>Knowledge hub<svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
         <div className="nav-popover">

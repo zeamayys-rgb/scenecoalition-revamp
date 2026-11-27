@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/about/scene', destination: '/about', permanent: true },
       { source: '/about/secretariat', destination: '/about', permanent: true },
+      // Product mockups are static HTML in public/products/<name>/; Next does not serve a folder's index.html on its own.
+      { source: '/products/nbs-tool', destination: '/products/nbs-tool/index.html', permanent: false },
     ];
   },
 };

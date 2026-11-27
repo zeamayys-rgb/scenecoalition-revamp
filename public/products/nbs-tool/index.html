@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NbS Tool: from a boundary on the map to a project you can defend</title>
+<meta name="description" content="A free web tool from the SCeNe Coalition for planning Nature-based Solutions in Southeast Asia. Draw or upload a boundary and it reports what is there, what is happening to it, which pathway fits, the benefits that could follow, and the documents and monitoring plan to take it further." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/overview-bg.jpg" as="image" />
+<link rel="preload" href="assets/genctx/eco-map.png" as="image" />
+<!-- tokens → auth → nav → home (home LAST so its body + button rules win) -->
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/auth.css" />
+<link rel="stylesheet" href="css/nav.css" />
+<link rel="stylesheet" href="css/home.css" />
+<link rel="stylesheet" href="css/footer.css" />
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.stage{opacity:1}</style></noscript>
+</head>
+<body data-screen-label="F00 — NbS Tool Home">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="scrollbar" id="scrollbar"></div>
+
+<nav class="sitenav" data-nav-page="home" data-nav-auth="guest"></nav>
+<script src="js/navbar.js"></script>
+
+
+<!-- ============================================================
+     1 · HERO
+     ============================================================ -->
+<header class="hero" id="main" tabindex="-1" data-screen-label="Hero">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <div class="hero-graticule" aria-hidden="true"></div>
+  <div class="hero-contour" aria-hidden="true" style="background:repeating-radial-gradient(circle at 84% 14%, transparent 0 25px, rgba(95,230,160,.14) 25px 26px); -webkit-mask-image:radial-gradient(60% 50% at 84% 14%, var(--base-black), transparent 72%); mask-image:radial-gradient(60% 50% at 84% 14%, var(--base-black), transparent 72%);"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+
+  <div class="hero-inner">
+    <div class="hero-head">
+      <h1 class="reveal"><span class="hl" data-peek="map">Map&nbsp;it.</span> <span class="hl" data-peek="measure">Measure&nbsp;it.</span> <span class="hl" data-peek="document">Document&nbsp;it.</span></h1>
+      <!-- Feature previews (DEC-95): one fades in while its headline line is hovered.
+           Decorative and pointer-only; the Key features band below shows and describes the same screenshots. -->
+      <div class="hero-peek stage-frame" aria-hidden="true">
+        <div class="peek" data-peek="map"><div class="stage-pad"><div class="mini-h">Interactive Map</div><div class="s-media"><img class="s-shot" src="assets/help/select-draw.jpg" alt="" loading="lazy" decoding="async" width="1600" height="986" /><video class="s-clip is-shown" data-clip="map-select-area" muted loop playsinline preload="none" poster="assets/clips/map-select-area-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/map-select-area.webm" type="video/webm" /><source src="assets/clips/map-select-area.mp4" type="video/mp4" /></video></div></div></div>
+        <div class="peek" data-peek="measure"><div class="stage-pad"><div class="mini-h">Data Analyser</div><div class="s-media"><img class="s-shot" src="assets/help/site-general.jpg" alt="" loading="lazy" decoding="async" width="1600" height="982" /><video class="s-clip is-shown" data-clip="analyser-site" muted loop playsinline preload="none" poster="assets/clips/analyser-site-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/analyser-site.webm" type="video/webm" /><source src="assets/clips/analyser-site.mp4" type="video/mp4" /></video></div></div></div>
+        <div class="peek" data-peek="document"><div class="stage-pad"><div class="mini-h">Document Generator</div><div class="s-media"><img class="s-shot" src="assets/help/docgen-sections.jpg" alt="" loading="lazy" decoding="async" width="1600" height="982" /><video class="s-clip is-shown" data-clip="docgen-sections" muted loop playsinline preload="none" poster="assets/clips/docgen-sections-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/docgen-sections.webm" type="video/webm" /><source src="assets/clips/docgen-sections.mp4" type="video/mp4" /></video></div></div></div>
+      </div>
+    </div>
+    <p class="hero-sub reveal">NbS Tool is a free web tool for planning Nature-based Solutions in Southeast Asia. Give it a boundary and it reports what’s already there, what’s happening to it, and whether protecting, managing or restoring it fits. From there you can write the project up, plan the monitoring and keep the record as it runs. No GIS software needed.</p>
+    <div class="hero-cta reveal">
+      <a class="cbtn cbtn-spring" href="interactive-map.html">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.8"/></svg>
+        Start with the map
+      </a>
+      <a class="cbtn cbtn-ghost" href="#journey" data-scroll>
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+        See how it works
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="wrap">
+      <!-- Figures mirror the staging front-end (staging-fe.scenecoalition.org, read 2026-09-15).
+           A snapshot of its live counters, not a live feed — illustrative, per DEC-11. -->
+      <div class="hstat reveal"><div class="v"><span class="odo" data-odo="260"></span> <small>users</small></div><div class="k">Signed up to NbS Tool since 2024</div></div>
+      <div class="hstat reveal"><div class="v"><span class="odo" data-odo="524,054.82"></span> <small>ha</small></div><div class="k">Analysed in the Data Analyser</div></div>
+      <div class="hstat reveal"><div class="v"><span class="odo" data-odo="167"></span> <small>field projects</small></div><div class="k">Documented and monitored with the tool</div></div>
+      <!-- TODO(data): placeholder, not from staging. Replace with the real count of generated documents. -->
+      <div class="hstat reveal"><div class="v"><span class="odo" data-odo="418"></span> <small>documents</small></div><div class="k">Project documents and monitoring plans generated</div></div>
+    </div>
+  </div>
+
+  <div class="scrollcue" aria-hidden="true">Scroll<div class="rail"></div></div>
+</header>
+
+
+<!-- ============================================================
+     2 · KEY FEATURES — sticky scrollytelling, one chapter per feature
+     (Interactive Map, Data Analyser, Document Generator; DEC-94).
+     The id and class names keep the older "journey" wording.
+     ============================================================ -->
+<section class="journey" id="journey" data-screen-label="Key features">
+  <div class="journey-top">
+    <div class="wrap head center">
+      <h2 class="reveal">The three <span class="em">key features.</span></h2>
+      <p class="reveal">NbS Tool is built around an Interactive Map, a Data Analyser and a Document Generator. Each one picks up where the last left off, so the boundary you draw is the one your documents are written about.</p>
+      <div class="journey-cta reveal">
+        <a class="cbtn cbtn-solid" href="help.html#demo">Watch the demo</a>
+        <a class="cbtn cbtn-light" href="help.html">Open the Help Centre</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap-wide">
+    <div class="journey-grid">
+
+      <!-- STICKY STAGE VIEWPORT -->
+      <div class="stage-col">
+        <div class="stage-frame" id="stageFrame">
+          <div class="frame-hud"><span class="d live"></span> NbS&nbsp;Tool <span class="grow" id="frameStep">01 / 03 · Map it</span><button class="clip-toggle" id="clipToggle" type="button" aria-pressed="false" aria-label="Pause feature clips" hidden><svg class="i-pause" fill="currentColor" viewBox="0 -960 960 960"><path d="M520-200v-560h240v560H520Zm-320 0v-560h240v560H200Zm400-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z"/></svg><svg class="i-play" fill="currentColor" viewBox="0 -960 960 960"><path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"/></svg></button></div>
+
+          <!-- STAGE 1 — INTERACTIVE MAP -->
+          <div class="stage" data-stage="0">
+            <div class="stage-pad">
+              <div class="mini-h">Interactive Map · Select area of interest</div>
+              <div class="s-media">
+                <img class="s-shot" src="assets/help/select-draw.jpg" alt="Drawing an Area of Interest on the NbS Tool map" width="1600" height="986" />
+                <video class="s-clip is-shown" data-clip="map-select-area" muted loop playsinline preload="none" poster="assets/clips/map-select-area-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/map-select-area.webm" type="video/webm" /><source src="assets/clips/map-select-area.mp4" type="video/mp4" /></video>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 2 — DATA ANALYSER -->
+          <div class="stage" data-stage="1">
+            <div class="stage-pad">
+              <div class="mini-h">Data Analyser · Site characterisation</div>
+              <div class="s-media">
+                <img class="s-shot" src="assets/help/site-general.jpg" alt="Data Analyser showing the general site baseline" loading="lazy" width="1600" height="982" />
+                <video class="s-clip is-shown" data-clip="analyser-site" muted loop playsinline preload="none" poster="assets/clips/analyser-site-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/analyser-site.webm" type="video/webm" /><source src="assets/clips/analyser-site.mp4" type="video/mp4" /></video>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 3 — DOCUMENT GENERATOR -->
+          <div class="stage" data-stage="2">
+            <div class="stage-pad">
+              <div class="mini-h">Document Generator</div>
+              <div class="s-media">
+                <img class="s-shot" src="assets/help/docgen-sections.jpg" alt="Document Generator with its section list" loading="lazy" width="1600" height="982" />
+                <video class="s-clip is-shown" data-clip="docgen-sections" muted loop playsinline preload="none" poster="assets/clips/docgen-sections-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/clips/docgen-sections.webm" type="video/webm" /><source src="assets/clips/docgen-sections.mp4" type="video/mp4" /></video>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SCROLLING CHAPTERS — one per feature; each h4 names one of its two main jobs -->
+      <div class="chapters">
+        <article class="chapter" data-chapter="0">
+          <h3>Interactive Map</h3>
+          <p>Where you look around, and where you tell the tool which piece of ground you mean.</p>
+          <h4 data-shot="assets/help/map-legend.jpg" data-clip="map-layers" data-shot-alt="Interactive Map with data layers switched on and the legend open">Explore the layers</h4>
+          <p>Regional data layers for Southeast Asia, grouped as site information, nature, people and climate. Switch several on at once to compare them, and open any layer’s source and caveats from the legend.</p>
+          <h4 data-shot="assets/help/map-export.jpg" data-clip="map-export" data-shot-alt="Export area dialog with a map preview and a name field">Export the map</h4>
+          <p>Take what you see into a meeting, a report or your own GIS. Export the map as an image at any time, with the layers you have switched on. Once you have selected an area, you can also export it as a GeoPDF that keeps its location information, or as KML for QGIS, ArcGIS and other mapping software.</p>
+          <div class="chapter-links"><a class="chapter-link" href="help.html#phase-0">See how to explore the map <svg fill="currentColor" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a><a class="chapter-link" href="help.html#phase-0-export-a-map-or-data">See how to download the map <svg fill="currentColor" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></div>
+        </article>
+
+        <article class="chapter" data-chapter="1">
+          <h3>Data Analyser</h3>
+          <p>Clips every layer to your boundary and reports back. No GIS software or spatial-analysis background needed.</p>
+          <h4 data-shot="assets/help/threat-profile.jpg" data-clip="analyser-threat" data-shot-alt="Data Analyser threat profile showing historical deforestation">What’s there, and what threatens it</h4>
+          <p>The site is summarised as general context, nature, people and climate, with the source and year behind each figure. A threat profile then shows how much of each ecosystem (forest, mangrove or peatland) is disturbed, what’s driving it, and the risk of flood, fire, landslide and drought.</p>
+          <h4 data-shot="assets/help/pathway-blocks.jpg" data-clip="analyser-pathway" data-shot-alt="Data Analyser pathway selection with Protect, Manage and Restore per ecosystem">Which pathway fits, and what it could deliver</h4>
+          <p>Rules match each part of the site to Protect, Manage or Restore and state the reason. You choose the activities, and the tool estimates what they could deliver for nature, people and climate. These are screening figures for planning. They don’t replace field verification.</p>
+          <div class="chapter-links"><a class="chapter-link" href="help.html#phase-2">See how to read the site <svg fill="currentColor" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a><a class="chapter-link" href="help.html#phase-4">See how to choose a pathway <svg fill="currentColor" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></div>
+        </article>
+
+        <article class="chapter" data-chapter="2">
+          <h3>Document Generator</h3>
+          <p>Turns a saved analysis into a document you can put in front of a funder.</p>
+          <h4 data-shot="assets/help/docgen-sections.jpg" data-clip="docgen-templates" data-shot-alt="Document Generator with its section list">Two templates to start from</h4>
+          <p>A Feasibility Document, with the maps, baselines, benefit assessment and socio-economic profile a feasibility study starts from. Or a project document laid out to the Climate, Community &amp; Biodiversity (CCB) Standards, which can be paired with Verra or Gold Standard.</p>
+          <h4 data-shot="assets/help/docgen-sections.jpg" data-clip="docgen-drafted" data-shot-alt="Document Generator with its section list">Drafted from your analysis</h4>
+          <p>Sections the analysis can support are filled in and marked, and you can edit every one. The parts only your project knows, such as land tenure, consent and benefit sharing, are left for you. Download the result as an editable Word document. Documents are built from a saved project, which needs a free account.</p>
+          <div class="chapter-links"><a class="chapter-link" href="help.html#documents">See how to generate a document <svg fill="currentColor" viewBox="0 -960 960 960"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     3 · DATA FLOW — ASEAN MRV Framework, global to site
+     ============================================================ -->
+<section class="band band-dark" data-screen-label="From global data to your site">
+  <div class="wrap">
+    <div class="head proof-head reveal">
+      <h2>From global data<br><span class="em">to your site’s context.</span></h2>
+      <p>NbS Tool follows the ASEAN MRV Framework. Four global standards and the eleven Member States’ own systems feed one shared set of indicators, and the data behind it comes in three categories, from regional spatial data down to your own field data. Tap any box to see where it leads.</p>
+    </div>
+
+    <!-- Redrawn from the framework's "thinking process" diagram (ASEAN MRV Framework, UK PACT ASEAN GTF).
+         Sources per node match js/technical-docs.js. TODO(content): confirm the 85-item count against the published framework. -->
+    <div class="mrv reveal">
+      <div class="mrv-flow" id="mrvFlow">
+        <div class="mf-stage mf-s1">
+          <div class="mf-step"><span class="mf-no">01</span><span class="mf-sl">Two starting points</span></div>
+          <div class="mf-row">
+            <div class="mf-global"><div class="mf-label">Global standards</div><button type="button" class="mf-node has-down" data-id="iucn" data-desc="Sets the test for what counts as a Nature-based Solution: eight criteria a project has to meet." data-href="technical-docs.html#docs/scope"><span class="mf-t">IUCN Global Standard for NbS</span></button><button type="button" class="mf-node has-down" data-id="ncs" data-desc="A proposed Natural Climate Solutions (NCS) decision-making hierarchy for the public and private sectors to prioritise interventions by considering protection first, followed by improved management, and finally restoration." data-href="technical-docs.html#docs/phase4a/phase4a-outcomes"><span class="mf-t">Natural Climate Solutions framework</span></button><button type="button" class="mf-node has-down" data-id="ec" data-desc="A handbook for measuring what an NbS changes for climate, nature and society. The framework takes from it the habit of reporting all three together." data-href="technical-docs.html#docs/phase5"><span class="mf-t">European Commission NbS impact assessment</span></button><button type="button" class="mf-node has-down" data-id="ccb" data-desc="The Climate, Community &amp; Biodiversity Standards serve as the core framework for project documentation." data-href="technical-docs.html#docs/phase7"><span class="mf-t">Verra CCB Standard</span></button></div>
+            <div class="mf-countries"><div class="mf-label" aria-hidden="true">Country standards</div><button type="button" class="mf-node mf-country" data-id="country" data-desc="Each ASEAN Member State already tracks some of this through its own ministries and statistics office. The framework starts from that instead of asking countries to measure twice." data-href="technical-docs.html#docs/phase2/phase2-people"><span class="mf-t sr-only">Country standards</span><small>A compilation of existing monitoring and measurement metrics embedded in the national policies and guidelines of each country.</small><span class="mf-flags" aria-hidden="true"><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/bn.svg" alt="" title="Brunei Darussalam" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/kh.svg" alt="" title="Cambodia" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/id.svg" alt="" title="Indonesia" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/la.svg" alt="" title="Lao PDR" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/my.svg" alt="" title="Malaysia" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/mm.svg" alt="" title="Myanmar" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/ph.svg" alt="" title="Philippines" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/sg.svg" alt="" title="Singapore" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/th.svg" alt="" title="Thailand" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/tl.svg" alt="" title="Timor-Leste" width="22" height="22" loading="lazy" /><img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/flags/1x1/vn.svg" alt="" title="Viet Nam" width="22" height="22" loading="lazy" /></span></button></div>
+          </div>
+        </div>
+        <div class="mf-stage mf-s2">
+          <div class="mf-step"><span class="mf-no">02</span><span class="mf-sl">What the standards settle</span></div>
+          <div class="mf-row">
+            <button type="button" class="mf-node mf-concept has-down" data-id="def" data-desc="The tool uses the definition UN member states agreed at the UN Environment Assembly in 2022, so “NbS” means the same thing in every country it covers." data-href="technical-docs.html#docs/scope"><span class="mf-t">Definition of NbS</span><small>UNEA (2022)</small></button>
+            <button type="button" class="mf-node mf-concept has-down" data-id="pathway" data-desc="Every site can implement multiple Nature-based Solutions (NbS) pathways, guided by the current state and projected trajectory of its reference ecosystem and land cover." data-href="technical-docs.html#docs/phase4a/phase4a-matrix"><span class="mf-t">NbS pathway</span><small>protect, manage, restore</small></button>
+            <button type="button" class="mf-node mf-concept mf-type has-down" data-id="type" data-desc="Carbon metrics are never reported in isolation; every project report also documents benefits for biodiversity and local communities." data-href="technical-docs.html#docs/phase5"><span class="mf-t">NbS type and joint reporting</span><small>climate, nature and people reported together</small></button>
+            <button type="button" class="mf-node mf-concept mf-cind" data-id="cind" data-desc="What each country already reports, matched to the shared list so a project and a ministry describe the same thing in the same words." data-href="technical-docs.html#docs/phase2/phase2-people"><span class="mf-t">Country indicators</span></button>
+          </div>
+        </div>
+        <div class="mf-stage mf-s3">
+          <div class="mf-step"><span class="mf-no">03</span><span class="mf-sl">One shared list</span></div>
+          <div class="mf-row">
+            <button type="button" class="mf-node mf-core mf-set has-down short" data-id="set" data-desc="One shared list that every monitoring plan draws from. Each indicator says what to measure and which data route can feed it." data-href="technical-docs.html#docs/phase6"><span class="mf-t">Indicator set of the framework</span><small>85 items</small></button>
+          </div>
+        </div>
+        <div class="mf-stage mf-s4">
+          <div class="mf-step"><span class="mf-no">04</span><span class="mf-sl">Three data routes</span></div>
+          <div class="mf-row">
+            <div class="mf-tiers"><button type="button" class="mf-node mf-tier has-down" data-id="t1" data-desc="Global datasets clipped to Southeast Asia and aligned to the SERVIR Regional Land Cover Monitoring System, on a single 30 m grid. Every site gets this on day one, before anyone visits." data-href="technical-docs.html#docs/landcover"><span class="mf-t">Regional layers</span><small>Global datasets harmonised with SERVIR-Mekong’s land cover onto one 30 m grid</small></button><button type="button" class="mf-node mf-tier has-down" data-id="t2" data-desc="Official figures from each country’s statistics office (BPS, DOSM, PSA and the rest), tagged with the administrative level they come from: village, district, province or country." data-href="technical-docs.html#docs/phase2/phase2-people"><span class="mf-t">National statistics</span><small>From eleven national statistics offices, labelled by level</small></button><button type="button" class="mf-node mf-tier has-down" data-id="t3" data-desc="The measurements your team collects in the field. Where they exist, they take over from the regional and national figures." data-href="technical-docs.html#docs/limitations"><span class="mf-t">Field data</span><small>What implementers measure on site</small></button></div>
+          </div>
+        </div>
+        <div class="mf-stage mf-s5">
+          <div class="mf-step"><span class="mf-no">05</span><span class="mf-sl">Context for your site</span></div>
+          <div class="mf-row">
+            <button type="button" class="mf-node mf-core mf-ctx" data-id="ctx" data-desc="The three routes come together for your project site. You can still see whether a number came from regional spatial data, a national table or your own project sites, which is what an auditor will ask first." data-href="technical-docs.html#docs/phase2"><span class="mf-t">A dataset that fits your site</span><small>Regional, national and field data in one place, each figure pointing back to its source</small></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="mf-detail">
+        <div aria-live="polite">
+          <div class="mf-kicker" id="mfKicker">How it fits together</div>
+          <h3 id="mfTitle">Start anywhere</h3>
+          <p id="mfDesc">Pick a box in the flow to see what it does, what it feeds, and where the methodology explains it.</p>
+        </div>
+        <a class="cbtn cbtn-text mf-more" id="mfMore" href="technical-docs.html">How this works <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4 · DEFINITION — the triple benefit
+     ============================================================ -->
+<section class="band band-paper grain" data-screen-label="What is NbS">
+  <div class="wrap">
+    <div class="triple-lead">
+      <div class="head">
+        <h2 class="reveal">What makes NbS matter: <span class="em">benefits for nature, people and climate.</span></h2>
+        <p class="reveal">A Nature-based Solution protects, manages or restores an ecosystem to help with a problem people face, such as flood, fire or drought. The SCeNe Coalition asks one thing of every project: that it delivers for nature, people and climate together. That is the triple benefit, and NbS Tool reports each site under those three headings.</p>
+      </div>
+      <div class="triple-logo-note reveal">
+        <div class="tln-marks">
+          <img src="assets/scene-logo.png" alt="SCeNe Coalition" />
+          <span class="tln-rule" aria-hidden="true"></span>
+          <img class="tln-nbs" src="assets/nbs-logo-dark.png" alt="NbS Tool" />
+        </div>
+        <p>NbS Tool is developed under the <b>SCeNe Coalition</b>, the Southeast Asia Climate and Nature-based Solutions Coalition: non-governmental organisations with a long presence in the region, working to get more good projects funded.</p>
+        <a class="cbtn cbtn-text tln-link" href="https://scenecoalition.org" target="_blank" rel="noopener">Visit scenecoalition.org <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+
+    <div class="triple">
+      <article class="tcard nature reveal">
+        <div class="tc-photo"><img src="assets/home/triple-benefit-nature-orangutan.webp" alt="An orangutan hanging between branches in the rainforest canopy" loading="lazy" /></div>
+        <div class="tc-body">
+          <div class="tc-head">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V11M12 11c0-3-2-5.5-5-6m5 6c0-3.5 2.5-6 6-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21c-4 0-8-3-8-8 0-2 1-4 1-4s3 1 5 4M12 21c4 0 8-3 8-9 0 0-3 0-5 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Nature</h3>
+          </div>
+          <p>What’s living there and how intact it is: forest integrity, habitat for threatened species, overlap with protected areas and Key Biodiversity Areas, and whether the habitat still connects.</p>
+        </div>
+      </article>
+      <article class="tcard people reveal">
+        <div class="tc-photo"><img src="assets/home/triple-benefit-people.webp" alt="Community members mapping their landscape around a long table" loading="lazy" /></div>
+        <div class="tc-body">
+          <div class="tc-head">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 7a3 3 0 010 6M21 20c0-2.5-1.5-4.6-3.5-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>People</h3>
+          </div>
+          <p>Who lives with the site: how many people, how exposed they are to flood and drought, and the official district figures on work, income, schooling and water.</p>
+        </div>
+      </article>
+      <article class="tcard climate reveal">
+        <div class="tc-photo"><img src="assets/home/triple-benefit-climate.webp" alt="Forested mountain ridges of the Kibongcog landscape" loading="lazy" /></div>
+        <div class="tc-body">
+          <div class="tc-head">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Climate</h3>
+          </div>
+          <p>Carbon in the trees and in the soil, measured now and projected over the project’s life: what protecting a forest keeps out of the air, what restoring one could pull back in.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     5 · FIELD STORIES + TESTIMONY — what we heard on the ground, then what users said
+     ============================================================ -->
+<section class="band band-dark proof" id="portfolio" data-screen-label="Stories and testimony">
+  <!-- Field stories gallery (DEC-98). Five site tiles scattered around the heading; each tile shows one of
+       its photos at random and opens the shared .pg-modal with every photo and the field note.
+       Card copy follows the GUI Design Document V3.1 (Launch Ver), section 5 · Field stories.
+       Each tile's <template> holds the modal content: its photos, then the story. -->
+  <div class="pgal">
+    <div class="pg-centre head reveal">
+      <h2>Before anyone<br> drew a boundary,<br> <span class="em">we went<br> and listened.</span></h2>
+    </div>
+      <button type="button" class="pg-tile pg-t1 reveal" aria-haspopup="dialog">
+        <span class="pg-photo"><img src="assets/home/portfolio/kampong-thom-1.webp" alt="" loading="lazy" decoding="async" width="840" height="560" /></span>
+        <span class="pg-name">Kampong Thom</span>
+        <span class="pg-loc"><svg class="pg-pin" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg>Cambodia</span>
+        <template>
+            <img src="assets/home/portfolio/kampong-thom-1.webp" alt="Survey team walking through dense young forest" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/kampong-thom-2.webp" alt="Dry grassland with scattered tall trees" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/kampong-thom-3.webp" alt="Open wetland grassland edged by trees" decoding="async" width="840" height="560" />
+            <p>Supported by RECOFTC, the project covers approximately 1,386 hectares across three Community Forests (CFs), Trapeang Lapeak, Ou Pong Roung, and Preah Sophea in Kampong Thom Province, central Cambodia. The landscape offers opportunities for climate mitigation, biodiversity conservation, and forest restoration through the planting of fast-growing pioneer species alongside longer-lived native species. The project also aims to strengthen community-based forest management and sustainable livelihoods through restoration and potential timber-related activities. Building on existing community forest management plans, the initiative promotes inclusive participation and culturally appropriate engagement with the Kuoy community in Preah Sophea.</p>
+        </template>
+      </button>
+      <button type="button" class="pg-tile pg-t2 reveal" aria-haspopup="dialog">
+        <span class="pg-photo"><img src="assets/home/portfolio/kibongcog-1.webp" alt="" loading="lazy" decoding="async" width="840" height="560" /></span>
+        <span class="pg-name">Kibongcog</span>
+        <span class="pg-loc"><svg class="pg-pin" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg>Bukidnon, Philippines</span>
+        <template>
+            <img src="assets/home/portfolio/kibongcog-1.webp" alt="Tall trees rising above dense forest in Kibongcog" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/kibongcog-2.webp" alt="A Philippine Eagle spreading its wings on a branch" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/kibongcog-3.webp" alt="A Rafflesia flower in bloom on the forest floor" decoding="async" width="840" height="560" />
+            <p>The Kibongcog Tigwahanon Ancestral Domain, in San Fernando Municipality, Bukidnon, Mindanao, covers approximately 4,947.55 hectares which offers significant potential for climate mitigation, forest conservation, biodiversity protection, and ecosystem restoration. The project builds on Indigenous Peoples’ stewardship of their ancestral domain, supported by women’s active participation in nursery management, seedling preparation, and Philippine Eagle habitat protection. In partnership with PEF, the landscape also provides important habitats for threatened species, including the Philippine Eagle and Rafflesia, while proposed coffee, durian, and rambutan value chains offer opportunities to diversify community livelihoods.</p>
+        </template>
+      </button>
+      <button type="button" class="pg-tile pg-t3 reveal" aria-haspopup="dialog">
+        <span class="pg-photo"><img src="assets/home/portfolio/teluk-pambang-1.webp" alt="" loading="lazy" decoding="async" width="840" height="560" /></span>
+        <span class="pg-name">Teluk Pambang</span>
+        <span class="pg-loc"><svg class="pg-pin" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg>Riau, Indonesia</span>
+        <template>
+            <img src="assets/home/portfolio/teluk-pambang-1.webp" alt="Eroded mudflat along a mangrove shoreline" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/teluk-pambang-2.webp" alt="Mangrove trees at the edge of an eroding shore" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/teluk-pambang-3.webp" alt="Field team talking under the forest canopy" decoding="async" width="840" height="560" />
+            <p>Teluk Pambang Village, Bantan Sub-District, Bengkalis District, Riau Province, contains approximately 979 hectares of mangrove forest, one of the largest on Bengkalis Island. The landscape offers significant potential for blue carbon, biodiversity conservation, and ecosystem restoration, particularly in addressing degradation caused by aquaculture, settlement expansion, and oil palm cultivation. Managed under the Village Forest (<em>Hutan Desa</em>) scheme, it provides opportunities to strengthen community-based ecological mangrove restoration while promoting sustainable livelihoods, including alternatives to charcoal production. In partnership with YKAN, the project also promotes inclusive community engagement and women’s participation in NbS activities, including nursery management, planting, and logistical support.</p>
+        </template>
+      </button>
+      <button type="button" class="pg-tile pg-t4 reveal" aria-haspopup="dialog">
+        <span class="pg-photo"><img src="assets/home/portfolio/semendo-1.webp" alt="" loading="lazy" decoding="async" width="840" height="560" /></span>
+        <span class="pg-name">Semendo Landscape</span>
+        <span class="pg-loc"><svg class="pg-pin" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg>South Sumatra, Indonesia</span>
+        <template>
+            <img src="assets/home/portfolio/semendo-1.webp" alt="Waterfall spilling into a pool in dense rainforest" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/semendo-2.webp" alt="Forested hills above a town in the river valley" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/semendo-3.webp" alt="Aerial view of a waterfall and its plunge pool in the forest" decoding="async" width="840" height="560" />
+            <p>The Semendo landscape, Muara Enim District, South Sumatra, covers approximately 11,657 hectares across six Village Forest (<em>Hutan Desa</em>) areas, offering significant potential for climate mitigation, forest conservation, and ecosystem restoration. Led by Yayasan Hutan Kita Institute (HaKi) in partnership with WRI Indonesia, the project combines the protection of 6,601 hectares of forest with the restoration of 4,628 hectares. The landscape supports important biodiversity, including threatened species such as the Sumatran Tiger, Sunda Pangolin, Malayan Tapir, and Sun Bear. Building on legally recognised community forest management rights and local customary practices, including the <em>Tunggu Tubang</em> matrilineal system, the initiative also aims to strengthen community stewardship and sustainable livelihoods through coffee agroforestry and non-timber forest products, such as Jernang resin.</p>
+        </template>
+      </button>
+      <button type="button" class="pg-tile pg-t5 reveal" aria-haspopup="dialog">
+        <span class="pg-photo"><img src="assets/home/portfolio/mbeliling-1.webp" alt="" loading="lazy" decoding="async" width="840" height="560" /></span>
+        <span class="pg-name">Mbeliling Landscape</span>
+        <span class="pg-loc"><svg class="pg-pin" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M536.5-503.5Q560-527 560-560t-23.5-56.5Q513-640 480-640t-56.5 23.5Q400-593 400-560t23.5 56.5Q447-480 480-480t56.5-23.5ZM480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg>East Nusa Tenggara, Indonesia</span>
+        <template>
+            <img src="assets/home/portfolio/mbeliling-1.webp" alt="Aerial view of a village among green hills" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/mbeliling-2.webp" alt="Forested mountains above a hillside village" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/mbeliling-3.webp" alt="A stone grotto shrine in the forest" decoding="async" width="840" height="560" />
+            <img src="assets/home/portfolio/mbeliling-4.webp" alt="Forest canopy around small rice terraces" decoding="async" width="840" height="560" />
+            <p>The Mbeliling landscape, West Manggarai, Flores, offers significant potential for climate mitigation, forest restoration, and biodiversity conservation. Led by Burung Indonesia, the proposed project covers an initial 1,649 hectare pilot across Liang Ndara and Tondong Belang. Combining forest protection and ecosystem restoration, the initiative aims to strengthen community-based forest management and sustainable livelihoods. The area forms part of the Mbeliling–Tanjung Kerita Mese Key Biodiversity Area, providing habitat for threatened species, including the Flores Hawk-eagle, Yellow-crested Cockatoo, and Flores Monarch, while supporting water supply to Labuan Bajo. The project also seeks to promote community participation and diversify local income through watershed payments for ecosystem services and sustainable candlenut production.</p>
+        </template>
+      </button>
+  </div>
+
+  <dialog class="pg-modal" id="pgModal" aria-labelledby="pgmName">
+    <div class="pgm-media">
+      <img class="pgm-main" src="" alt="" width="840" height="560" />
+      <div class="pgm-thumbs" role="group" aria-label="Site photos"></div>
+    </div>
+    <div class="pgm-text">
+      <h3 id="pgmName"></h3>
+      <p class="pg-loc pgm-loc"></p>
+      <div class="pgm-story"></div>
+    </div>
+    <button type="button" class="pgm-close" aria-label="Close"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></button>
+  </dialog>
+
+  <!-- testimony shares the field-stories band (DEC-42) -->
+  <div class="wrap proof-tq">
+    <div class="tq-head reveal">
+      <h2>Shaped by the people who'll <span class="em">use it.</span></h2>
+    </div>
+
+    <!-- Added from the NbS Tool V3 hands-on training (Jakarta) and the V3 concept interviews.
+           Quotes are the participants' own words; interview quotes have only fillers removed.
+           TODO(content): confirm each person's title and organisation name, and get their OK and a photo before launch.
+           Photos still to come: Mam Sambath, Hoang Hao Tra My (their cards show initials until then). -->
+    <!-- ponytail: two drifting rows of four quotes each (row 1: quotes 1-4, row 2: quotes 5-8), then clone sets.
+         A card's width follows its quote's length (tq-sm short, tq-md mid, tq-lg long) so cards fill evenly;
+         mixed widths and a staggered second row keep it from reading as a gallery. Pauses on hover/focus. -->
+    <div class="tq-slider reveal" aria-label="What people said about NbS Tool, moving. Hover or focus to pause.">
+      <div class="tq-row">
+        <div class="tq-track">
+          <figure class="tq tq-lg">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JI</span><img src="assets/testimony/jayson.png" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool would really enhance the ability of indigenous people to plan their land management. With the right facilitation and support, the NbS Tool would be very empowering.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jayson Ibanez, PhD</span>
+                <span class="tq-r">Director for Research and Conservation, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JL</span><img src="assets/testimony/jimbae.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool is able to improve IP groups' Ancestral Domains Sustainable Development and Protection Plan (ADSPP) by providing more data, ensuring secure data protection.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jimbae Lucino</span>
+                <span class="tq-r">Project Manager, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">A</span><img src="assets/testimony/adios.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool could support our diverse needs like generating documents for social forestry or management plans by measuring areas and potential carbon sequestration.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Adiosyafri</span>
+                <span class="tq-r">Director for Research and Campaign, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg tq-narrow">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">DP</span><img src="assets/testimony/dedi.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool will help processing and collecting data, so it would be better documented for related stakeholders who will manage sustainable social forestry after the permit.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Dedi Permana</span>
+                <span class="tq-r">Executive Director, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <!-- clone sets for the seamless loop, hidden from AT: four cards are narrower than a wide screen, so each half is the set twice -->
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JI</span><img src="assets/testimony/jayson.png" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool would really enhance the ability of indigenous people to plan their land management. With the right facilitation and support, the NbS Tool would be very empowering.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jayson Ibanez, PhD</span>
+                <span class="tq-r">Director for Research and Conservation, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JL</span><img src="assets/testimony/jimbae.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool is able to improve IP groups' Ancestral Domains Sustainable Development and Protection Plan (ADSPP) by providing more data, ensuring secure data protection.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jimbae Lucino</span>
+                <span class="tq-r">Project Manager, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">A</span><img src="assets/testimony/adios.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool could support our diverse needs like generating documents for social forestry or management plans by measuring areas and potential carbon sequestration.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Adiosyafri</span>
+                <span class="tq-r">Director for Research and Campaign, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg tq-narrow" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">DP</span><img src="assets/testimony/dedi.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool will help processing and collecting data, so it would be better documented for related stakeholders who will manage sustainable social forestry after the permit.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Dedi Permana</span>
+                <span class="tq-r">Executive Director, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JI</span><img src="assets/testimony/jayson.png" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool would really enhance the ability of indigenous people to plan their land management. With the right facilitation and support, the NbS Tool would be very empowering.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jayson Ibanez, PhD</span>
+                <span class="tq-r">Director for Research and Conservation, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JL</span><img src="assets/testimony/jimbae.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool is able to improve IP groups' Ancestral Domains Sustainable Development and Protection Plan (ADSPP) by providing more data, ensuring secure data protection.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jimbae Lucino</span>
+                <span class="tq-r">Project Manager, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">A</span><img src="assets/testimony/adios.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool could support our diverse needs like generating documents for social forestry or management plans by measuring areas and potential carbon sequestration.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Adiosyafri</span>
+                <span class="tq-r">Director for Research and Campaign, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg tq-narrow" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">DP</span><img src="assets/testimony/dedi.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool will help processing and collecting data, so it would be better documented for related stakeholders who will manage sustainable social forestry after the permit.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Dedi Permana</span>
+                <span class="tq-r">Executive Director, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JI</span><img src="assets/testimony/jayson.png" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool would really enhance the ability of indigenous people to plan their land management. With the right facilitation and support, the NbS Tool would be very empowering.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jayson Ibanez, PhD</span>
+                <span class="tq-r">Director for Research and Conservation, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JL</span><img src="assets/testimony/jimbae.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool is able to improve IP groups' Ancestral Domains Sustainable Development and Protection Plan (ADSPP) by providing more data, ensuring secure data protection.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Jimbae Lucino</span>
+                <span class="tq-r">Project Manager, Philippine Eagle Foundation (PEF) · Philippines</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">A</span><img src="assets/testimony/adios.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool could support our diverse needs like generating documents for social forestry or management plans by measuring areas and potential carbon sequestration.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Adiosyafri</span>
+                <span class="tq-r">Director for Research and Campaign, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg tq-narrow" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">DP</span><img src="assets/testimony/dedi.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>NbS Tool will help processing and collecting data, so it would be better documented for related stakeholders who will manage sustainable social forestry after the permit.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Dedi Permana</span>
+                <span class="tq-r">Executive Director, Hutan Kita Institute (HaKI) · Indonesia</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="tq-row tq-rev">
+        <div class="tq-track">
+          <figure class="tq tq-lg">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">AZ</span><img src="assets/testimony/zafir.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Something that me and my team would take maybe more than a day, maybe a few days to develop, and now could only be developed within half a day, maybe just a couple of hours. To look at the site description, the project documentation, and even the monitoring plans.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Ahmad Zafir</span>
+                <span class="tq-r">Programme Director, The Habitat Foundation · Malaysia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">MS</span><img src="assets/testimony/sambath.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>What impressed me most was the ability to explore different ecosystems, such as dryland forests, mangroves, and peatlands.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Mam Sambath</span>
+                <span class="tq-r">Executive Director, Development Partnership in Action · Cambodia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">HM</span><img src="assets/testimony/tramy.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Our project is still at the initial scoping stage, where we are exploring an NbS model that could potentially be scaled up in the future.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Hoang Hao Tra My</span>
+                <span class="tq-r">Regional NbS Business &amp; Partnership Coordinator, SNV · Viet Nam</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-sm">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JG</span><img src="assets/testimony/joana.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Digitalisation is the most important because most of the work I do is manual.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Joana Guterres</span>
+                <span class="tq-r">Director, With One Seed · Timor-Leste</span>
+              </span>
+            </figcaption>
+          </figure>
+          <!-- clone sets for the seamless loop, hidden from AT: four cards are narrower than a wide screen, so each half is the set twice -->
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">AZ</span><img src="assets/testimony/zafir.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Something that me and my team would take maybe more than a day, maybe a few days to develop, and now could only be developed within half a day, maybe just a couple of hours. To look at the site description, the project documentation, and even the monitoring plans.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Ahmad Zafir</span>
+                <span class="tq-r">Programme Director, The Habitat Foundation · Malaysia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">MS</span><img src="assets/testimony/sambath.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>What impressed me most was the ability to explore different ecosystems, such as dryland forests, mangroves, and peatlands.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Mam Sambath</span>
+                <span class="tq-r">Executive Director, Development Partnership in Action · Cambodia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">HM</span><img src="assets/testimony/tramy.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Our project is still at the initial scoping stage, where we are exploring an NbS model that could potentially be scaled up in the future.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Hoang Hao Tra My</span>
+                <span class="tq-r">Regional NbS Business &amp; Partnership Coordinator, SNV · Viet Nam</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-sm" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JG</span><img src="assets/testimony/joana.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Digitalisation is the most important because most of the work I do is manual.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Joana Guterres</span>
+                <span class="tq-r">Director, With One Seed · Timor-Leste</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">AZ</span><img src="assets/testimony/zafir.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Something that me and my team would take maybe more than a day, maybe a few days to develop, and now could only be developed within half a day, maybe just a couple of hours. To look at the site description, the project documentation, and even the monitoring plans.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Ahmad Zafir</span>
+                <span class="tq-r">Programme Director, The Habitat Foundation · Malaysia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">MS</span><img src="assets/testimony/sambath.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>What impressed me most was the ability to explore different ecosystems, such as dryland forests, mangroves, and peatlands.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Mam Sambath</span>
+                <span class="tq-r">Executive Director, Development Partnership in Action · Cambodia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">HM</span><img src="assets/testimony/tramy.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Our project is still at the initial scoping stage, where we are exploring an NbS model that could potentially be scaled up in the future.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Hoang Hao Tra My</span>
+                <span class="tq-r">Regional NbS Business &amp; Partnership Coordinator, SNV · Viet Nam</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-sm" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JG</span><img src="assets/testimony/joana.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Digitalisation is the most important because most of the work I do is manual.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Joana Guterres</span>
+                <span class="tq-r">Director, With One Seed · Timor-Leste</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-lg" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">AZ</span><img src="assets/testimony/zafir.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Something that me and my team would take maybe more than a day, maybe a few days to develop, and now could only be developed within half a day, maybe just a couple of hours. To look at the site description, the project documentation, and even the monitoring plans.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Ahmad Zafir</span>
+                <span class="tq-r">Programme Director, The Habitat Foundation · Malaysia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">MS</span><img src="assets/testimony/sambath.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>What impressed me most was the ability to explore different ecosystems, such as dryland forests, mangroves, and peatlands.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Mam Sambath</span>
+                <span class="tq-r">Executive Director, Development Partnership in Action · Cambodia</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-md" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">HM</span><img src="assets/testimony/tramy.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Our project is still at the initial scoping stage, where we are exploring an NbS model that could potentially be scaled up in the future.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Hoang Hao Tra My</span>
+                <span class="tq-r">Regional NbS Business &amp; Partnership Coordinator, SNV · Viet Nam</span>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="tq tq-sm" aria-hidden="true">
+            <span class="tq-av"><span class="tq-ini" aria-hidden="true">JG</span><img src="assets/testimony/joana.jpg" alt="" loading="lazy" onerror="this.remove()" /></span>
+            <blockquote>Digitalisation is the most important because most of the work I do is manual.</blockquote>
+            <figcaption>
+              <span class="tq-meta">
+                <span class="tq-n">Joana Guterres</span>
+                <span class="tq-r">Director, With One Seed · Timor-Leste</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     6 · COALITION
+     ============================================================ -->
+<section class="band band-paper coalition" id="about" data-screen-label="Coalition Members">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-inline:auto">
+      <h2>Who’s behind <span class="em">the NbS Tool</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="partner-groups">
+      <div class="partner-group developed">
+        <h3 class="pg-title reveal">Developed by</h3>
+        <h4 class="pg-label reveal">SCeNe Coalition members</h4>
+        <ul class="logo-grid logo-members logo-members-4">
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/birdlife.png" alt="BirdLife International" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/the-nature-conservancy.png" alt="The Nature Conservancy" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/wcs.png" alt="Wildlife Conservation Society" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/wri-indonesia.png" alt="WRI Indonesia" loading="lazy" /></li>
+        </ul>
+        <h4 class="pg-label reveal">Impact partners</h4>
+        <ul class="logo-grid logo-members">
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/adpc.png" alt="Asian Disaster Preparedness Center" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/ntu.png" alt="Nanyang Technological University" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/signal.png" alt="SIGNAL" loading="lazy" /></li>
+        </ul>
+      </div>
+      <div class="partner-group support">
+        <h3 class="pg-title reveal">With support from</h3>
+        <ul class="logo-grid logo-support">
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/asean-uk.png" alt="ASEAN-UK" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/uk-international-development.png" alt="UK International Development" loading="lazy" /></li>
+          <li class="reveal logo-cell-square"><img class="logo-img" src="assets/coalition/logos/asean.png" alt="ASEAN" loading="lazy" /></li>
+        </ul>
+        <ul class="logo-grid logo-support logo-support-4">
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/google-org.png" alt="Google.org" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/quantedge.png" alt="QuantEdge Advancement Initiative" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/the-silent-foundation.png" alt="The Silent Foundation" loading="lazy" /></li>
+          <li class="reveal"><img class="logo-img" src="assets/coalition/logos/ubs-optimus.png" alt="UBS Optimus Foundation" loading="lazy" /></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     7 · FINAL CTA + FOOTER
+     ============================================================ -->
+<section class="finale" data-screen-label="Get started">
+  <div class="finale-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="reveal">Let's make it count.</h2>
+    <p class="reveal">It starts with a boundary on a map. Draw one, read what the tool reports, and decide whether the project is worth taking further. A guest can run the whole analysis; keeping it needs a free account.</p>
+    <div class="cbtn-row reveal">
+      <a class="cbtn cbtn-spring" href="interactive-map.html">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.8"/></svg>
+        Start with the map
+      </a>
+      <button class="cbtn cbtn-ghost" data-auth="signup">Create a free account</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" data-screen-label="Footer"></footer>
+<script src="js/footer.js"></script>
+
+
+<!-- ============================================================
+     AUTH MODAL (shared component — auth.css + inline JS)
+     ============================================================ -->
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-modal">
+    <button class="auth-close" id="authClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="form-head">
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSub">Log in to continue your Nature-based Solutions projects.</p>
+    </div>
+    <div class="seg" role="tablist">
+      <button type="button" id="tabLogin" class="active" role="tab" aria-selected="true">Log in</button>
+      <button type="button" id="tabSignup" role="tab" aria-selected="false">Sign up</button>
+    </div>
+    <section class="panel active" id="panelLogin" role="tabpanel">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="lEmail">Email</label>
+          <div class="input-box">
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <input class="input" id="lEmail" type="email" placeholder="you@organisation.org" autocomplete="email" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="lPass">Password</label>
+          <div class="input-box">
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 118 0v3" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <input class="input has-trail" id="lPass" type="password" placeholder="Enter your password" autocomplete="current-password" />
+            <button class="trail-btn" type="button" data-toggle="lPass" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="between">
+          <label class="check"><input type="checkbox" /><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Remember me</label>
+          <a class="link" href="#">Forgot password?</a>
+        </div>
+        <p class="auth-err" id="loginErr" hidden></p>
+        <button class="btn-primary" type="submit">Log in
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="switch-line">Don't have an account? <button type="button" id="goSignup">Sign up</button></p>
+      </form>
+    </section>
+    <section class="panel" id="panelSignup" role="tabpanel">
+      <form id="signupForm" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="sName">Full name</label>
+            <div class="input-box">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <input class="input" id="sName" type="text" placeholder="Jane Mantri" autocomplete="name" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sOrg">Organisation name</label>
+            <div class="input-box">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V6l8-3v18M12 21V8l8 3v10M4 21h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <input class="input" id="sOrg" type="text" placeholder="Frontline Org" autocomplete="organization" />
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="sOrgType">Organisation type</label>
+            <div class="input-box">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13V5a1 1 0 011-1h8l7 7-9 9-7-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/></svg></span>
+              <select class="input" id="sOrgType" required>
+                <option value="" disabled selected>Select type</option>
+                <option>NGO / Non-profit</option>
+                <option>Government agency</option>
+                <option>Research / Academic</option>
+                <option>Community group</option>
+                <option>Indigenous / Local organisation</option>
+                <option>Private sector</option>
+                <option>Other</option>
+              </select>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sCountry">Country</label>
+            <div class="input-box">
+              <span class="lead"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.5 2.5 16 0 18M12 3c-2.5 2.5-2.5 16 0 18" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <select class="input" id="sCountry" required>
+                <option value="" disabled selected>Select country</option>
+                <option>Brazil</option><option>Colombia</option><option>Indonesia</option><option>Kenya</option>
+                <option>India</option><option>Philippines</option><option>Mexico</option><option>South Africa</option>
+                <option>Peru</option><option>Tanzania</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+              </select>
+              <span class="chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sEmail">Work email</label>
+          <div class="input-box">
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <input class="input" id="sEmail" type="email" placeholder="you@organisation.org" autocomplete="email" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="sPass">Password</label>
+          <div class="input-box">
+            <span class="lead"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 118 0v3" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <input class="input has-trail" id="sPass" type="password" placeholder="At least 8 characters" autocomplete="new-password" />
+            <button class="trail-btn" type="button" data-toggle="sPass" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+          <span class="hint">Use 8+ characters with a mix of letters, numbers &amp; symbols.</span>
+        </div>
+        <label class="check terms"><input type="checkbox" id="sTerms" /><span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a> of the SCeNe Coalition.</span></label>
+        <p class="auth-err" id="signupErr" hidden></p>
+        <button class="btn-primary" type="submit">Create account
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="switch-line">Already have an account? <button type="button" id="goLogin">Log in</button></p>
+      </form>
+    </section>
+    <p class="form-foot">Protected by reCAPTCHA · NbS Tool V3 · © 2026 SCeNe Coalition</p>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+<script>
+/* mark JS-enabled */
+document.documentElement.classList.remove('no-js');
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+</script>
+
+<!-- AUTH MODAL behaviour (shared) -->
+<script>
+(function () {
+  const overlay = document.getElementById('authOverlay');
+  const closeBtn = document.getElementById('authClose');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const panelLogin = document.getElementById('panelLogin');
+  const panelSignup = document.getElementById('panelSignup');
+  const titleEl = document.getElementById('authTitle');
+  const subEl = document.getElementById('authSub');
+
+  function selectTab(which) {
+    const login = which !== 'signup';
+    tabLogin.classList.toggle('active', login);
+    tabSignup.classList.toggle('active', !login);
+    tabLogin.setAttribute('aria-selected', login ? 'true' : 'false');
+    tabSignup.setAttribute('aria-selected', login ? 'false' : 'true');
+    panelLogin.classList.toggle('active', login);
+    panelSignup.classList.toggle('active', !login);
+    titleEl.textContent = login ? 'Welcome back' : 'Create your account';
+    subEl.textContent = login ? 'Log in to continue your Nature-based Solutions projects.' : 'Join the frontline organisations building high-quality NbS projects.';
+  }
+  function openAuth(which) {
+    selectTab(which);
+    overlay.classList.add('open');
+    document.body.classList.add('auth-open');
+    setTimeout(function () {
+      const active = which === 'signup' ? panelSignup : panelLogin;
+      const first = active.querySelector('input:not([type="checkbox"])');
+      if (first) first.focus();
+    }, 90);
+  }
+  function closeAuth() {
+    overlay.classList.remove('open');
+    document.body.classList.remove('auth-open');
+  }
+  document.querySelectorAll('[data-auth]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); openAuth(el.getAttribute('data-auth')); });
+  });
+  closeBtn.addEventListener('click', closeAuth);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeAuth(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeAuth(); });
+  tabLogin.addEventListener('click', function () { selectTab('login'); });
+  tabSignup.addEventListener('click', function () { selectTab('signup'); });
+  const goSignup = document.getElementById('goSignup');
+  const goLogin = document.getElementById('goLogin');
+  if (goSignup) goSignup.addEventListener('click', function () { selectTab('signup'); });
+  if (goLogin) goLogin.addEventListener('click', function () { selectTab('login'); });
+  document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const input = document.getElementById(btn.getAttribute('data-toggle'));
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+  if (loginForm) loginForm.addEventListener('submit', function (e) { e.preventDefault(); window.location.href = 'dashboard.html'; });
+  if (signupForm) signupForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const terms = document.getElementById('sTerms');
+    const err = document.getElementById('signupErr');
+    if (terms && !terms.checked) { if (err) { err.textContent = 'Please accept the terms to continue.'; err.hidden = false; } return; }
+    if (err) err.hidden = true;
+    window.location.href = 'dashboard.html';
+  });
+})();
+</script>
+
+<!-- HOME interactions: reveals, counters, journey, progress, smooth-scroll -->
+<script>
+(function () {
+  /* ---- smooth in-page scroll for [data-scroll] ---- */
+  document.querySelectorAll('a[data-scroll]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      const id = a.getAttribute('href');
+      const t = document.querySelector(id);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); }
+    });
+  });
+
+  /* ---- scroll progress hairline ---- */
+  const bar = document.getElementById('scrollbar');
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- field-stories heading: wrap each word in .w so CSS can stagger it in on reveal ---- */
+  const pgHead = document.querySelector('.pg-centre h2');
+  if (pgHead) {
+    const texts = [], walk = document.createTreeWalker(pgHead, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    let wi = 0;
+    texts.forEach(function (t) {
+      const frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.style.setProperty('--w', wi++);
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      t.replaceWith(frag);
+    });
+  }
+
+  /* ---- reveal on scroll ---- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !REDUCED) {
+    const ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en, i) {
+        if (en.isIntersecting) {
+          const el = en.target;
+          // gentle stagger for siblings entering together
+          setTimeout(function () { el.classList.add('is-in'); }, Math.min(i * 60, 240));
+          ro.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { ro.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---- odometer reels (hero + proof counters) ----
+     One sliding column per digit, punctuation passes through untouched.
+     Two full 0-9 cycles give the reel something to travel through. */
+  function buildOdo(el) {
+    let text = el.getAttribute('data-odo');
+    // A million hectares or more reads as Mha (1,250,000 ha → 1.25 Mha) so the figure stays on one line.
+    const unit = el.nextElementSibling;
+    const n = parseFloat(text.replace(/,/g, ''));
+    if (unit && unit.textContent.trim() === 'ha' && n >= 1e6) {
+      text = (n / 1e6).toFixed(2);
+      unit.textContent = 'Mha';
+    }
+    el.setAttribute('aria-label', text);
+    let html = '', d = 0;
+    for (const ch of text) {
+      if (ch >= '0' && ch <= '9') {
+        let col = '';
+        for (let i = 0; i < 20; i++) col += '<b>' + (i % 10) + '</b>';
+        html += '<span class="odo-win" aria-hidden="true"><span class="odo-col" data-digit="' + ch +
+                '" style="--odo-delay:' + (0.08 * d).toFixed(2) + 's">' + col + '</span></span>';
+        d++;
+      } else {
+        html += '<span aria-hidden="true">' + ch + '</span>';
+      }
+    }
+    el.innerHTML = html;
+  }
+  function rollOdo(el) {
+    el.querySelectorAll('.odo-col').forEach(function (col) {
+      col.style.transform = 'translateY(-' + ((10 + +col.dataset.digit) * 1.1) + 'em)';
+    });
+  }
+  const odos = document.querySelectorAll('.odo');
+  odos.forEach(buildOdo);
+  if ('IntersectionObserver' in window && !REDUCED) {
+    const oo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { rollOdo(en.target); oo.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    odos.forEach(function (el) { oo.observe(el); });
+  } else {
+    odos.forEach(rollOdo);
+  }
+
+  /* ---- data flow: ASEAN MRV framework ---- */
+  (function () {
+    const flow = document.getElementById('mrvFlow');
+    if (!flow) return;
+    const nodes = Array.from(flow.querySelectorAll('.mf-node'));
+    const byId = {}; nodes.forEach(function (n) { byId[n.dataset.id] = n; });
+    const EDGES = { iucn: ['def'], ncs: ['pathway'], ec: ['type'], ccb: ['type'], country: ['cind'],
+      def: ['set'], pathway: ['set'], type: ['set'], cind: ['set'], set: ['t1', 't2', 't3'],
+      t1: ['ctx'], t2: ['ctx'], t3: ['ctx'] };
+    const UP = {};
+    Object.keys(EDGES).forEach(function (a) { EDGES[a].forEach(function (b) { (UP[b] = UP[b] || []).push(a); }); });
+    function walk(id, map, seen) {
+      (map[id] || []).forEach(function (n) { if (!seen.has(n)) { seen.add(n); walk(n, map, seen); } });
+      return seen;
+    }
+    const kicker = document.getElementById('mfKicker'), title = document.getElementById('mfTitle'),
+      desc = document.getElementById('mfDesc'), more = document.getElementById('mfMore');
+
+    /* Hover or focus previews a box. A click locks it: the card then stays on that box whatever
+       else is hovered, until the box is clicked again or another box is clicked (DEC-97). */
+    const idle = { kicker: kicker.textContent, title: title.textContent, desc: desc.textContent, href: more.getAttribute('href') };
+    const tip = document.createElement('span');
+    tip.className = 'mf-tip'; tip.setAttribute('aria-hidden', 'true');
+    flow.appendChild(tip);
+    let locked = null;
+
+    function light(ids) {
+      flow.classList.toggle('has-focus', ids.size > 0);
+      nodes.forEach(function (n) { n.classList.toggle('is-lit', ids.has(n.dataset.id)); });
+      flow.querySelectorAll('.mf-stage').forEach(function (st) {
+        st.classList.toggle('is-lit', !!st.querySelector('.mf-node.is-lit'));
+      });
+    }
+    function setLock(id) {
+      locked = id;
+      nodes.forEach(function (n) {
+        n.classList.toggle('is-on', n.dataset.id === id);
+        n.setAttribute('aria-pressed', n.dataset.id === id ? 'true' : 'false');
+      });
+    }
+    function showTip(n) {
+      const f = flow.getBoundingClientRect(), b = n.getBoundingClientRect();
+      tip.textContent = locked === n.dataset.id ? 'Click again to unlock'
+        : locked ? 'Click to lock this box instead' : 'Click to lock this information';
+      tip.style.left = (b.left - f.left + b.width / 2) + 'px';
+      tip.style.top = (b.top - f.top) + 'px';
+      tip.classList.add('is-shown');
+    }
+    function leave() {   // pointer or focus has left the diagram
+      tip.classList.remove('is-shown');
+      if (locked) return;
+      light(new Set());
+      kicker.textContent = idle.kicker; title.textContent = idle.title; desc.textContent = idle.desc; more.href = idle.href;
+    }
+    function select(id) {
+      const n = byId[id];
+      const ids = walk(id, EDGES, walk(id, UP, new Set([id])));
+      light(ids);
+      const next = (EDGES[id] || []).map(function (x) { return byId[x].querySelector('.mf-t').textContent; });
+      kicker.textContent = next.length ? 'Feeds ' + next.join(', ') : 'Where it all lands';
+      title.textContent = n.querySelector('.mf-t').textContent;
+      desc.textContent = n.dataset.desc;
+      more.href = n.dataset.href;
+    }
+    nodes.forEach(function (n) {
+      const id = n.dataset.id;
+      n.setAttribute('aria-pressed', 'false');
+      function preview() { if (!locked) select(id); showTip(n); }
+      n.addEventListener('mouseenter', preview);
+      n.addEventListener('focus', preview);
+      n.addEventListener('click', function () {
+        setLock(locked === id ? null : id);
+        select(id);
+        showTip(n);
+      });
+    });
+    flow.addEventListener('mouseleave', leave);
+    flow.addEventListener('focusout', function (e) { if (!flow.contains(e.relatedTarget)) leave(); });
+  })();
+
+  /* ---- portfolio: field-stories gallery + modal (DEC-98) ---- */
+  (function () {
+    const modal = document.getElementById('pgModal');
+    if (!modal) return;
+    const main = modal.querySelector('.pgm-main');
+    const thumbs = modal.querySelector('.pgm-thumbs');
+
+    function show(img, btn) {
+      main.src = img.src; main.alt = img.alt;
+      thumbs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    }
+
+    document.querySelectorAll('.pg-tile').forEach(function (tile) {
+      const photos = Array.from(tile.querySelector('template').content.querySelectorAll('img'));
+      // A different photo of the site on each visit.
+      tile.querySelector('.pg-photo img').src = photos[Math.floor(Math.random() * photos.length)].src;
+
+      tile.addEventListener('click', function () {
+        const content = tile.querySelector('template').content;
+        modal.querySelector('#pgmName').textContent = tile.querySelector('.pg-name').textContent;
+        modal.querySelector('.pgm-loc').innerHTML = tile.querySelector('.pg-loc').innerHTML;
+        modal.querySelector('.pgm-story').replaceChildren.apply(
+          modal.querySelector('.pgm-story'),
+          Array.from(content.querySelectorAll('p')).map(function (n) { return n.cloneNode(true); }));
+        thumbs.replaceChildren();
+        photos.forEach(function (img, i) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + photos.length + ': ' + img.alt);
+          b.appendChild(Object.assign(document.createElement('img'), { src: img.src, alt: '' }));
+          b.addEventListener('click', function () { show(img, b); });
+          thumbs.appendChild(b);
+        });
+        show(photos[0], thumbs.firstChild);
+        modal.showModal();   // native dialog: focus moves in, Esc closes, focus returns to the tile
+      });
+    });
+
+    modal.querySelector('.pgm-close').addEventListener('click', function () { modal.close(); });
+    // Click on the backdrop (the dialog box itself, outside its content) closes it.
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+  })();
+
+  /* ---- key features: sticky stage <-> chapter sync ---- */
+  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const stages = Array.from(document.querySelectorAll('.stage'));
+  const frameStep = document.getElementById('frameStep');
+  const stepNames = ['Map it', 'Measure it', 'Document it'];   // one per feature, echoing the hero
+  const stageFrame = document.getElementById('stageFrame');
+  let onStageChange = null;   // set by the feature-clip block below
+  function setActive(idx) {
+    if (onStageChange) onStageChange(idx);
+    chapters.forEach(function (c, i) { c.classList.toggle('is-active', i === idx); });
+    stages.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+    if (frameStep) frameStep.textContent = '0' + (idx + 1) + ' / 0' + stepNames.length + ' · ' + stepNames[idx];
+  }
+  setActive(0);
+  /* Feature clips (DEC-99). Each stage plays a short looping clip of its feature; hovering a
+     chapter's h4 swaps in that job's clip (and its screenshot underneath, as the fallback);
+     leaving the chapter puts the stage's own clip back. The clip on the active stage plays while
+     the frame is on screen; an inactive stage plays only while it is hovered. With
+     prefers-reduced-motion, or after the reader presses Pause, nothing plays: each video shows
+     its poster frame. A video that fails to load is hidden, leaving the screenshot. */
+  const motionQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clipToggle = document.getElementById('clipToggle');
+  let clipsPaused = false, frameVisible = true, activeIdx = 0;
+  const canPlay = function () { return !motionQ.matches && !clipsPaused; };
+  function makeClip(name, poster) {
+    const v = document.createElement('video');
+    v.className = 's-clip'; v.dataset.clip = name;
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.poster = poster || 'assets/clips/' + name + '-poster.jpg';
+    ['webm', 'mp4'].forEach(function (ext) {
+      const src = document.createElement('source');
+      src.src = 'assets/clips/' + name + '.' + ext; src.type = 'video/' + ext; v.appendChild(src);
+    });
+    return v;
+  }
+  function guard(v) {
+    // the error fires on the last <source>, not on the video
+    const last = v.querySelector('source:last-of-type');
+    (last || v).addEventListener('error', function () { v.classList.add('is-broken'); });
+  }
+  function play(v) {
+    if (!v || !canPlay()) return;
+    if (v.preload !== 'auto') { v.preload = 'auto'; }
+    const p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function stop(v, rewind) { if (!v) return; v.pause(); if (rewind) { try { v.currentTime = 0; } catch (e) {} } }
+  const stageClips = stages.map(function (stage) {
+    const media = stage.querySelector('.s-media');
+    const def = media && media.querySelector('.s-clip');
+    if (def) guard(def);
+    return { stage: stage, media: media, def: def, cur: def, byName: def ? { [def.dataset.clip]: def } : {} };
+  });
+  function showClip(i, name) {
+    const sc = stageClips[i]; if (!sc || !sc.media) return;
+    let v = sc.byName[name];
+    if (!v) { v = makeClip(name); guard(v); sc.media.appendChild(v); sc.byName[name] = v; }
+    if (sc.cur === v) return;
+    const prev = sc.cur; sc.cur = v;
+    Object.keys(sc.byName).forEach(function (k) { sc.byName[k].classList.toggle('is-shown', sc.byName[k] === v); });
+    stop(prev, true);
+    if (i === activeIdx && frameVisible) play(v);
+  }
+  function syncPlayback() {
+    stageClips.forEach(function (sc, i) {
+      if (i === activeIdx && frameVisible && canPlay()) play(sc.cur); else stop(sc.cur, false);
+    });
+  }
+  chapters.forEach(function (c, i) {
+    const img = stages[i] && stages[i].querySelector('.s-shot');
+    if (!img) return;
+    const def = { src: img.getAttribute('src'), alt: img.alt };
+    const defClip = stageClips[i] && stageClips[i].def && stageClips[i].def.dataset.clip;
+    function show(src, alt) { if (img.getAttribute('src') !== src) { img.src = src; img.alt = alt; } }
+    c.querySelectorAll('h4[data-shot]').forEach(function (h) {
+      new Image().src = h.dataset.shot;   // preload so the swap is instant
+      h.addEventListener('mouseenter', function () {
+        show(h.dataset.shot, h.dataset.shotAlt);
+        if (h.dataset.clip) showClip(i, h.dataset.clip);
+      });
+    });
+    c.addEventListener('mouseleave', function () { show(def.src, def.alt); if (defClip) showClip(i, defClip); });
+  });
+  // Inactive stages play while hovered (where the layout makes them reachable, e.g. below 900px).
+  stageClips.forEach(function (sc, i) {
+    sc.stage.addEventListener('pointerenter', function () { if (i !== activeIdx) play(sc.cur); });
+    sc.stage.addEventListener('pointerleave', function () { if (i !== activeIdx) stop(sc.cur, false); });
+  });
+  // Hero previews: each plays only while its headline word is hovered.
+  document.querySelectorAll('.hero-head .hl[data-peek]').forEach(function (hl) {
+    const v = document.querySelector('.peek[data-peek="' + hl.dataset.peek + '"] .s-clip');
+    if (!v) return; guard(v);
+    hl.addEventListener('mouseenter', function () { play(v); });
+    hl.addEventListener('mouseleave', function () { stop(v, true); });
+  });
+  if ('IntersectionObserver' in window && stageFrame) {
+    new IntersectionObserver(function (es) { frameVisible = es[es.length - 1].isIntersecting; syncPlayback(); }, { threshold: 0.25 }).observe(stageFrame);
+  }
+  if (clipToggle) {
+    clipToggle.hidden = motionQ.matches;
+    clipToggle.addEventListener('click', function () {
+      clipsPaused = !clipsPaused;
+      clipToggle.setAttribute('aria-pressed', String(clipsPaused));
+      clipToggle.setAttribute('aria-label', clipsPaused ? 'Play feature clips' : 'Pause feature clips');
+      syncPlayback();
+    });
+  }
+  motionQ.addEventListener('change', function () { if (clipToggle) clipToggle.hidden = motionQ.matches; syncPlayback(); });
+  onStageChange = function (idx) { activeIdx = idx; syncPlayback(); };
+  syncPlayback();
+  /* The active chapter is the one beside the middle of the pinned picture, so the picture
+     changes when the next chapter's text arrives next to it, and not while the reader is still
+     on the one before (DEC-96). Below 900px the picture is not pinned and stays on the first. */
+  const stageCol = document.querySelector('.stage-col');
+  if (chapters.length && stageCol) {
+    let current = 0, queued = false;
+    function syncChapter() {
+      queued = false;
+      const box = stageCol.getBoundingClientRect();
+      const line = box.top + box.height / 2;
+      let idx = 0;
+      chapters.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) idx = i; });
+      if (idx !== current) { current = idx; setActive(idx); }
+    }
+    function queueSync() { if (!queued) { queued = true; requestAnimationFrame(syncChapter); } }
+    document.addEventListener('scroll', queueSync, { passive: true });
+    window.addEventListener('resize', queueSync);
+    syncChapter();
+  }
+})();
+</script>
+
+<!-- THREE.js living terrain (hero) + GSAP polish -->
+<script>
+window.addEventListener('load', function () {
+  /* ---------- GSAP enhancements (guarded) ---------- */
+  if (!REDUCED && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    /* hero intro timeline — fromTo with explicit end state so a warm-cache
+       'load' that beats the .reveal IntersectionObserver can't make GSAP
+       capture opacity:0 as the target and leave the hero stuck invisible. */
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .fromTo('.hero-eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .1)
+      .fromTo('.hero h1', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, .18)
+      .fromTo('.hero-sub', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, .36)
+      .fromTo('.hero-cta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .5)
+      .fromTo('.hstat', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .08 }, .6);
+    /* subtle parallax on the finale bg. The journey stage frame stays still:
+       it is sticky, and drifting it made the box creep upward while scrolling. */
+    gsap.to('.finale-bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---------- Three.js terrain ---------- */
+  const canvas = document.getElementById('terrain');
+  if (REDUCED || !window.THREE || !canvas) {
+    if (canvas) canvas.style.display = 'none';
+    return;
+  }
+  const THREE = window.THREE;
+  let renderer, scene, camera, points, geo, raf, running = true;
+  const COLS = 104, ROWS = 72, W = 70, H = 52;
+  const lowC = new THREE.Color(0x0c5a48), midC = new THREE.Color(0x1f9d7a), hiC = new THREE.Color(0x6fe9a4);
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  function height(x, z, t) {
+    return (
+      Math.sin(x * 0.30 + t) * 0.9 +
+      Math.sin(z * 0.24 - t * 0.7) * 0.9 +
+      Math.sin((x + z) * 0.18 + t * 0.5) * 0.7 +
+      Math.sin(x * 0.12 - z * 0.20) * 1.1
+    );
+  }
+
+  function init() {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setClearColor(0x000000, 0);
+    scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x041a14, 0.035);
+    camera = new THREE.PerspectiveCamera(55, 1, 0.1, 200);
+    camera.position.set(0, 9, 19);
+    camera.lookAt(0, -1, -8);
+
+    geo = new THREE.PlaneGeometry(W, H, COLS, ROWS);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.PointsMaterial({ size: 0.13, vertexColors: true, transparent: true, opacity: 0.95, sizeAttenuation: true, depthWrite: false });
+    points = new THREE.Points(geo, mat);
+    points.position.z = -10;
+    scene.add(points);
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', function (e) {
+      mouse.tx = (e.clientX / window.innerWidth - 0.5);
+      mouse.ty = (e.clientY / window.innerHeight - 0.5);
+    });
+    /* pause RAF when hero off-screen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        running = en[0].isIntersecting;
+        if (running) animate();
+      }, { threshold: 0 }).observe(document.querySelector('.hero'));
+    }
+    animate();
+  }
+
+  function resize() {
+    const hero = document.querySelector('.hero');
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function animate() {
+    if (!running) { cancelAnimationFrame(raf); return; }
+    raf = requestAnimationFrame(animate);
+    const t = performance.now() * 0.00035;
+    const pos = geo.attributes.position;
+    const col = geo.attributes.color;
+    const tmp = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const y = height(x, z, t);
+      pos.setY(i, y);
+      const n = Math.max(0, Math.min(1, (y + 2.2) / 4.4));
+      if (n < 0.5) tmp.copy(lowC).lerp(midC, n / 0.5);
+      else tmp.copy(midC).lerp(hiC, (n - 0.5) / 0.5);
+      col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+    }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    camera.position.x = mouse.x * 6;
+    camera.position.y = 9 - mouse.y * 3;
+    camera.lookAt(0, -1, -8);
+    renderer.render(scene, camera);
+  }
+
+  try { init(); } catch (e) { canvas.style.display = 'none'; }
+});
+</script>
+
+<script src="js/nav-mobile.js"></script>
+<script src="js/version-modal.js" defer></script>
+</body>
+</html>

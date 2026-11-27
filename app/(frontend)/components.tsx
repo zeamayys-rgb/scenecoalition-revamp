@@ -23,7 +23,6 @@ export const hubCategories = [
 
 export function Header() {
   return <header className="site-header">
-    <Link className="brand" href="/" aria-label="SCeNe Coalition home"><Image src="/images/scene-logo.png" alt="SCeNe Coalition" width={360} height={133} priority /></Link>
     <HeaderNavigation offers={offers} hub={hubCategories} />
   </header>;
 }

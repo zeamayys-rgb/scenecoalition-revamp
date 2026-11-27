@@ -1,0 +1,63 @@
+/* ============================================================
+   NbS Tool — Shared Site Footer
+   Self-contained: defines its own tokens so it works on any page.
+   ============================================================ */
+.footer {
+  --ink-850: #041a14;
+  --hair-d: rgba(125, 233, 180, 0.14);
+  --hair-d2: rgba(125, 233, 180, 0.30);
+  --spring: #5fe6a0;
+  --spring-dim: rgba(95, 230, 160, 0.55);
+  --mono: var(--font-text); /* was IBM Plex Mono (DEC-91) */
+  background: var(--ink-850); color: #eafff5; margin: 0; max-width: none;
+  padding: clamp(44px, 6vw, 64px) 0 32px; border-top: 1px solid var(--hair-d);
+  font-size: 16px; line-height: 1.5;
+}
+.footer .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+.footer a { text-decoration: none; color: inherit; }
+
+.footer-head { display: grid; grid-template-columns: minmax(0,1.5fr) auto; align-items: start; gap: 32px clamp(40px, 8vw, 104px); margin-bottom: 40px; }
+
+/* brand lockup: NbS Tool | SCeNe Coalition */
+.footer-lockup { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.footer-lockup-rule { width: 1px; height: 40px; background: var(--hair-d2); flex-shrink: 0; }
+.footer-logo-nbs { display: block; height: 40px; width: auto; }
+.footer-logo-scene { display: block; height: 40px; width: auto; }
+.footer-brand p { font-size: 15px; line-height: 1.6; color: rgba(200,240,220,.62); margin: 0; max-width: 46ch; }
+
+/* link columns */
+.footer-cols { display: grid; grid-template-columns: auto auto; gap: clamp(40px, 6vw, 80px); }
+.footer-col { min-width: 148px; }
+.footer-col h2 { font-size: 15px; font-weight: 700; color: var(--warning-300, #f5c782); margin: 0 0 14px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--hair-d2); }
+.footer-col a { display: block; font-size: 14.5px; color: rgba(220,246,234,.8); padding: 7px 0; transition: color .15s; }
+.footer-col a:hover { color: #fff; }
+
+/* workflow rail — gap-as-hairline grid */
+.footer-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--hair-d);
+  border-block: 1px solid var(--hair-d); }
+.footer-flow a { display: block; background: var(--ink-850); padding: 16px 18px; transition: background .15s; }
+.footer-flow a:hover { background: rgba(95,230,160,.08); }
+.footer-flow .fno { display: block; font-family: var(--mono); font-weight: 600; font-size: 12px; color: var(--spring); margin-bottom: 7px; }
+.footer-flow b { display: block; font-size: 15px; font-weight: 600; color: #eafff5; }
+.footer-flow em { display: block; font-style: normal; font-size: 12.5px; color: rgba(200,240,220,.55); margin-top: 3px; }
+
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; font-family: var(--mono); font-weight: 600;
+  font-size: 12.5px; color: rgba(190,230,214,.55); flex-wrap: wrap; gap: 14px 24px; }
+.footer-bottom .soc { display: flex; gap: 10px; }
+.footer-bottom .soc a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hair-d2); display: grid; place-items: center; color: #eafff5; transition: .2s; }
+.footer-bottom .soc a:hover { background: rgba(95,230,160,.12); border-color: var(--spring-dim); }
+.footer-bottom .soc svg { width: 17px; height: 17px; }
+
+@media (max-width: 980px){
+  .footer-head { grid-template-columns: 1fr; gap: 32px; }
+  .footer-flow { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 540px){
+  .footer-cols { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-flow { grid-template-columns: repeat(2, 1fr); }
+  .footer-lockup { gap: 12px; }
+  .footer-logo-nbs { height: 32px; }
+  .footer-logo-scene { height: 32px; }
+  .footer-lockup-rule { height: 32px; }
+}
