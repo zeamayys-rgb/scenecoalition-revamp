@@ -6,6 +6,7 @@ import {
   UploadFeature,
 } from '@payloadcms/richtext-lexical';
 import type { Block, CollectionBeforeChangeHook, CollectionConfig, Field, Validate } from 'payload';
+import { lexicalText } from '../../lib/lexical';
 import { slugify } from '../../lib/slug';
 import { youtubeId } from '../../lib/youtube';
 import { isAdmin, publishedOrSignedIn, signedIn } from '../access';
@@ -71,13 +72,6 @@ export const timezones = [
 ].map((value) => ({ label: value.replace('_', ' '), value }));
 
 const dateTime = { pickerAppearance: 'dayAndTime' as const };
-
-// Plain text of a Lexical body, including pull-out and caption text, for the search index.
-const lexicalText = (node: unknown): string => {
-  if (!node || typeof node !== 'object') return '';
-  const n = node as { text?: string; root?: unknown; children?: unknown[]; fields?: { text?: string; caption?: string } };
-  return [n.text, n.fields?.text, n.fields?.caption, lexicalText(n.root), ...(n.children ?? []).map(lexicalText)].filter(Boolean).join(' ');
-};
 
 const ids = (v: unknown): number[] =>
   (Array.isArray(v) ? v : v ? [v] : []).map((x) => (typeof x === 'object' ? (x as { id: number }).id : x)).filter(Boolean);

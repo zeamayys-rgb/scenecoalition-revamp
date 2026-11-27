@@ -113,3 +113,21 @@ export async function upcomingEvents(limit = 3) {
     where: { and: [{ type: { in: types.filter((t) => t.template === 'event').map((t) => t.id) } }, { or: [{ endsAt: { greater_than_equal: now } }, { startsAt: { greater_than_equal: now } }] }] },
   })).docs;
 }
+
+export async function itemBySlug(slug: string) {
+  // depth 2 so uploads inside the article body and gallery images arrive with their URLs and sizes.
+  return (await (await payload()).find({ collection: 'items', where: { slug: { equals: slug } }, depth: 2, limit: 1, overrideAccess: false })).docs[0];
+}
+
+// Editors' picks first, then fill to three with the newest items that share a topic (Items.related description).
+export async function relatedItems(item: Item, limit = 3) {
+  const { types } = await taxonomies();
+  const picked = (item.related ?? []).filter((r): r is Item => typeof r === 'object' && r !== null && types.some((t) => t.id === idOf(r.type)));
+  const topics = (item.topics ?? []).map(idOf);
+  if (picked.length >= limit || !topics.length) return picked.slice(0, limit);
+  const more = await (await payload()).find({
+    collection: 'items', depth: 1, limit: limit - picked.length, sort: '-publishedAt', overrideAccess: false,
+    where: { and: [{ id: { not_in: [item.id, ...picked.map((r) => r.id)] } }, { topics: { in: topics } }, { type: { in: types.map((t) => t.id) } }] },
+  });
+  return [...picked, ...more.docs];
+}

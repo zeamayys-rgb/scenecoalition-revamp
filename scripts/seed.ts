@@ -144,6 +144,7 @@ const articleBody = richText(
   h('Sample section heading'),
   p(`${filler} A second paragraph checks line length, spacing and how links and emphasis sit in running text.`),
   quote('Sample quotation used only to check how quotes are styled.'),
+  { type: 'upload', version: 3, format: '', id: 'sample-upload', relationTo: 'media', value: images[1], fields: { caption: 'Sample image caption for checking figure styles.' } },
   block({ blockType: 'pullout', text: 'Sample pull-out text for checking the highlight style.', attribution: 'Placeholder attribution' }),
   h('A smaller sample heading', 'h3'),
   p(filler),
