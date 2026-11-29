@@ -1,5 +1,6 @@
 // Self-check for the NbS Criteria data and the explorer's URL selection: npx tsx lib/nbs-criteria.check.ts
 import assert from 'node:assert/strict';
+import { activityShort } from '../app/(frontend)/products/nbs-criteria-v2/activityShort';
 import { arcShort } from '../app/(frontend)/products/nbs-criteria/strings';
 import { arcCuts, arcs, audiences, counts, criteria, criteriaOf, page, parseSelection, pillars, toQuery } from './nbs-criteria';
 
@@ -53,5 +54,9 @@ for (const arc of arcs) for (const level of ['minimum', 'enhanced'] as const) {
   assert.ok([0, ...cuts, 1].every((c, i, all) => i === 0 || c > all[i - 1]), `arc ${arc.id} ${level}: cuts run left to right`);
   arc[level].forEach((full, i) => { if (full.length <= 45) assert.equal(arcShort[arc.id][level][i], full, `arc ${arc.id} ${level} ${i + 1}: kept as printed`); });
 }
+
+// v2's short labels: one per activity of every table, same level.
+for (const c of criteria) for (const sub of c.subCriteria) for (const [arc, cell] of Object.entries(sub.arcs ?? {})) for (const level of ['minimum', 'enhanced'] as const)
+  assert.equal(activityShort[sub.code]?.[arc as 'A']?.[level].length, cell[level].length, `${sub.code} arc ${arc} ${level}: one short label per activity`);
 
 console.log('nbs criteria: ok');

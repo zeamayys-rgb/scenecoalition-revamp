@@ -136,6 +136,7 @@ function Filters({ sel, group }: { sel: Selection; group: string }) {
   const options = criteriaOf(sel.pillar);
   const subs = sel.criterion.subCriteria;
   return <div className="nc-side grid flex-none gap-6 xl:w-88">
+    <p className="m-0 whitespace-pre-line font-display text-3xl font-semibold">{t.primer.handover}</p>
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className={legend}>{t.explorer.group}</legend>
       {/* The group filter is the coalition's emblem: one drop per group. A drop is grey until it is pointed at or chosen; the chosen one

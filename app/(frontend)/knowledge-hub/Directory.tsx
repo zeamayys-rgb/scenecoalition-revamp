@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Item, Topic } from '@/payload-types';
 import { type DirectoryData, type Facet, FACETS, hrefOf, hubHref, type Params } from '@/lib/hub';
@@ -42,10 +43,10 @@ function FilterPanel({ d, path, facets }: { d: DirectoryData; path: string; face
         <legend className="mb-2 p-0 text-sm font-semibold">{FACET_LABEL[f]}</legend>
         {opts.map((o, i) => <div key={o.value}>
           {f === 'type' && new Set(opts.map((x) => x.group)).size > 1 && o.group !== opts[i - 1]?.group &&<p className="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{o.group}</p>}
-          <label className="flex cursor-pointer items-center gap-3 py-1 text-sm font-normal">
+          <label className="group -mx-2 flex cursor-pointer items-center gap-3 px-2 py-1.5 text-sm font-normal transition-colors hover:bg-primary-tint hover:text-primary-deep has-[:checked]:font-semibold has-[:checked]:text-primary-deep has-[:focus-visible]:bg-primary-tint has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary">
             <input type="checkbox" name={f} value={o.value} defaultChecked={d.selected[f].includes(o.value)} className="m-0 size-4 shrink-0 p-0 accent-primary" />
             <span className="flex-1">{o.label}</span>
-            <span className="text-xs text-muted-foreground"><span className="sr-only">(</span>{o.count}<span className="sr-only"> items)</span></span>
+            <span className="text-xs text-muted-foreground transition-colors group-hover:text-primary-deep"><span className="sr-only">(</span>{o.count}<span className="sr-only"> items)</span></span>
           </label>
         </div>)}
       </fieldset>)}
@@ -94,7 +95,7 @@ function Pagination({ d, path, params }: { d: DirectoryData; path: string; param
       {d.page > 1 && <li><Link className={cell} href={to(d.page - 1)} rel="prev">Previous</Link></li>}
       {pages.map((p, i) => <li key={p} className="contents">
         {i > 0 && p - pages[i - 1] > 1 && <span aria-hidden="true" className="px-1 text-muted-foreground">…</span>}
-        <Link className={`${cell} ${p === d.page ? 'border-primary bg-primary text-white' : 'hover:border-primary'}`} href={to(p)} aria-current={p === d.page ? 'page' : undefined}>
+        <Link className={`${cell} ${p === d.page ? 'border-primary bg-primary text-surface' : 'hover:border-primary'}`} href={to(p)} aria-current={p === d.page ? 'page' : undefined}>
           <span className="sr-only">Page </span>{p}
         </Link>
       </li>)}
@@ -124,7 +125,9 @@ export default function Directory({ d, path, params, title, intro, crumb, childr
   const tagHref = (t: Topic) => hubHref('/knowledge-hub', { topic: t.slug });
   const empty = d.total === 0;
   return <HubForm action={path}>
-    <header className="border-b border-line bg-surface px-[var(--pad-x)] pb-10 pt-12">
+    {/* Open image: the photo has no frame and runs to the top, right and bottom edges of the header. Hidden on phones so search stays near the top. */}
+    <header className="relative grid border-b border-line bg-surface md:grid-cols-[minmax(0,1fr)_minmax(280px,38%)]">
+      <div className="relative z-10 px-[var(--pad-x)] pb-10 pt-12">
       {crumb && <Link href="/knowledge-hub" className="mb-4 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Knowledge Hub</Link>}
       <h1 className="m-0 mb-3 max-w-none font-display text-h1 font-semibold leading-[.92] tracking-tight">{title}</h1>
       <p className="m-0 mb-6 max-w-[60ch] text-lead text-muted-foreground">{intro}</p>
@@ -133,6 +136,16 @@ export default function Directory({ d, path, params, title, intro, crumb, childr
         <input id="hub-q" type="search" name="q" defaultValue={d.q} placeholder="Search titles, summaries, text, topics and file names" className="m-0 min-w-0 flex-1" />
         <button type="submit" className="button button-primary">Search</button>
       </div>
+      </div>
+      {/* Photo from the NbS Criteria v1.0 PDF, "Criteria for People" chapter opener. */}
+      {/* Wider than its grid column: it runs left under the text column (to about the Search button) so the fade has room to be gradual. */}
+      <figure className="absolute inset-y-0 right-0 m-0 hidden w-[52%] overflow-hidden md:block">
+        {/* The wide, short box crops the photo to about 135% of its fitted size, which is the zoom on the two women; no extra scale needed. */}
+        <Image src="/images/knowledge-hub-weaving.jpg" alt="Two women in woven traditional dress working at a loom." fill loading="eager" sizes="(max-width: 767px) 1px, 52vw" className="object-cover object-[50%_20%] brightness-110 contrast-[.85] grayscale" />
+        {/* High-key wash: fades to the header's white on the left, and stays lightly veiled across the rest. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,var(--surface)_0%,rgb(255_255_255/.97)_10%,rgb(255_255_255/.88)_20%,rgb(255_255_255/.72)_30%,rgb(255_255_255/.54)_40%,rgb(255_255_255/.38)_50%,rgb(255_255_255/.27)_62%,rgb(255_255_255/.2)_78%,rgb(255_255_255/.18)_100%)]" />
+        <figcaption className="absolute bottom-2 right-3 rounded-control bg-surface/85 px-2 py-0.5 text-xs text-ink">© RECOFTC</figcaption>
+      </figure>
     </header>
     {children}
     <TrackDirectory q={d.q} empty={empty} page={d.page} filters={FACETS.flatMap((f) => d.selected[f].map((v) => `${f}=${v}`))} />

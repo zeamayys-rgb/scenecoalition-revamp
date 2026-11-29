@@ -15,7 +15,7 @@ function Cover({ item, className = '', sizes }: { item: Item; className?: string
   const m = obj<Media>(item.cover) ?? obj<Media>(item.images?.[0]);
   const src = m?.sizes?.card?.url ?? m?.url;
   return <div className={`relative overflow-hidden bg-surface-3 ${className}`}>
-    {src && <Image src={src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition: `${m?.focalX ?? 50}% ${m?.focalY ?? 50}%` }} />}
+    {src && <Image src={src} alt="" fill sizes={sizes} className="object-cover transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]" style={{ objectPosition: `${m?.focalX ?? 50}% ${m?.focalY ?? 50}%` }} />}
   </div>;
 }
 
@@ -24,12 +24,14 @@ export function Sample({ item }: { item: Item }) {
 }
 
 // Title link stretches over the whole card; tag links sit above it so each stays its own target.
+// Hover: the title turns primary and an underline draws in from the left (a background, so it follows wrapped lines),
+// with the same easing as the header nav underline. Reduced motion is handled globally in globals.css.
 function Title({ item, href, className }: { item: Item; href: string; className: string }) {
   return <h3 className={`m-0 font-display font-semibold text-balance ${className}`}>
-    <Link href={href} className="after:absolute after:inset-0 group-hover:text-primary focus-visible:outline-none">{item.title}</Link>
+    <Link href={href} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] after:absolute after:inset-0 group-hover:bg-[length:100%_2px] group-hover:text-primary focus-visible:outline-none">{item.title}</Link>
   </h3>;
 }
-const card = 'group relative flex min-w-0 flex-col bg-surface has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary';
+const card = 'group relative flex min-w-0 flex-col bg-surface transition-colors duration-200 ease-out hover:bg-surface-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary';
 
 function Tags({ item, tagHref }: { item: Item; tagHref: (topic: Topic) => string }) {
   const topics = (item.topics ?? []).map((t) => obj<Topic>(t)).filter((t): t is Topic => Boolean(t));
@@ -75,7 +77,7 @@ export function MediaTile({ item, href }: { item: Item; href: string }) {
 export function PublicationRow({ item, href }: { item: Item; href: string }) {
   const files = (item.files ?? []).map((f) => ({ ...f, doc: obj<Document>(f.file) })).filter((f) => f.doc?.url);
   const first = files[0]?.doc;
-  return <article className="group relative grid gap-4 bg-surface p-6 md:grid-cols-[64px_minmax(0,1fr)_auto] md:items-center has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
+  return <article className="group relative grid gap-4 bg-surface p-6 md:grid-cols-[64px_minmax(0,1fr)_auto] md:items-center transition-colors duration-200 ease-out hover:bg-surface-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
     <span className="w-fit rounded-control bg-primary-tint px-2 py-1 text-xs font-semibold text-primary-deep">{format(first) || 'Link'}</span>
     <div className="flex min-w-0 flex-col gap-2">
       <span className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wide text-primary">{typeName(item)}{item.year && <span className="text-muted-foreground">{item.year}</span>}<Sample item={item} /></span>
@@ -90,8 +92,8 @@ export function PublicationRow({ item, href }: { item: Item; href: string }) {
 
 export function EventRow({ item, href }: { item: Item; href: string }) {
   const start = item.startsAt;
-  return <article className="group relative grid grid-cols-[64px_minmax(0,1fr)] gap-4 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
-    {start && <time dateTime={start} className="flex flex-col items-center justify-center rounded-card border border-line py-2 text-primary">
+  return <article className="group relative grid grid-cols-[64px_minmax(0,1fr)] gap-4 bg-surface p-6 transition-colors duration-200 ease-out hover:bg-surface-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
+    {start && <time dateTime={start} className="flex flex-col items-center justify-center rounded-card border border-line py-2 text-primary transition-colors duration-200 ease-out group-hover:border-primary group-hover:bg-primary-tint">
       <span className="font-display text-3xl font-semibold leading-none">{day(start, item.startsAt_tz, { day: 'numeric' })}</span>
       <span className="text-xs font-semibold uppercase">{day(start, item.startsAt_tz, { month: 'short' })}</span>
     </time>}
@@ -107,7 +109,7 @@ export function EventRow({ item, href }: { item: Item; href: string }) {
 }
 
 export function ResourceRow({ item, href }: { item: Item; href: string }) {
-  return <article className="group relative flex flex-col gap-2 bg-surface p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
+  return <article className="group relative flex flex-col gap-2 bg-surface p-6 transition-colors duration-200 ease-out hover:bg-surface-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
     <span className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wide text-primary">
       {typeName(item)}{item.version && <span className="text-muted-foreground">v{item.version.replace(/^v/, '')}</span>}<Sample item={item} />
     </span>

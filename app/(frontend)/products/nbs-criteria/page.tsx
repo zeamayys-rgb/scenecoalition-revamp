@@ -1,6 +1,7 @@
 import { statSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Download } from 'lucide-react';
 import { audiences, counts, criteriaOf, meta, page, pillars } from '@/lib/nbs-criteria';
 import type { PillarId } from '@/lib/nbs-criteria';
@@ -19,6 +20,11 @@ const tip = products.find((p) => p.slug === 'criteria')!.action!.tip;
 
 const downloadIcon = <Download className="mr-2 size-4" aria-hidden="true" />;
 // TODO(design): traced from the page image in the PDF, which holds the overview graphic only as a picture. Replace with the designer's vector file when there is one.
+// TODO(design): the publication's cover photo, taken from the PDF at the size it has there (1164 by 1246). Confirm the right to use it on the
+// site with its owner, and replace it with the original file.
+const HERO_PHOTO = '/images/products/nbs-criteria-hero.jpg';
+// TODO(design): from the PDF at the size it has there (970 by 1200). Confirm the right to use it on the site, and replace it with the original file.
+const CLOSING_PHOTO = '/images/products/nbs-criteria-closing.jpg';
 const OVERVIEW_ART = '/images/products/nbs-criteria-overview.svg';
 
 // The three circles, laid out as in the publication's "Overview of the Criterion" graphic. Units are the SVG's own; this is its only geometry.
@@ -95,15 +101,17 @@ function Primer() {
     {/* The progression arcs beside the two levels: client code, because choosing an arc redraws the half-circle. */}
     <ArcLevels heading={partHeading} intro={partIntro} introText={page.how.points?.[2] ?? ''} />
 
-    <p className="mb-0 mt-20 font-display text-3xl font-semibold">{t.primer.handover}</p>
   </section>;
 }
 
 // The page answers four questions in order: What, Why, How, Who. Sections on a light surface take the ink focus ring.
 export default function NbsCriteria() {
   return <Shell><main className="nc-page">
-    {/* TODO(design): no hero image. The publication's photographs are credited to member organisations, so none is used here. */}
-    <section id="what" aria-labelledby="what-title" className="bg-forest px-[var(--pad-x)] py-[var(--section-y)] text-on-dark">
+    {/* The hero photo is the publication's cover image, credited as the publication credits it. It fills the right of the hero from 1024px
+        and the whole hero below that, under a forest wash strong enough to keep every line of text above AA. */}
+    <section id="what" aria-labelledby="what-title" className="relative isolate overflow-hidden bg-forest px-[var(--pad-x)] py-[var(--section-y)] text-on-dark">
+      <Image src={HERO_PHOTO} alt="" fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="-z-20 object-cover lg:left-auto! lg:w-3/5!" />
+      <div className="absolute inset-0 -z-10 bg-forest/85 lg:bg-transparent lg:bg-linear-to-r lg:from-forest lg:from-40% lg:to-forest/70" aria-hidden="true" />
       <p className="m-0 max-w-3xl text-sm font-semibold text-spring">{meta.title} · {t.version(meta.version)}</p>
       <h1 id="what-title" className="mb-6 mt-4 font-display text-h1 font-semibold leading-none tracking-tight text-surface">{page.what.heading}</h1>
       <p className="m-0 max-w-3xl text-lg leading-relaxed md:text-xl">{page.what.lead}</p>
@@ -122,6 +130,7 @@ export default function NbsCriteria() {
         <span className="mx-3" aria-hidden="true">·</span>
         <strong className="font-semibold text-surface">{counts.levels}</strong> {t.strip.levels}
       </p>
+      <p className="absolute bottom-3 right-[var(--pad-x)] m-0 text-xs text-on-dark-muted">{t.heroCredit}</p>
     </section>
 
     <section id="why" aria-labelledby="why-title" className="section focus-ink grid gap-x-20 gap-y-10 lg:grid-cols-2">
@@ -153,12 +162,24 @@ export default function NbsCriteria() {
       </ul>
     </section>
 
-    <section aria-labelledby="closing-title" className="offer-cta max-md:flex-col max-md:items-start">
-      <div><h2 id="closing-title">{t.closing.heading}</h2><p className="mb-0">{tip}.</p></div>
-      <div className="flex flex-none flex-col items-start gap-3 md:items-end">
-        <a className="button button-light" href={CRITERIA_PDF} download>{downloadIcon}{t.downloadPdf}</a>
-        <span className="text-sm text-on-brand-muted">{t.fileNote(pdfMegabytes)}</span>
+    {/* Closing bento: tiles on the page surface, not the shared full-width .offer-cta band. */}
+    <section aria-labelledby="closing-title" className="section grid gap-4 md:grid-cols-3 md:grid-rows-2">
+      {/* The photo opens the publication's Criteria chapter (printed p.44). A forest wash, darkest at the foot where the text sits, keeps it readable. */}
+      <div className="relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-card bg-forest p-8 text-surface md:col-span-2 md:row-span-2 md:p-12">
+        <Image src={CLOSING_PHOTO} alt="" fill sizes="(min-width: 768px) 66vw, 100vw" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-forest/95 via-forest/60 to-forest/25" aria-hidden="true" />
+        <h2 id="closing-title" className="m-0 max-w-[15ch]">{t.closing.heading}</h2>
+        <p className="mb-0 mt-4 max-w-xl text-on-dark-muted">{tip}.</p>
+        <p className="mb-0 mt-6 text-xs text-on-dark-muted">{t.closing.credit}</p>
       </div>
+      <div className="flex flex-col items-start justify-between gap-6 rounded-card bg-forest p-8">
+        <span className="text-sm text-on-dark-muted">{t.fileNote(pdfMegabytes)}</span>
+        <a className="button button-light" href={CRITERIA_PDF} download>{downloadIcon}{t.downloadPdf}</a>
+      </div>
+      <p className="m-0 flex items-end gap-6 rounded-card bg-primary-tint p-8 text-sm text-primary-deep">
+        {([[counts.criteria, t.strip.criteria], [counts.arcs, t.strip.arcs], [counts.levels, t.strip.levels]] as const).map(([n, label]) =>
+          <span key={label}><strong className="block font-display text-4xl font-semibold leading-none">{n}</strong>{label}</span>)}
+      </p>
     </section>
   </main></Shell>;
 }

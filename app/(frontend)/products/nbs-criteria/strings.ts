@@ -3,6 +3,7 @@ import type { ArcId, LevelId } from '@/lib/nbs-criteria';
 // The Criteria text is not here: it comes from lib/nbs-criteria.json and stays in English in every language.
 // TODO(content): interface copy written for the build, needs sign-off.
 export const t = {
+  heroCredit: 'Image © Annisa Nindyarini/WRI Indonesia', // as the publication credits its cover image
   version: (v: string) => `Version ${v}`,
   // The structural strip: "6 criteria · 6 progression arcs · 2 levels". The numbers are counted from the data.
   strip: { criteria: 'criteria', arcs: 'progression arcs', levels: 'levels' },
@@ -22,13 +23,13 @@ export const t = {
       open: (id: string) => `Open arc ${id} in the explorer`,
     },
     levels: { heading: 'The two levels' },
-    handover: 'Pick a criterion, then read it arc by arc.',
+    handover: 'Pick a criterion,\nthen read it arc by arc.', // the line break is shown (whitespace-pre-line)
   },
   // The explorer: one sub-criterion, one arc, two levels at a time.
   explorer: {
     heading: 'Explore the Criteria',
     trail: 'You are here',
-    group: 'Group',
+    group: 'Criterion group',
     criterion: 'Criterion',
     sub: 'Sub-criterion',
     level: 'Level',
@@ -48,7 +49,7 @@ export const t = {
     indicators: (n: number) => `Example indicators (${n})`,
     noTables: { subs: 'Sub-criteria', related: 'Related progression arcs', link: 'ICVCM Core Carbon Principles', newTab: 'opens in a new tab' },
   },
-  closing: { heading: 'Read the full Criteria.' },
+  closing: { heading: 'Read the full Criteria.', credit: 'Image © Filip Agoo & Everland' }, // credit as printed in the publication
 };
 
 // TODO(content): short labels for the half-circle in the primer, one per activity of each arc, in the publication's order and level.

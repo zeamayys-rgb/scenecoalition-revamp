@@ -15,7 +15,7 @@ export type Criterion = {
   noTableNote?: string; relatedArcs?: { arc: ArcId; text: string }[]; // Criterion 5 only: it has no arc tables
 };
 export type Pillar = { id: PillarId; label: string; heading: string; overview: string; criteria: number[]; arcNote?: string; safeguards: string[]; exampleIndicators: string[] };
-export type Arc = { id: ArcId; name: string; summary: string } & Cell; // minimum, enhanced: the arc's own activities (its overview page in the PDF)
+export type Arc = { id: ArcId; name: string; short: string; summary: string } & Cell; // minimum, enhanced: the arc's own activities (its overview page in the PDF)
 type Copy = { heading: string; lead: string; points?: string[] };
 type Data = {
   meta: { title: string; shortName: string; version: string };
