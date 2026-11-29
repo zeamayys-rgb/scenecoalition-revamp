@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { Type } from '@/payload-types';
-import { directory, hrefOf, hubHref, listingMeta, type Params, upcomingEvents } from '@/lib/hub';
+import { directory, hrefOf, listingMeta, type Params, upcomingEvents } from '@/lib/hub';
 import { Shell } from '../components';
+import { hubIcons } from '../hub-icons';
 import Directory from './Directory';
 import { EventRow } from './views';
 
@@ -28,20 +29,20 @@ export default async function KnowledgeHub({ searchParams }: { searchParams: Pro
       intro="Publications, articles, events, photos, videos and technical resources from the SCeNe Coalition.">
       {browsing && <section aria-labelledby="hub-categories" className="bg-surface px-[var(--pad-x)] py-10">
         <h2 id="hub-categories" className="sr-only">Browse by category</h2>
-        <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-5">
-          {d.tx.categories.map((c) => {
+        <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {/* ponytail: Technical Resources tile hidden for now; drop the filter and go back to lg:grid-cols-5 to restore */}
+          {/* Gallery goes last, matching the header menu; the rest keep their CMS order */}
+          {d.tx.categories.filter((c) => c.slug !== 'technical-resources').sort((a, b) => +(a.slug === 'gallery') - +(b.slug === 'gallery')).map((c) => {
             const types = d.types.filter((t) => d.tx.categoryOf(t.id)?.id === c.id);
             const total = types.reduce((s, t) => s + (d.counts.type.get(t.slug) ?? 0), 0);
-            return <li key={c.id} className="flex flex-col gap-3 bg-surface p-6">
-              <h3 className="m-0 text-2xl"><Link href={`/knowledge-hub/${c.slug}`} className="hover:text-primary hover:underline underline-offset-4">{c.name}</Link></h3>
+            // The title link stretches over the whole tile. Hover matches the item cards below (views.tsx) and the header menu icons.
+            return <li key={c.id} className="group relative flex flex-col gap-3 bg-surface p-6 transition-colors duration-200 ease-out hover:bg-surface-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-primary">
+              <div className="mb-1 flex items-center justify-between">
+                <span aria-hidden="true" className="grid size-11 place-items-center rounded-control bg-primary-tint text-primary transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-0.5 group-hover:bg-primary group-hover:text-primary-foreground [&>svg]:size-6">{hubIcons[c.slug] ?? hubIcons.all}</span>
+                <span aria-hidden="true" className="-translate-x-2 text-xl text-primary opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0 group-hover:opacity-100">→</span>
+              </div>
+              <h3 className="m-0 text-2xl"><Link href={`/knowledge-hub/${c.slug}`} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 ease-[cubic-bezier(.16,1,.3,1)] after:absolute after:inset-0 group-hover:bg-[length:100%_2px] group-hover:text-primary focus-visible:outline-none">{c.name}</Link></h3>
               <p className="m-0 text-sm text-muted-foreground"><strong className="font-semibold text-ink">{total} {total === 1 ? 'item' : 'items'}</strong>{c.description && ` · ${c.description}`}</p>
-              <ul className="m-0 flex list-none flex-col gap-1 border-t border-line p-0 pt-3">
-                {types.map((t) => <li key={t.id}>
-                  <Link href={hubHref(`/knowledge-hub/${c.slug}`, { type: t.slug })} className="flex justify-between gap-3 text-sm hover:text-primary">
-                    <span>{t.name}</span><span className="text-muted-foreground">{d.counts.type.get(t.slug) ?? 0}</span>
-                  </Link>
-                </li>)}
-              </ul>
             </li>;
           })}
         </ul>

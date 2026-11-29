@@ -9,6 +9,8 @@ const colors = [
   ['spring', 'Accent (dark surfaces only)'], ['primary-tint', 'Light teal surface'], ['ink', 'Text'], ['muted', 'Secondary text'],
   ['line', 'Stroke'], ['surface', 'Surface'], ['surface-2', 'Surface 2'], ['surface-3', 'Surface 3'],
 ];
+// Which group a criterion belongs to (NbS Criteria). Fills, borders and large type only: see DESIGN.md.
+const criterion = [['nature', 'Nature'], ['nature-tint', 'Nature tint'], ['nature-deep', 'Nature deep'], ['people', 'People'], ['people-tint', 'People tint'], ['people-deep', 'People deep'], ['climate', 'Climate'], ['climate-tint', 'Climate tint'], ['climate-deep', 'Climate deep']];
 const onDark = [['on-dark', 'forest'], ['on-dark-muted', 'forest'], ['on-brand-muted', 'primary']];
 const spacing = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 100];
 const radii = [['Controls', 'rounded-control', '6px'], ['Cards & panels', 'rounded-card', '8px'], ['Modals', 'rounded-modal', '12px']];
@@ -48,6 +50,11 @@ export default function DesignSystem() {
       <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4">
         {colors.map(([t, n]) => <Swatch key={t} token={t} name={n} />)}
       </div>
+      <SubHeading>Criterion colours</SubHeading>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4">
+        {criterion.map(([t, n]) => <Swatch key={t} token={t} name={n} />)}
+      </div>
+      <p className="text-sm text-muted-foreground">Nature, People and Climate: which group a criterion belongs to. White text fails AA on all three bases, so body text sits on white or on a tint, and a selected state always has an ink ring as well. The deep shades are for a fill that carries white text.</p>
       <SubHeading>On-dark text</SubHeading>
       <div className="grid gap-4 sm:grid-cols-3">
         {onDark.map(([fg, bg]) => <div key={fg} className="rounded-card p-5 text-sm" style={{ background: `var(--${bg})`, color: `var(--${fg})` }}>

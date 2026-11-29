@@ -5,10 +5,10 @@ import MaintenanceBanner from './MaintenanceBanner';
 import PersonaArt from './PersonaArt';
 
 export const offers = [
-  { slug: 'tool', name: 'NbS Tool', outcome: 'Understand your area with credible spatial data.', audience: 'Frontline organisations and project teams', detail: 'Assess your area with regional spatial data — baseline and estimated benefits, exportable for project documentation.' },
+  { slug: 'tool', name: 'NbS Tool', outcome: 'Understand your area with credible spatial data.', audience: 'Frontline organisations and project teams', detail: 'Assess your area with regional spatial data: baseline and estimated benefits, exportable for project documentation.' },
   { slug: 'criteria', name: 'NbS Criteria', outcome: 'Build climate, biodiversity and social integrity into the project.', audience: 'Implementers, funders and standards bodies', detail: 'Know the bar: minimum requirements and a progression pathway for high-integrity climate, biodiversity and social outcomes.' },
-  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations with a place to protect', detail: 'Hands-on support to scope, design and launch your project — from pre-feasibility through to carbon sales.' },
-  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects — directing market demand and climate finance to where it counts.' },
+  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations with a place to protect', detail: 'Hands-on support to scope, design and launch your project, from pre-feasibility through to carbon sales.' },
+  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects, directing market demand and climate finance to where it counts.' },
 ];
 
 // Knowledge Hub menu. Slugs match the CMS categories; descriptions are the categories' own.
@@ -18,12 +18,12 @@ export const hubCategories = [
   { slug: 'articles', name: 'Articles', outcome: 'News, press releases, blogs and stories from the field.' },
   { slug: 'events', name: 'Events', outcome: 'Upcoming and past events, with agendas and recordings.' },
   { slug: 'gallery', name: 'Gallery', outcome: 'Photos, event albums and videos.' },
-  { slug: 'technical-resources', name: 'Technical Resources', outcome: 'API references and developer documentation.' },
+  // ponytail: Technical Resources hidden for now; uncomment to restore (and the tile filter in knowledge-hub/page.tsx)
+  // { slug: 'technical-resources', name: 'Technical Resources', outcome: 'API references and developer documentation.' },
 ];
 
 export function Header() {
   return <header className="site-header">
-    <Link className="brand" href="/" aria-label="SCeNe Coalition home"><Image src="/images/scene-logo.png" alt="SCeNe Coalition" width={360} height={133} priority /></Link>
     <HeaderNavigation offers={offers} hub={hubCategories} />
   </header>;
 }
@@ -36,7 +36,8 @@ export function Footer() {
   </footer>;
 }
 
-export function Shell({ children }: { children: React.ReactNode }) { return <><MaintenanceBanner /><Header />{children}<Footer /></>; }
+// The skip link lands on an empty anchor just before the page's <main>, so no page has to carry an id for it.
+export function Shell({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main">Skip to main content</a><MaintenanceBanner /><Header /><div id="main" tabIndex={-1} />{children}<Footer /></>; }
 
 export function ApprovalSlot({ title, detail, className='' }: { title: string; detail: string; className?: string }) {
   return <aside className={`approval-slot ${className}`} aria-label={`Content requiring confirmation: ${title}`}><span>Needs your confirmation</span><strong>{title}</strong><p>{detail}</p></aside>;

@@ -6,5 +6,6 @@ export function refreshHubPages() {
   try {
     revalidatePath('/(frontend)/knowledge-hub/[category]/[slug]', 'page'); // the route group is part of the pattern
     revalidatePath('/sitemap.xml');
+    revalidatePath('/'); // homepage shows the latest items
   } catch { /* outside a Next.js request (seed and import scripts): nothing is cached there */ }
 }

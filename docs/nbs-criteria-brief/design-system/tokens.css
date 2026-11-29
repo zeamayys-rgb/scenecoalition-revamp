@@ -1,0 +1,348 @@
+/* ============================================================
+   NbS Tool V3 — Design Tokens
+   Canonical token layer (from 00 Foundation - Design System).
+   Layer 1: primitive palette (raw scales — the only hexes that exist)
+   Layer 2: semantic system tokens (theme-aware: light default, [data-theme=dark])
+   ============================================================ */
+
+/* ---------- Brand display face: Acumin Pro Condensed (DEC-45) ----------
+   Self-hosted .woff files from WRI's brand guidelines repo
+   (github.com/Vizzuality/wri-guidelines/tree/master/fonts).
+   Only Regular / Bold exist: weight 500 renders Regular,
+   600 renders Bold (standard CSS font matching). */
+@font-face {
+  font-family: "Acumin Pro Condensed";
+  src: url("../assets/fonts/AcuminProCond-Regular.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Acumin Pro Condensed";
+  src: url("../assets/fonts/AcuminProCond-Bold.woff") format("woff");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* ---------- Base ---------- */
+  --base-white: #ffffff;
+  --base-black: #000000;
+
+  /* ---------- Neutral (near-white -> light grays) ---------- */
+  --neutral-25:  #fcfcfc;
+  --neutral-50:  #fafbfc;
+  --neutral-100: #f8f9fb;
+  --neutral-200: #f9f9f9;
+  --neutral-300: #f7f7f8;
+  --neutral-400: #f5f5f5;
+  --neutral-500: #efeff1;
+  --neutral-600: #eaebf0;
+  --neutral-700: #e5e5e7;
+  --neutral-800: #c0c2c6;
+  --neutral-900: #a0a4ac;
+  --neutral-950: #9599a1;
+
+  /* ---------- Gray (mid -> dark grays) ---------- */
+  --gray-25:  #979aa0;
+  --gray-50:  #848b94;
+  --gray-100: #68727d;
+  --gray-200: #626b75;
+  --gray-300: #5c656e;
+  --gray-400: #505760;
+  --gray-500: #444a51;
+  --gray-600: #383d43;
+  --gray-700: #323539;
+  --gray-800: #2b2d2f;
+  --gray-900: #252525;
+  --gray-950: #181818;
+
+  /* ---------- Primary (brand teal-green) ---------- */
+  /* --primary-750: deep header surface (Data Analyser head, reopen tab) —
+     promoted from the previously hardcoded #04473a (F-01) */
+  --primary-750: #04473a;
+  /* --text-title: shared step/page title ink (A-01/A-03) */
+  --text-title: #2d3648;
+  --primary-25:  #e9f8f1;
+  --primary-50:  #d4f1e3;
+  --primary-100: #beead5;
+  --primary-200: #9fd4c9;
+  --primary-300: #6ab2a4;
+  --primary-400: #399986;
+  --primary-500: #077f68;
+  --primary-600: #066653;
+  --primary-700: #044c3e;
+  --primary-800: #05332a;
+  --primary-900: #042620;
+  --primary-950: #042620;
+
+  /* ---------- Danger (red) ---------- */
+  --danger-25:  #fdfbfb;
+  --danger-50:  #ffefee;
+  --danger-100: #fddddc;
+  --danger-200: #fea19b;
+  --danger-300: #fe827b;
+  --danger-400: #ff645a;
+  --danger-500: #ff453a;
+  --danger-600: #e33b32;
+  --danger-700: #da3a33;
+  --danger-800: #901f1b;
+  --danger-900: #751614;
+  --danger-950: #590c0c;
+
+  /* ---------- Success (green) ---------- */
+  --success-25:  #e9f8f1;
+  --success-50:  #d4f1e3;
+  --success-100: #beead5;
+  --success-200: #a9e3c7;
+  --success-300: #7dd5ab;
+  --success-400: #52c78f;
+  --success-500: #27b973;
+  --success-600: #1f945c;
+  --success-700: #176f45;
+  --success-800: #104a2e;
+  --success-900: #082517;
+  --success-950: #04130c;
+
+  /* ---------- Logo orange (DEC-39) ---------- */
+  --logo-orange: #e99f4a;
+
+  /* ---------- Warning (amber) ---------- */
+  --warning-25:  #fdf6ea;
+  --warning-50:  #fcecd5;
+  --warning-100: #fae3c1;
+  --warning-200: #f9daac;
+  --warning-300: #f5c782;
+  --warning-400: #f2b559;
+  --warning-500: #efa22f;
+  --warning-600: #dc9d24;
+  --warning-700: #8f611c;
+  --warning-800: #604113;
+  --warning-900: #302009;
+
+  /* ---------- Info (blue) ---------- */
+  --info-25:  #eef5fc;
+  --info-50:  #dbe9f8;
+  --info-100: #b8d2f0;
+  --info-200: #8bb4e6;
+  --info-300: #5a93da;
+  --info-400: #2f74cf;
+  --info-500: #1d6cc9;
+  --info-600: #155a9f;
+  --info-700: #0f4377;
+  --info-800: #0a436b;
+  --info-900: #072c46;
+  --warning-950: #181005;
+
+  /* ---------- Purple (informational / special) ---------- */
+  --purple-25:  #f8f8fb;
+  --purple-50:  #ecebff;
+  --purple-100: #c7c4fd;
+  --purple-200: #aba7fd;
+  --purple-300: #8f89fc;
+  --purple-400: #736cfb;
+  --purple-500: #5d54f6;
+  --purple-600: #564efa;
+  --purple-700: #453de3;
+  --purple-800: #342dc7;
+  --purple-900: #33049f;
+  --purple-950: #1b0254;
+
+  /* ============================================================
+     SYSTEM TOKENS — LIGHT (default)
+     ============================================================ */
+  /* Background */
+  --bg-base-main:      #ffffff;
+  --bg-base-second:    #fafbfc;
+  --bg-base-third:     #f7f7f8;
+  --bg-disabled:       #f7f7f8;
+  --bg-primary-main:   #066653;
+  --bg-primary-second: #ecf4fc;
+  --bg-success-main:   #27b973;
+  --bg-success-second: #e9f8f1;
+  --bg-danger-main:    #e33b32;
+  --bg-danger-second:  #ffefee;
+  --bg-warning-main:   #efa22f;
+  --bg-warning-second: #fdf6ea;
+  --bg-purple-main:    #564efa;
+  --bg-purple-second:  #ecebff;
+  --bg-info-main:      #1d6cc9;
+  --bg-info-second:    #eaf2fb;
+
+  /* Text & icons */
+  --text-base-main:   #252525;
+  --text-base-second: #68727d;
+  --text-base-third:  #c0c2c6;
+  --text-on-color:    #ffffff;
+  --text-disabled:    #c0c2c6;
+  --text-primary:     #066653;
+  --text-success:     #27b973;
+  --text-danger:      #e33b32;
+  --text-warning:     #efa22f;
+  --text-purple:      #564efa;
+  --text-info:        #0a436b;
+
+  /* Stroke / border */
+  --stroke-base:    #eaebf0;
+  --stroke-primary: #066653;
+  --stroke-success: #1f945c;
+  --stroke-danger:  #da3a33;
+  --stroke-warning: #dc9d24;
+  --stroke-purple:  #453de3;
+  --stroke-info:    #1d6cc9;
+
+  /* ---------- Spacing scale (4px base) ---------- */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-100: 100px;
+
+  /* ---------- Border radius ---------- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+  --radius-pill: 999px;
+  --radius-full: 9999px;
+
+  /* ---------- Elevation ---------- */
+  --elevation-1: 0px 1px 2px 0px rgba(16, 24, 40, 0.04);
+  --elevation-2: 0px 1px 3px 0px rgba(0, 0, 0, 0.08);
+  --elevation-3: 0px 4px 8px 0px rgba(113, 128, 150, 0.08), 0px 0px 1px 0px rgba(113, 128, 150, 0.04);
+  --elevation-4: 0px 4px 12px 0px rgba(0, 0, 0, 0.04);
+  --elevation-5: 0px 8px 11px 0px rgba(4, 76, 62, 0.02);
+  --elevation-6: 0px 24px 64px 0px rgba(0, 0, 0, 0.22);
+
+  /* ---------- Focus rings ---------- */
+  --ring-primary: 0px 0px 0px 3px rgba(6, 102, 83, 0.15);
+  --ring-success: 0px 0px 0px 3px rgba(39, 185, 115, 0.15);
+  --ring-danger:  0px 0px 0px 3px rgba(227, 59, 50, 0.15);
+  --ring-warning: 0px 0px 0px 3px rgba(239, 162, 47, 0.15);
+  --ring-purple:  0px 0px 0px 3px rgba(86, 78, 250, 0.15);
+
+  /* ---------- Type families ---------- */
+  /* Acumin Pro Condensed is self-hosted from assets/fonts/ (see @font-face above :root, DEC-45) */
+  --font-display: "Acumin Pro Condensed", "Barlow Semi Condensed", "Saira Condensed", sans-serif;
+  --font-text: "Poppins", system-ui, sans-serif;
+  --font-override: "Poppins", system-ui, sans-serif; /* Inter dropped (DA-06) — not a system family */
+
+  /* ---------- Motion ---------- */
+  --motion-fast: 150ms ease-out;
+  --motion-default: 200ms ease-in-out;
+}
+
+/* ============================================================
+   SYSTEM TOKENS — DARK
+   ============================================================ */
+[data-theme="dark"] {
+  /* Background */
+  --bg-base-main:      #181818;
+  --bg-base-second:    #252525;
+  --bg-base-third:     #2b2d2f;
+  --bg-disabled:       #2b2d2f;
+  --bg-primary-main:   #066653;
+  --bg-primary-second: #399986;
+  --bg-success-main:   #27b973;
+  --bg-success-second: #252525;
+  --bg-danger-main:    #e33b32;
+  --bg-danger-second:  #252525;
+  --bg-warning-main:   #efa22f;
+  --bg-warning-second: #252525;
+  --bg-purple-main:    #564efa;
+  --bg-purple-second:  #252525;
+  --bg-info-main:      #2f74cf;
+  --bg-info-second:    #252525;
+
+  /* Text & icons */
+  --text-base-main:   #f9f9f9;
+  --text-base-second: #979aa0;
+  --text-base-third:  #68727d;
+  --text-on-color:    #ffffff;
+  --text-disabled:    #68727d;
+  --text-primary:     #066653;
+  --text-success:     #27b973;
+  --text-danger:      #e33b32;
+  --text-warning:     #efa22f;
+  --text-purple:      #564efa;
+  --text-info:        #5a93da;
+
+  /* Stroke / border */
+  --stroke-base:    #323539;
+  --stroke-primary: #066653;
+  --stroke-success: #1f945c;
+  --stroke-danger:  #e33b32;
+  --stroke-warning: #dc9d24;
+  --stroke-purple:  #564efa;
+  --stroke-info:    #2f74cf;
+}
+
+/* ============================================================
+   GLOBAL RESET (P-06 — moved from home.css / dashboard.css)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-text); color: var(--text-base-main); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* ============================================================
+   ACCESSIBILITY BASELINE (Wave 4 — applies to every screen)
+   ============================================================ */
+
+/* A1 — visible keyboard focus indicator on all interactive controls.
+   Mouse clicks stay clean (:focus-visible only); keyboard shows a ring. */
+a:focus-visible,
+button:focus-visible,
+[role="tab"]:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--bg-primary-main);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+/* On dark backgrounds (nav, primary buttons) use a light ring for visibility */
+.sitenav a:focus-visible,
+.btn-primary:focus-visible,
+.sitenav-login:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 4px rgba(6,102,83,.55);
+}
+/* Suppress the legacy default outline only where :focus-visible is supported */
+:focus:not(:focus-visible) { outline: none; }
+
+/* A2 — placeholder contrast (was #a0a4ac ≈ 2.5:1; now ≥ 4.5:1) */
+::placeholder { color: #767b82; opacity: 1; }
+
+/* A7 — screen-reader-only utility + skip link */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 8px; top: -48px;
+  z-index: 1000;
+  background: var(--bg-primary-main); color: #fff;
+  padding: 10px 16px; border-radius: 0 0 8px 8px;
+  font-family: var(--font-text); font-weight: 600; font-size: 14px;
+  text-decoration: none;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 0; }

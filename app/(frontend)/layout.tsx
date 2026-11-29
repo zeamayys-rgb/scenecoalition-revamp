@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import PageView from './PageView';
 import ScrollReveal from './ScrollReveal';
@@ -44,7 +45,10 @@ export default function RootLayout({
           <style>{`.section-heading>*,.gap-intro>*,.facts article,.finance-gap,.offer-list>a,.story-copy>*,.photo-slot,.supporters-copy>*,.supporter-logos li,.fork>div>*,.fork-links a{opacity:1!important;translate:none!important;scale:1!important}`}</style>
         </noscript>
       </head>
-      <body>{children}<SmoothScroll /><ScrollReveal /><PageView /></body>
+      <body>{children}<SmoothScroll /><ScrollReveal /><PageView />
+        {/* Dev only: Option + click any element to copy its CSS selector */}
+        {process.env.NODE_ENV === 'development' && <Script src="/dev-copy-selector.js" />}
+      </body>
     </html>
   );
 }

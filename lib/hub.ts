@@ -115,6 +115,15 @@ export async function upcomingEvents(limit = 3) {
   })).docs;
 }
 
+// Newest published items across every active type, for the homepage highlight.
+export async function latestItems(limit = 3) {
+  const { types } = await taxonomies();
+  return (await (await payload()).find({
+    collection: 'items', depth: 1, limit, sort: '-publishedAt', overrideAccess: false,
+    where: { type: { in: types.map((t) => t.id) } },
+  })).docs;
+}
+
 // A published item that used to live at this slug (renamed after publishing).
 export async function itemByPreviousSlug(slug: string) {
   return (await (await payload()).find({ collection: 'items', where: { previousSlugs: { in: [slug] } }, depth: 0, limit: 1, overrideAccess: false })).docs[0];
