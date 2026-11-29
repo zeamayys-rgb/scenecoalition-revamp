@@ -34,8 +34,8 @@
   --color-on-dark:var(--on-dark);--color-on-dark-muted:var(--on-dark-muted);--color-on-brand-muted:var(--on-brand-muted);
   /* Criterion colours: which group a criterion belongs to (Nature, People, Climate). Fills, borders and large type only;
      body text sits on white or a tint. `pillar` is whichever group the nearest [data-pillar] names. */
-  --color-nature:var(--nature);--color-nature-tint:var(--nature-tint);--color-people:var(--people);--color-people-tint:var(--people-tint);--color-climate:var(--climate);--color-climate-tint:var(--climate-tint);
-  --color-pillar:var(--pillar);--color-pillar-tint:var(--pillar-tint);
+  --color-nature:var(--nature);--color-nature-tint:var(--nature-tint);--color-people:var(--people);--color-people-tint:var(--people-tint);--color-climate:var(--climate);--color-climate-tint:var(--climate-tint);--color-nature-deep:var(--nature-deep);--color-people-deep:var(--people-deep);--color-climate-deep:var(--climate-deep);
+  --color-pillar:var(--pillar);--color-pillar-tint:var(--pillar-tint);--color-pillar-deep:var(--pillar-deep);
   --font-sans:var(--text);--font-display:var(--display);--text-lead:var(--lead);--text-h1:var(--h1);
   --radius-control:6px;--radius-card:8px;--radius-modal:12px;
   --shadow-1:0 6px 18px rgba(4,76,62,.06);--shadow-2:0 10px 24px rgba(4,76,62,.1);--shadow-3:0 18px 38px rgba(4,76,62,.14);
@@ -52,7 +52,7 @@
 /* Existing site CSS lives in the components layer so Tailwind utilities can override it. */
 @layer components{
 
-:root{--primary:#066653;--primary-mid:#077f68;--primary-deep:#044c3e;--forest:#041a14;--ink:#252525;--muted:#68727d;--line:#eaebf0;--surface:#fff;--surface-2:#fafbfc;--surface-3:#f7f7f8;--spring:#5fe6a0;--primary-tint:#e9f8f1;--on-dark:#eafff5;--on-dark-muted:#bcd6ca;--on-brand-muted:#d8efe5;--section-y:clamp(72px,9vw,128px);--band-y:clamp(56px,7vw,104px);--heading-gap:clamp(40px,5vw,64px);--h1:clamp(2.5rem,6.4vw,5.75rem);--lead:17px;--radius:8px;--gutter:clamp(20px,5vw,72px);--pad-x:max(var(--gutter),(100% - 1776px)/2);--display:"Acumin Pro Condensed",sans-serif;--text:"Poppins",sans-serif;--nature:#07986d;--nature-tint:#eeffa8;--people:#f59b31;--people-tint:#fae4bf;--climate:#1eaee1;--climate-tint:#dbf6fd;--header-h:66px}
+:root{--primary:#066653;--primary-mid:#077f68;--primary-deep:#044c3e;--forest:#041a14;--ink:#252525;--muted:#68727d;--line:#eaebf0;--surface:#fff;--surface-2:#fafbfc;--surface-3:#f7f7f8;--spring:#5fe6a0;--primary-tint:#e9f8f1;--on-dark:#eafff5;--on-dark-muted:#bcd6ca;--on-brand-muted:#d8efe5;--section-y:clamp(72px,9vw,128px);--band-y:clamp(56px,7vw,104px);--heading-gap:clamp(40px,5vw,64px);--h1:clamp(2.5rem,6.4vw,5.75rem);--lead:17px;--radius:8px;--gutter:clamp(20px,5vw,72px);--pad-x:max(var(--gutter),(100% - 1776px)/2);--display:"Acumin Pro Condensed",sans-serif;--text:"Poppins",sans-serif;--nature:#07986d;--nature-tint:#eeffa8;--people:#f59b31;--people-tint:#fae4bf;--climate:#1eaee1;--climate-tint:#dbf6fd;--nature-deep:#02805b;--people-deep:#d17d01;--climate-deep:#048eb9;--header-h:66px}
 *{box-sizing:border-box}[id]{scroll-margin-top:82px}html{scroll-behavior:smooth;line-height:normal}html.lenis{scroll-behavior:auto}body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}button,input,select,textarea{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--spring);outline-offset:3px}h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance}h2{font-size:clamp(2.25rem,4.2vw,4.5rem);letter-spacing:-.025em;line-height:.98;margin:0;padding-bottom:.12em}h3{font-size:clamp(1.35rem,2.1vw,2rem);line-height:1.08}p{margin-block:1em;line-height:1.7;text-wrap:pretty}.section{padding:var(--section-y) var(--pad-x)}.section-heading{max-width:740px;margin-bottom:var(--heading-gap)}.section-heading>p{color:var(--muted);max-width:65ch}
 :is(.section-heading,.coalition-rail-copy,.gap-intro,.story-copy,.supporters-copy,.fork>div)>p{font-size:var(--lead)}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:0;border-radius:6px;font-weight:600;font-size:14px;transition:background-color .18s ease-out,color .18s ease-out,transform .18s ease-out}.button-light{background:#fff;color:var(--primary-deep)}.button-light:hover{background:var(--spring);transform:translateY(-2px)}.button-primary{background:var(--primary);color:#fff}.button-primary:hover{background:var(--primary-deep)}.button-spring{background:var(--spring);color:var(--forest)}.button-secondary{background:var(--primary-tint);color:var(--primary-deep);box-shadow:inset 0 0 0 1px rgba(6,102,83,.28)}.button-secondary:hover{background:#d7efe5}
 
@@ -167,13 +167,22 @@
 
 /* Group colours. One attribute names the group; everything inside reads --pillar and --pillar-tint
    (bg-pillar, border-pillar, fill-pillar-tint …). Colour is never the only cue: each group is also named in text. */
-[data-pillar=nature]{--pillar:var(--nature);--pillar-tint:var(--nature-tint)}
-[data-pillar=people]{--pillar:var(--people);--pillar-tint:var(--people-tint)}
-[data-pillar=climate]{--pillar:var(--climate);--pillar-tint:var(--climate-tint)}
+[data-pillar=nature]{--pillar:var(--nature);--pillar-tint:var(--nature-tint);--pillar-deep:var(--nature-deep)}
+[data-pillar=people]{--pillar:var(--people);--pillar-tint:var(--people-tint);--pillar-deep:var(--people-deep)}
+[data-pillar=climate]{--pillar:var(--climate);--pillar-tint:var(--climate-tint);--pillar-deep:var(--climate-deep)}
 
 /* The explorer's trail stays in view under the header. The header slides away on scroll down and back on scroll up,
    and the trail follows it. On wide screens the filters stay beside the content; they keep one position, clear of
    the header whether it is showing or not, so the controls never move under the pointer. */
+/* The explorer's group filter: the emblem's three drops, stacked. A label lets the pointer through; only its drop's painted shape takes it. */
+.nc-drop{position:absolute;inset:0;pointer-events:none}
+.nc-drop svg{display:block;width:100%;height:100%;overflow:visible}
+.nc-drop use{pointer-events:auto;cursor:pointer;filter:grayscale(1) brightness(1.25) opacity(.55);transition:filter .2s ease-out}
+.nc-drop use:hover,.nc-drop:has(:checked) use{filter:none}
+.nc-drop:has(:checked) use{filter:drop-shadow(4px 0 0 var(--pillar-deep)) drop-shadow(-4px 0 0 var(--pillar-deep)) drop-shadow(0 4px 0 var(--pillar-deep)) drop-shadow(0 -4px 0 var(--pillar-deep))}
+.nc-drop:has(:focus-visible) use{filter:drop-shadow(5px 0 0 var(--ink)) drop-shadow(-5px 0 0 var(--ink)) drop-shadow(0 5px 0 var(--ink)) drop-shadow(0 -5px 0 var(--ink))}
+.nc-drop-tip{position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:max-content;max-width:min(20rem,calc(100vw - 2 * var(--gutter)));padding:8px 10px;border-radius:var(--radius-control);background:var(--ink);color:#fff;font-size:12px;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .18s ease-out}
+.nc-drop svg:has(use:hover)~.nc-drop-tip,.nc-drop:has(:focus-visible) .nc-drop-tip{opacity:1;visibility:visible}
 .nc-trail{@apply sticky top-0 z-10 transition-[top] duration-300 ease-out}
 .site-header:not([data-nav-hidden])~main .nc-trail{top:var(--header-h)}
 /* Keyboard focus is never hidden behind the header, nor, inside the explorer, behind the header and the trail. */

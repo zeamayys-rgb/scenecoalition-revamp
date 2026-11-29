@@ -138,11 +138,19 @@ function Filters({ sel, group }: { sel: Selection; group: string }) {
   return <div className="nc-side grid flex-none gap-6 xl:w-88">
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className={legend}>{t.explorer.group}</legend>
-      <div className="grid grid-cols-3 gap-2">
-        {pillars.map((p) => <label key={p.id} data-pillar={p.id} className={`${option} justify-center`}>
-          <input className="sr-only" type="radio" name={`${group}-group`} checked={p === sel.pillar} onChange={() => go(select(criteriaOf(p)[0].subCriteria[0], sel.arc))} />
-          <span className="size-3 flex-none rounded-full bg-pillar" aria-hidden="true" />{p.label}
-        </label>)}
+      {/* The group filter is the coalition's emblem: one drop per group. A drop is grey until it is pointed at or chosen; the chosen one
+          also gets an outline in its group's deep shade and its name beside the emblem, so colour is never the only cue. Each drop is a
+          radio button, and its tooltip is the group's overview. Only the drop's own shape takes the pointer (globals.css, .nc-drop). */}
+      <div className="flex items-center gap-4">
+        <div className="relative size-44 flex-none">
+          {pillars.map((p) => <label key={p.id} data-pillar={p.id} className="nc-drop">
+            <input className="sr-only" type="radio" name={`${group}-group`} aria-describedby={`${group}-tip-${p.id}`} checked={p === sel.pillar} onChange={() => go(select(criteriaOf(p)[0].subCriteria[0], sel.arc))} />
+            <span className="sr-only">{p.label}</span>
+            <svg viewBox="0 0 420 420" aria-hidden="true"><use href={`/images/products/nbs-criteria-overview.svg#${p.id}`} /></svg>
+            <span role="tooltip" id={`${group}-tip-${p.id}`} className="nc-drop-tip" {...EN}><strong className="block">{p.label}</strong>{p.overview}</span>
+          </label>)}
+        </div>
+        <p className="m-0 flex items-center gap-2 text-sm font-semibold" data-pillar={sel.pillar.id}><span className="size-3 flex-none rounded-full bg-pillar" aria-hidden="true" />{sel.pillar.label}</p>
       </div>
     </fieldset>
 

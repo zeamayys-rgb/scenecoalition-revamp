@@ -14,9 +14,11 @@ The brief that this was built from is `docs/nbs-criteria-brief/NBS-CRITERIA-MODU
 | `lib/products.ts` | One entry per product: logo, in-page links, primary action. Drives the header and the "Other Product" switcher. |
 | `app/(frontend)/products/nbs-criteria/page.tsx` | The page: hero (What), Why, the "How it works" primer, Who, closing download. Server-rendered. |
 | `app/(frontend)/products/nbs-criteria/Explorer.tsx` | The explorer: filters, trail, detail panel, arc rows, Criterion 5 state, disclosures. The only client code. |
+| `app/(frontend)/products/nbs-criteria/ArcLevels.tsx` | The primer's arc list and its half-circle. Client code: choosing an arc shows that arc's activities on the rings. |
 | `app/(frontend)/products/nbs-criteria/Fan.tsx` | The half-circle fan, which is also the arc selector. |
-| `app/(frontend)/products/nbs-criteria/strings.ts` | Interface text, in English. |
+| `app/(frontend)/products/nbs-criteria/strings.ts` | Interface text, in English, and `arcShort`: the short labels the primer's half-circle uses for long arc activities. |
 | `public/products/nbs-criteria/NbS-Criteria-v1.0.pdf` | The publication, compressed for the web. |
+| `public/images/products/nbs-criteria-overview.svg` | The publication's artwork for the three circles: the three faint marks and the emblem in the middle. |
 | `app/(frontend)/globals.css` | Criterion colour tokens, and a short block at the end for product pages and the explorer. |
 
 ## How the content is organised
@@ -51,6 +53,11 @@ Other choices worth knowing:
 - **The URL is the explorer's state**: `?c=1A&arc=A`. A view can be linked and the Back button works. Unknown values fall back to the default.
 - **The default view is in the static HTML.** The explorer reads the URL with `useSearchParams`, inside a `<Suspense>` whose fallback is the default view. So the page is static, and the default view shows before, or without, JavaScript.
 - **Selection is never shown by colour alone.** People and Climate are under 3:1 against their tints and against white, so a selected option or wedge also gets an ink ring, and the selected arc letter sits in an ink disc.
+- **The three circles follow the publication's "Overview of the Criterion" graphic** (printed p.42–43): base-colour fills, interlocked so that People lies over Nature, Nature over Climate and Climate over People, with the emblem in the middle and a "Criterion" badge on each number. The circles are plain SVG; their geometry is one constant, `VENN`, in `page.tsx`. The text is HTML placed over them by eye (`PLACE` and `ROW` in the same file), so a change to `VENN` or to the type sizes means placing it again.
+- **The text on the circles is white and each number is its group's colour, as printed.** The circles are the base colours. White is under AA on them, so on hover or keyboard focus a criterion title gets a highlight in the group's deep shade (`--nature-deep`, `--people-deep`, `--climate-deep`: the same hue, one shade darker), which sweeps from the first word to the last in half a second. The numbers use the deep shade too. The People mark is drawn at 20%, not the printed 40%, so text stays readable where it crosses it. The cards below 1280px keep the base colour on the number discs, with `--forest` numbers.
+- **The sub-criterion panels beside the printed circles are not rebuilt.** Sub-criteria appear in the explorer, not in the primer.
+- **The circles show from a 1280px-wide screen**, at a fixed 860 by 900px. Below that the three groups are cards.
+- **The artwork was traced.** The PDF holds the graphic only as a picture (2449 by 1754px), so the emblem and the three marks were traced from it into `nbs-criteria-overview.svg`, which is drawn on the same 860 by 900 grid as the circles.
 - **The fan is plain SVG**, with no chart library. All of its geometry is one constant, `FAN`, in `Fan.tsx`.
 - **Under 768px, and in print**, the fan gives way to six arc rows that open in place.
 
@@ -73,7 +80,7 @@ npm run build        # needs the local Postgres running: the sitemap reads the C
 
 ## Contrast
 
-Every text and background pair on the page meets WCAG AA.
+Every text and background pair on the page meets WCAG AA, except the white text on the three circles (second table).
 
 | Text | Background | Where | Ratio |
 |---|---|---|---|
@@ -89,12 +96,12 @@ Every text and background pair on the page meets WCAG AA.
 | `--muted` | `--surface-2` | Primer and Who secondary text | 4.72:1 |
 | `--primary` | `--surface-2` | Arc letters in the primer | 6.68:1 |
 | `--primary` | white | "Read more", active header link | 6.92:1 |
-| `--ink` | `--nature-tint` | Nature circle, selected option, Enhanced column | 14.24:1 |
-| `--ink` | `--people-tint` | People circle, selected option, Enhanced column | 12.35:1 |
-| `--ink` | `--climate-tint` | Climate circle, selected option, Enhanced column, Criterion 5 note | 13.59:1 |
-| `--forest` | `--nature` | Number discs, code chip, hub, selected wedge (large text) | 4.92:1 |
-| `--forest` | `--people` | The same, for People (large text) | 8.27:1 |
-| `--forest` | `--climate` | The same, for Climate (large text) | 7.05:1 |
+| `--ink` | `--nature-tint` | Selected option, Enhanced column | 14.24:1 |
+| `--ink` | `--people-tint` | The same, for People | 12.35:1 |
+| `--ink` | `--climate-tint` | The same, for Climate, and the Criterion 5 note | 13.59:1 |
+| `--forest` | `--nature` | Number discs on the cards, code chip, hub, selected wedge | 4.92:1 |
+| `--forest` | `--people` | The same, for People | 8.27:1 |
+| `--forest` | `--climate` | The same, for Climate | 7.05:1 |
 | white | `--ink` | Selected arc letter, header tooltip | 15.33:1 |
 | `--muted` | `--surface-3` | "Not covered" on the neutral wedge | 4.57:1 |
 | white | `--primary` | Header Download button, closing heading | 6.92:1 |
@@ -102,9 +109,22 @@ Every text and background pair on the page meets WCAG AA.
 | `--ink` | `--primary-tint` | "Minimum" ring label in the primer | 13.99:1 |
 | `--primary-deep` | `--primary-tint` | ICVCM link | 9.09:1 |
 
+**The three circles (1280px and wider).** White text on each group's base colour, as printed. On hover or focus a criterion title sits on the deep shade. The number is in the deep shade on a white disc.
+
+| Text | Background | Where | Ratio |
+|---|---|---|---|
+| white | `--nature` | Heading (36px), criterion title (14px), curved word | 3.67:1 |
+| white | `--climate` | The same, for Climate | 2.56:1 |
+| white | `--people` | The same, for People | 2.18:1 |
+| white | `--nature-deep` | Criterion title on hover or focus; the number has the same ratio on its disc | 4.95:1 |
+| white | `--climate-deep` | The same, for Climate | 3.77:1 |
+| white | `--people-deep` | The same, for People | 3.16:1 |
+
+At rest, only the Nature heading meets AA (large text, 3:1). The 14px titles are under 4.5:1 on all three circles, and the People and Climate headings are under 3:1. This is the owner's choice (29 November 2026), after darker fills were tried: the publication's colours come first here. `--forest` text would pass on all three.
+
 ## Open items
 
 - **Content sign-off.** The What, Why, How and Who copy (`page` in the JSON) and the Climate overview were drafted from the PDF. The interface text in `strings.ts` was written for the build. Both are marked `TODO(content)`.
 - **Indonesian.** Not built: the site has no translation mechanism yet.
 - **Download counts.** The CMS analytics screen counts only files uploaded to the CMS, so downloads of this PDF are not counted.
-- **Images.** The hero has no image and the page uses the site's default social image. Both are marked `TODO(design)`.
+- **Images.** The hero has no image and the page uses the site's default social image. The artwork on the three circles was traced from the PDF's page image and should be replaced by the designer's vector file when there is one. All three are marked `TODO(design)`.

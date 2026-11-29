@@ -2,9 +2,11 @@ import { statSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import { Download } from 'lucide-react';
-import { arcs, audiences, counts, criteriaOf, levels, meta, page, pillars } from '@/lib/nbs-criteria';
+import { audiences, counts, criteriaOf, meta, page, pillars } from '@/lib/nbs-criteria';
+import type { PillarId } from '@/lib/nbs-criteria';
 import { CRITERIA_PDF, products } from '@/lib/products';
 import { Shell } from '../../components';
+import ArcLevels from './ArcLevels';
 import Explorer, { SelectLink } from './Explorer';
 import { t } from './strings';
 
@@ -16,14 +18,35 @@ const pdfMegabytes = Math.round(statSync(path.join(process.cwd(), 'public', CRIT
 const tip = products.find((p) => p.slug === 'criteria')!.action!.tip;
 
 const downloadIcon = <Download className="mr-2 size-4" aria-hidden="true" />;
+// TODO(design): traced from the page image in the PDF, which holds the overview graphic only as a picture. Replace with the designer's vector file when there is one.
+const OVERVIEW_ART = '/images/products/nbs-criteria-overview.svg';
 
-// The small half-circle in the primer: hub, inner ring, outer ring. Units are the SVG's own; this is its only geometry.
-const RINGS = { width: 320, height: 168, cx: 160, cy: 160, hub: 36, inner: 94, outer: 152 };
-const halfRing = (from: number, to: number) => `M${RINGS.cx - to} ${RINGS.cy}A${to} ${to} 0 0 1 ${RINGS.cx + to} ${RINGS.cy}L${RINGS.cx + from} ${RINGS.cy}A${from} ${from} 0 0 0 ${RINGS.cx - from} ${RINGS.cy}Z`;
+// The three circles, laid out as in the publication's "Overview of the Criterion" graphic. Units are the SVG's own; this is its only geometry.
+// Each centre is one radius from the other two, so every circle passes through the other two centres.
+const VENN = { width: 860, height: 900, r: 300, disc: 128 }; // disc: the white one in the middle. It must stay above 0.423 × r to hide where the circles swap.
+const TURN: Record<PillarId, number> = { people: 0, nature: 120, climate: 240 }; // where each circle sits round the middle, in degrees
+type Point = { x: number; y: number };
+const polar = (from: Point, degrees: number, distance: number): Point => ({ x: from.x + distance * Math.cos((degrees * Math.PI) / 180), y: from.y - distance * Math.sin((degrees * Math.PI) / 180) });
+const xy = ({ x, y }: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+const reach = VENN.r / Math.sqrt(3); // from the middle to each centre
+const middle = { x: VENN.r + reach / 2, y: VENN.height / 2 };
+const centre = (turn: number) => polar(middle, turn, reach);
+// The publication interlocks the circles: People lies over Nature, Nature over Climate, Climate over People.
+// So each circle is drawn a second time without the part its neighbour covers. The line between the two arcs runs under the white disc.
+const uncovered = (turn: number) => {
+  const own = centre(turn), over = centre(turn - 120), start = xy(polar(own, turn - 90, VENN.r));
+  return `M${start}A${VENN.r} ${VENN.r} 0 1 0 ${xy(polar(own, turn + 180, VENN.r))}L${xy(polar(over, turn + 60, VENN.r))}A${VENN.r} ${VENN.r} 0 0 1 ${start}Z`;
+};
+// The word that curves round each number, as the publication prints it: an arc from 8 o'clock to 2 o'clock, in the badge's own units.
+const BADGE = { box: 86, r: 29 };
+const badgeArc = `M${xy(polar({ x: BADGE.box / 2, y: BADGE.box / 2 }, 205, BADGE.r))}A${BADGE.r} ${BADGE.r} 0 0 1 ${xy(polar({ x: BADGE.box / 2, y: BADGE.box / 2 }, 35, BADGE.r))}`;
+// Where each group's text sits on its circle, and each criterion's indent and width. Placed by eye so every line stays inside
+// the visible part of its circle: change VENN or the type sizes and these need placing again.
+const PLACE: Record<PillarId, string> = { nature: '@6xl:left-23 @6xl:top-38', people: '@6xl:left-108 @6xl:top-53', climate: '@6xl:left-16 @6xl:top-158' };
+const ROW: Record<number, string> = { 1: '@6xl:-ml-14 @6xl:w-64', 2: '@6xl:ml-16 @6xl:w-72', 3: '@6xl:ml-37 @6xl:w-62', 4: '@6xl:ml-49 @6xl:w-52', 5: '@6xl:ml-5 @6xl:w-116', 6: '@6xl:ml-16 @6xl:w-91' };
 
 // "How it works": the criteria, the arcs and the two levels, each in one glance, before the explorer asks for a choice.
 function Primer() {
-  const [minimum, enhanced] = levels;
   const partHeading = 'm-0 font-display text-3xl font-semibold';
   const partIntro = 'mb-8 mt-3 max-w-3xl text-muted-foreground';
   return <section aria-labelledby="how-title" className="section bg-surface-2">
@@ -32,61 +55,45 @@ function Primer() {
       <p className="mb-0 mt-6 text-lead text-muted-foreground">{page.how.lead}</p>
     </div>
 
-    {/* The criteria: the PDF's "Overview of the Criterion" graphic, rebuilt. Three overlapping circles on wide screens, three cards below that.
-        Text sits on the tint, never on the base colour; the base colour is the ring and the number discs. */}
+    {/* The criteria: the PDF's "Overview of the Criterion" graphic, rebuilt. Three interlocked circles on wide screens, three cards below that.
+        On the circles the text is white and each number is its group's colour, as printed. The fills are the base colours, where white is
+        under AA (the owner's choice, see DECISIONS.md). On hover or focus a criterion title gets a highlight in the group's deep shade,
+        which sweeps from its first word to its last. The cards keep forest numbers and an underline on hover. */}
     <div className="mt-[var(--heading-gap)] @container">
       <h3 className={partHeading}>{t.primer.criteria.heading}</h3>
       <p className={partIntro}>{page.how.points?.[0]} {page.how.points?.[1]} {t.primer.criteria.hint}</p>
-      <ul className="m-0 grid list-none gap-4 p-0 @3xl:grid-cols-3 @6xl:-mx-8 @6xl:max-w-7xl @6xl:gap-0" lang="en">
-        {pillars.map((pillar) => <li key={pillar.id} data-pillar={pillar.id} className="rounded-card border border-t-4 border-line border-t-pillar bg-surface p-6 @6xl:-mx-5 @6xl:flex @6xl:aspect-square @6xl:flex-col @6xl:justify-center @6xl:rounded-full @6xl:border-4 @6xl:border-pillar @6xl:bg-pillar-tint @6xl:px-16 @6xl:py-0 @6xl:mix-blend-multiply">
-          <h4 className="m-0 font-display text-2xl font-semibold">{pillar.heading}</h4>
-          <ul className="m-0 mt-4 grid list-none gap-3 p-0">
-            {criteriaOf(pillar).map((c) => <li key={c.id}>
-              <SelectLink criterion={c.id} className="group flex items-start gap-3 rounded-control">
-                <span className="flex size-9 flex-none items-center justify-center rounded-full bg-pillar font-display text-xl font-semibold leading-none text-forest" aria-hidden="true">{c.id}</span>
-                <span className="text-sm leading-snug group-hover:underline"><span className="sr-only">{t.criterion(c.id)}: </span>{c.title}</span>
-              </SelectLink>
-            </li>)}
-          </ul>
-        </li>)}
-      </ul>
-    </div>
-
-    {/* The progression arcs. An arc is known by its letter and name; arcs carry no colour of their own. */}
-    <div className="mt-20">
-      <h3 className={partHeading}>{t.primer.arcs.heading}</h3>
-      <p className={partIntro}>{page.how.points?.[2]} {t.primer.arcs.hint}</p>
-      <ol className="m-0 grid list-none gap-x-10 border-b border-line p-0 md:grid-cols-2 xl:grid-cols-3" lang="en">
-        {arcs.map((arc) => <li key={arc.id} className="border-t border-line">
-          <SelectLink arc={arc.id} className="group flex h-full items-start gap-4 py-5">
-            <span className="w-8 flex-none font-display text-4xl font-semibold leading-none text-primary" aria-hidden="true">{arc.id}</span>
-            <span>
-              <strong className="block font-semibold group-hover:underline"><span className="sr-only">{t.arc(arc.id)}: </span>{arc.name}</strong>
-              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{arc.summary}</span>
-            </span>
-          </SelectLink>
-        </li>)}
-      </ol>
-    </div>
-
-    {/* The two levels, with the half-circle the explorer uses: inner ring Minimum, outer ring Enhanced. */}
-    <div className="mt-20">
-      <h3 className={partHeading}>{t.primer.levels.heading}</h3>
-      <div className="mt-8 grid items-center gap-x-16 gap-y-8 md:grid-cols-[auto_1fr]">
-        <svg className="w-full max-w-xs" viewBox={`0 0 ${RINGS.width} ${RINGS.height}`} role="img" aria-label={t.primer.levels.diagram}>
-          <path className="fill-primary" d={halfRing(RINGS.inner, RINGS.outer)} />
-          <path className="fill-primary-tint stroke-surface stroke-2" d={halfRing(RINGS.hub, RINGS.inner)} />
-          <text className="fill-surface text-sm font-semibold" x={RINGS.cx} y={RINGS.cy - (RINGS.inner + RINGS.outer) / 2} textAnchor="middle" dominantBaseline="central">{enhanced.label}</text>
-          <text className="fill-ink text-sm font-semibold" x={RINGS.cx} y={RINGS.cy - (RINGS.hub + RINGS.inner) / 2} textAnchor="middle" dominantBaseline="central">{minimum.label}</text>
+      <div className="relative @6xl:mx-auto @6xl:h-225 @6xl:w-215">
+        <svg className="absolute inset-0 hidden size-full @6xl:block" viewBox={`0 0 ${VENN.width} ${VENN.height}`} aria-hidden="true">
+          {pillars.map((pillar) => <circle key={pillar.id} data-pillar={pillar.id} className="fill-pillar" cx={centre(TURN[pillar.id]).x.toFixed(1)} cy={centre(TURN[pillar.id]).y.toFixed(1)} r={VENN.r} />)}
+          {pillars.map((pillar) => <path key={pillar.id} data-pillar={pillar.id} className="fill-pillar" d={uncovered(TURN[pillar.id])} />)}
+          <circle className="fill-surface" cx={middle.x.toFixed(1)} cy={middle.y} r={VENN.disc} />
+          {/* The publication's artwork, drawn on this same grid: the three faint marks and the emblem in the middle. */}
+          <image href={OVERVIEW_ART} width={VENN.width} height={VENN.height} />
         </svg>
-        <dl className="m-0 grid max-w-2xl gap-6" lang="en">
-          {levels.map((level) => <div key={level.id} className="border-t border-line pt-4">
-            <dt className="font-display text-2xl font-semibold">{level.label}</dt>
-            <dd className="m-0 mt-1 text-muted-foreground">{level.meaning}</dd>
-          </div>)}
-        </dl>
+        <ul className="m-0 grid list-none gap-4 p-0 @3xl:grid-cols-3 @6xl:block" lang="en">
+          {pillars.map((pillar) => <li key={pillar.id} data-pillar={pillar.id} className={`rounded-card border border-t-4 border-line border-t-pillar bg-surface p-6 @6xl:absolute @6xl:border-0 @6xl:bg-transparent @6xl:p-0 @6xl:text-surface ${PLACE[pillar.id]}`}>
+            <h4 className="m-0 font-display text-2xl font-semibold @6xl:text-4xl">{pillar.heading}</h4>
+            <ul className="m-0 mt-4 grid list-none gap-3 p-0 @6xl:mt-6 @6xl:gap-4">
+              {criteriaOf(pillar).map((c) => <li key={c.id} className={ROW[c.id]}>
+                <SelectLink criterion={c.id} className="group flex items-start gap-3 rounded-control @6xl:-m-3 @6xl:items-center @6xl:p-3">
+                  <span className="relative flex size-9 flex-none items-center justify-center rounded-full bg-pillar font-display text-xl font-semibold leading-none text-forest @6xl:size-11 @6xl:bg-surface @6xl:text-3xl @6xl:text-pillar-deep" aria-hidden="true">
+                    {c.id}
+                    <svg className="absolute -inset-4 hidden overflow-visible @6xl:block" viewBox={`0 0 ${BADGE.box} ${BADGE.box}`}>
+                      <path id={`nc-badge-${c.id}`} className="fill-none" d={badgeArc} />
+                      <text className="fill-surface font-sans text-xs font-semibold uppercase tracking-widest" textAnchor="middle"><textPath href={`#nc-badge-${c.id}`} startOffset="50%">{t.explorer.criterion}</textPath></text>
+                    </svg>
+                  </span>
+                  <span className="text-sm leading-snug group-hover:underline @6xl:group-hover:no-underline"><span className="sr-only">{t.criterion(c.id)}: </span><span className="from-pillar-deep to-pillar-deep bg-no-repeat @6xl:-mx-1 @6xl:rounded-sm @6xl:bg-linear-to-r @6xl:bg-size-[0%_100%] @6xl:px-1 @6xl:py-0.5 @6xl:transition-[background-size] @6xl:duration-500 @6xl:ease-in @6xl:group-hover:bg-size-[100%_100%] @6xl:group-focus-visible:bg-size-[100%_100%]">{c.title}</span></span>
+                </SelectLink>
+              </li>)}
+            </ul>
+          </li>)}
+        </ul>
       </div>
     </div>
+
+    {/* The progression arcs beside the two levels: client code, because choosing an arc redraws the half-circle. */}
+    <ArcLevels heading={partHeading} intro={partIntro} introText={page.how.points?.[2] ?? ''} />
 
     <p className="mb-0 mt-20 font-display text-3xl font-semibold">{t.primer.handover}</p>
   </section>;

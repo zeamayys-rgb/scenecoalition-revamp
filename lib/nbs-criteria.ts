@@ -14,8 +14,8 @@ export type Criterion = {
   id: number; pillar: PillarId; title: string; intro: string; subCriteria: SubCriterion[];
   noTableNote?: string; relatedArcs?: { arc: ArcId; text: string }[]; // Criterion 5 only: it has no arc tables
 };
-export type Pillar = { id: PillarId; label: string; heading: string; criteria: number[]; arcNote?: string; safeguards: string[]; exampleIndicators: string[] };
-export type Arc = { id: ArcId; name: string; summary: string };
+export type Pillar = { id: PillarId; label: string; heading: string; overview: string; criteria: number[]; arcNote?: string; safeguards: string[]; exampleIndicators: string[] };
+export type Arc = { id: ArcId; name: string; summary: string } & Cell; // minimum, enhanced: the arc's own activities (its overview page in the PDF)
 type Copy = { heading: string; lead: string; points?: string[] };
 type Data = {
   meta: { title: string; shortName: string; version: string };
@@ -30,6 +30,18 @@ export const { meta, levels, pillars, arcs, criteria, audiences, page } = raw as
 const cells = criteria.flatMap((c) => c.subCriteria.flatMap((s) => Object.values(s.arcs ?? {})));
 
 // The structure of the Criteria, counted from the data. These are the only numbers the page shows.
+// Where the publication's half-circle for each arc is cut into its activities, per level, measured from the PDF's arc pages
+// (0 is the left end of the base line, 1 the right end). The cuts are not even: an Enhanced activity sits over the Minimum
+// activities it builds on, so the two rings share cut lines. One cut fewer than the level has activities.
+export const arcCuts: Record<ArcId, Record<LevelId, number[]>> = {
+  A: { minimum: [0.155, 0.4, 0.56, 0.715], enhanced: [0.4, 0.715] },
+  B: { minimum: [0.185, 0.35, 0.64], enhanced: [0.35, 0.64, 0.82] },
+  C: { minimum: [0.5], enhanced: [0.5] },
+  D: { minimum: [], enhanced: [0.5] },
+  E: { minimum: [0.255, 0.5, 0.755], enhanced: [0.5, 0.755] },
+  F: { minimum: [0.73], enhanced: [0.19, 0.36, 0.545, 0.73] },
+};
+
 export const counts = {
   groups: pillars.length,
   criteria: criteria.length,

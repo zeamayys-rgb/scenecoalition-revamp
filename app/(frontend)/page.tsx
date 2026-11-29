@@ -15,12 +15,12 @@ const testimonials = [
   { quote: 'NbS Tool will help processing and collecting data, so it would be better documented for related stakeholders who will manage sustainable social forestry after the permit.', name: 'Dedi Permana', role: 'Executive Director, Hutan Kita Institute (HaKI) · Indonesia', image: '/images/testimonials/dedi.jpg' },
 ] as const;
 const funderLogos = [
-  { src: '/images/funders/google.png', alt: 'Google.org' },
-  { src: '/images/funders/bcg.png', alt: 'Boston Consulting Group' },
   { src: '/images/funders/uk-mission-to-asean.png', alt: 'United Kingdom Mission to ASEAN' },
-  { src: '/images/funders/tsf-1.png', alt: 'The Silent Foundation' },
   { src: '/images/funders/ukid.png', alt: 'UK International Development' },
+  { src: '/images/funders/google.png', alt: 'Google.org' },
+  { src: '/images/funders/tsf-1.png', alt: 'The Silent Foundation' },
   { src: '/images/funders/ubs.png', alt: 'UBS Optimus Foundation' },
+  { src: '/images/funders/bcg.png', alt: 'Boston Consulting Group' },
 ] as const;
 const impactFigures = [
   { target: 2310, label: 'Registered users on NbS Tool' },

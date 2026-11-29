@@ -24,8 +24,10 @@ Nature, People and Climate each have a base colour and a tint, sampled from the 
 | Climate | 5, 6 | `--climate` `#1eaee1` | `--climate-tint` `#dbf6fd` | `bg-climate`, `bg-climate-tint` |
 
 - `data-pillar="nature|people|climate"` on any element sets `--pillar` and `--pillar-tint` for everything inside it, so one component can be drawn in any group's colour with `bg-pillar`, `border-pillar`, `fill-pillar-tint` and so on.
-- White text on the bases fails AA (3.67:1 on Nature, 2.18:1 on People, 2.56:1 on Climate). The bases are for fills, borders, graphics and large type. Body text sits on white or on a tint, in `--ink`.
-- Text on a base fill is `--forest` and large (4.92:1 on Nature, 8.27:1 on People, 7.05:1 on Climate).
+- White text on the bases fails AA (3.67:1 on Nature, 2.18:1 on People, 2.56:1 on Climate). The bases are for fills, borders and graphics. Body text sits on white or on a tint, in `--ink`.
+- Text on a base fill is `--forest`, never white: 4.92:1 on Nature, 8.27:1 on People, 7.05:1 on Climate, so it passes AA at any size.
+- A base colour is not a text colour on white either: the same three failing ratios apply.
+- **Deep shades, for a fill that carries white text**: `--nature-deep` `#02805b` (white is 4.95:1), `--people-deep` `#d17d01` (3.16:1), `--climate-deep` `#048eb9` (3.77:1). Same hue as the base, one shade darker. Classes `bg-nature-deep` and so on, and `fill-pillar-deep` or `text-pillar-deep` inside a `data-pillar` element. On the NbS Criteria page they colour the numbers on the three circles, and the highlight that sweeps behind a criterion title on hover or focus. The circles themselves are the base colours with white text, as printed: an exception to the rule above, chosen by the owner, and under AA for the 14px titles. People deep and Climate deep pass AA for large text only: at 14px they are short of 4.5:1 (`#ac6600` and `#047aa1` would pass).
 - `--muted` text fails AA on the People and Climate tints (3.94:1 and 4.34:1). Use `--ink` on a tint.
 - A base next to its tint, or next to white, is under 3:1 for People and Climate. So a selected state is never shown by colour alone: it also gets an ink ring or border.
 - Every group is also named in text and every criterion carries its number.
@@ -75,7 +77,7 @@ GSAP is available for future orchestrated motion. Current motion is restrained t
 - Existing site CSS lives in `@layer components`, so Tailwind utilities override it.
 - Values the site used to inherit from browser defaults are now explicit: heading weight 700, paragraph margins `1em`, base line height `normal`.
 - H1: one size on every page, `--h1` / `text-h1` = `clamp(2.5rem, 6.4vw, 5.75rem)` (40px phones → 92px desktop). Width rules stay per context: home hero `40vw` (none ≤900px), inner page heroes `13ch`.
-- Colours: Tailwind's default palette is removed (`--color-*: initial`); only SCeNe tokens exist as colour classes. The NbS Tool V3 semantic ramps still need to be added as tokens before status colours are used. The criterion colours are tokens: `nature`, `nature-tint`, `people`, `people-tint`, `climate`, `climate-tint`, plus `pillar` and `pillar-tint` inside a `data-pillar` element.
+- Colours: Tailwind's default palette is removed (`--color-*: initial`); only SCeNe tokens exist as colour classes. The NbS Tool V3 semantic ramps still need to be added as tokens before status colours are used. The criterion colours are tokens: `nature`, `nature-tint`, `nature-deep` and the same three for `people` and `climate`, plus `pillar`, `pillar-tint` and `pillar-deep` inside a `data-pillar` element.
 - In development, the stylesheet picks up new Tailwind classes only when `globals.css` itself changes, and a rebuild takes about ten seconds. If a new class has no effect, save `globals.css` once and wait.
 - Migration: new work uses Tailwind utilities; existing component classes (`.button`, `.section`, `.page-hero` …) stay until they need changing.
 - Reference page: `/design-system` (noindex, not linked from navigation).

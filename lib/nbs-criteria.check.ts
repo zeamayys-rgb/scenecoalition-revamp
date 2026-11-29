@@ -1,6 +1,7 @@
 // Self-check for the NbS Criteria data and the explorer's URL selection: npx tsx lib/nbs-criteria.check.ts
 import assert from 'node:assert/strict';
-import { arcs, audiences, counts, criteria, criteriaOf, page, parseSelection, pillars, toQuery } from './nbs-criteria';
+import { arcShort } from '../app/(frontend)/products/nbs-criteria/strings';
+import { arcCuts, arcs, audiences, counts, criteria, criteriaOf, page, parseSelection, pillars, toQuery } from './nbs-criteria';
 
 // Totals in the publication: 18 sub-criteria, 63 arc tables, 269 activities.
 assert.deepEqual(counts, { groups: 3, criteria: 6, subCriteria: 18, arcs: 6, levels: 2, tables: 63, activities: 269 });
@@ -43,5 +44,14 @@ for (const k of ['what', 'why', 'who'] as const) {
   for (const s of [page[k].lead, ...(page[k].points ?? [])]) assert.ok(words(s) <= 40, `${k}: "${s.slice(0, 40)}…" is over 40 words`);
 }
 assert.equal(audiences.length, 3);
+
+// The primer's short labels: one per arc activity, same level, and a short activity is kept as printed.
+for (const arc of arcs) for (const level of ['minimum', 'enhanced'] as const) {
+  assert.equal(arcShort[arc.id][level].length, arc[level].length, `arc ${arc.id} ${level}: one short label per activity`);
+  const cuts = arcCuts[arc.id][level];
+  assert.equal(cuts.length, arc[level].length - 1, `arc ${arc.id} ${level}: one cut fewer than activities`);
+  assert.ok([0, ...cuts, 1].every((c, i, all) => i === 0 || c > all[i - 1]), `arc ${arc.id} ${level}: cuts run left to right`);
+  arc[level].forEach((full, i) => { if (full.length <= 45) assert.equal(arcShort[arc.id][level][i], full, `arc ${arc.id} ${level} ${i + 1}: kept as printed`); });
+}
 
 console.log('nbs criteria: ok');
