@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState, useSyncExternalStore } from 'react';
+import { Check, Link as LinkIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { track } from '@/lib/track';
 
 // Small client pieces of the detail pages. Each one works as a plain link or image without JavaScript.
@@ -23,9 +25,9 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 export function CopyLink({ className }: { className: string }) {
   const [copied, setCopied] = useState(false);
   return <>
-    <button type="button" className={className} onClick={async () => {
+    <Button type="button" variant="outline" size="icon" className={className} aria-label="Copy link" title={copied ? 'Link copied' : 'Copy link'} onClick={async () => {
       try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* clipboard blocked */ }
-    }}>{copied ? 'Link copied' : 'Copy link'}</button>
+    }}>{copied ? <Check aria-hidden="true" /> : <LinkIcon aria-hidden="true" />}</Button>
     <span role="status" className="sr-only">{copied ? 'Link copied' : ''}</span>
   </>;
 }
