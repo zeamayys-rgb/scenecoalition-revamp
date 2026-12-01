@@ -144,7 +144,8 @@ export default function Directory({ d, path, params, title, intro, crumb, childr
         <Image src="/images/knowledge-hub-weaving.jpg" alt="Two women in woven traditional dress working at a loom." fill loading="eager" sizes="(max-width: 767px) 1px, 52vw" className="object-cover object-[50%_20%] brightness-110 contrast-[.85] grayscale" />
         {/* High-key wash: fades to the header's white on the left, and stays lightly veiled across the rest. */}
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,var(--surface)_0%,rgb(255_255_255/.97)_10%,rgb(255_255_255/.88)_20%,rgb(255_255_255/.72)_30%,rgb(255_255_255/.54)_40%,rgb(255_255_255/.38)_50%,rgb(255_255_255/.27)_62%,rgb(255_255_255/.2)_78%,rgb(255_255_255/.18)_100%)]" />
-        <figcaption className="absolute bottom-2 right-3 rounded-control bg-surface/85 px-2 py-0.5 text-xs text-ink">© RECOFTC</figcaption>
+        {/* Credit in the same plain style as the About and NbS Criteria photo credits. Those sit on dark photos; this one is washed light, so a short dark fade in the corner keeps the light text readable. */}
+        <figcaption className="absolute bottom-0 right-0 bg-[radial-gradient(ellipse_at_bottom_right,rgb(38_38_38/.85)_25%,transparent_72%)] pb-3 pl-28 pr-4 pt-12 text-xs text-on-dark-muted">Image © RECOFTC</figcaption>
       </figure>
     </header>
     {children}

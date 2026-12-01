@@ -1,0 +1,226 @@
+/* ASEAN Knowledge Hub. Every rule is scoped to the .asean wrapper (layout.tsx) and every class starts with ak-, so nothing here
+   can reach a SCeNe page and no SCeNe class can be picked up by accident. Colours and fonts come from tokens.ts. */
+
+.asean{min-height:100dvh;background:var(--surface);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6}
+/* Undo the SCeNe site's global heading and paragraph rules (letter-spacing, padding, condensed display face). */
+.asean :where(h1,h2,h3,h4){margin:0;padding:0;font-family:var(--display);letter-spacing:0;text-transform:none;color:inherit;max-width:none}
+.asean :where(p){margin:0;line-height:1.6}
+.asean h1{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.25}
+.asean h2{font-size:28px;font-weight:700;line-height:1.2}
+.asean h3{font-size:22px;font-weight:700;line-height:1.3}
+.asean h4{font-size:18px;font-weight:600;line-height:1.35}
+.asean :focus-visible{outline:3px solid var(--accent-blue);outline-offset:2px}
+.asean :is(.ak-band,.ak-footer,.ak-ticker) :focus-visible{outline-color:#fff}
+
+.ak-wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.ak-small{font-size:14px}
+.ak-meta{font-size:13px;color:var(--muted)}
+
+/* Header: white bar, wordmark left, bold uppercase navigation. */
+.ak-header{border-bottom:1px solid var(--line);background:var(--surface)}
+.ak-header .ak-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:16px}
+.ak-brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2;color:var(--primary)}
+.ak-brand span{display:flex;flex-direction:column}
+.ak-brand img{flex:none;width:48px;height:48px}
+.ak-brand small{font-family:var(--text);font-weight:400;font-size:12px;color:var(--muted)}
+.ak-nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;list-style:none}
+.ak-nav a{display:block;padding-block:8px;font-size:13px;font-weight:700;text-transform:uppercase;border-bottom:2px solid transparent}
+.ak-nav a:hover,.ak-nav a[aria-current]{color:var(--primary-mid);border-bottom-color:var(--primary-mid)}
+
+/* Title band and the two-part strip that sits on its top edge. */
+.ak-band{background:var(--primary);color:#fff;padding-block:clamp(40px,6vw,72px)}
+.ak-band--bright{background:var(--accent-blue)}
+.ak-band p{max-width:60ch;margin-top:12px;color:var(--on-dark-muted)}
+.ak-band--bright p{color:#fff}
+.ak-ticker{display:flex;flex-wrap:wrap;font-family:var(--display);font-size:20px;color:#fff}
+.ak-ticker>*{padding:8px 24px}
+.ak-ticker>:first-child{background:var(--accent-red-deep);font-weight:600}
+.ak-ticker>:last-child{flex:1;background:var(--primary-deep)}
+
+/* Section heading with the short rule under it, as on the asean.org front page. */
+.ak-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ak-heading :is(h2,h3){padding-bottom:8px;font-size:22px;font-weight:600;border-bottom:3px solid var(--primary-mid)}
+
+.ak-link{color:var(--primary-mid);text-decoration:underline;text-underline-offset:3px}
+.ak-link:hover{color:var(--primary)}
+
+.ak-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--primary);border-radius:var(--radius);background:var(--primary);color:#fff;font:700 14px/1.2 var(--text);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.ak-btn:hover{background:var(--primary-deep)}
+.ak-btn--outline{border-color:var(--primary-mid);background:var(--surface);color:var(--primary-mid)}
+.ak-btn--outline:hover{background:var(--primary-tint);color:var(--primary)}
+.ak-btn--on-dark{border-color:#fff;background:#fff;color:var(--primary)}
+.ak-btn--on-dark:hover{background:var(--primary-tint)}
+.ak-btn:disabled{border-color:var(--line);background:var(--surface-3);color:var(--muted);cursor:not-allowed}
+
+.ak-tag{display:inline-block;padding:2px 8px;border-radius:2px;background:var(--primary-tint);color:var(--primary);font-size:12px;font-weight:700;line-height:1.5;text-transform:uppercase}
+.ak-tag--red{background:var(--accent-red-deep);color:#fff}
+.ak-tag--navy{background:var(--primary);color:#fff}
+
+/* Filter chips: square like everything else. aria-pressed marks the one that is on. */
+.ak-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ak-chip{min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:400 14px/1.4 var(--text)}
+.ak-chip:hover{border-color:var(--primary-mid);color:var(--primary-mid)}
+.ak-chip{display:inline-flex;align-items:center}
+.ak-chip[aria-current]{border-color:var(--primary);background:var(--primary);color:#fff}
+
+/* Search: underlined field, as asean.org's "General Search". */
+.ak-search{display:flex;gap:8px;max-width:520px}
+.ak-search :is(input,button){margin:0}
+.ak-search input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-bottom:2px solid var(--primary-mid);border-radius:var(--radius) var(--radius) 0 0;background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--text)}
+.ak-search input::placeholder{color:var(--muted)}
+
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.ak-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .15s ease-out}
+.ak-card:hover,.ak-card:has(a:focus-visible){border-color:var(--primary-mid)}
+.ak-card-thumb{display:grid;place-items:center;aspect-ratio:16/9;background:var(--primary-tint);color:var(--primary-mid)}
+.ak-card-thumb svg{width:40px;height:40px;stroke-width:1.5}
+/* One drawn tile per category, until there are photos with permission to use. */
+.ak-card-thumb[data-cat=articles]{background:var(--primary);color:#fff}
+.ak-card-thumb[data-cat=events]{background:var(--accent-blue);color:#fff}
+.ak-card-thumb[data-cat=gallery]{background:repeating-linear-gradient(135deg,var(--primary-tint) 0 14px,var(--surface) 14px 28px)}
+.ak-card-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px}
+.asean .ak-card :is(h2,h3,h4){font-size:18px;font-weight:600;line-height:1.35}
+.ak-card :is(h2,h3,h4) a::after{content:'';position:absolute;inset:0} /* the title link covers the whole card */
+.ak-card:hover :is(h2,h3,h4){color:var(--primary-mid)}
+
+/* Plain list rows: date, then title. For statements and news, where there is no picture. */
+.ak-rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ak-rows li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ak-rows a:hover{color:var(--primary-mid);text-decoration:underline}
+@media(max-width:520px){.ak-rows li{grid-template-columns:1fr;gap:2px}}
+
+.ak-footer{background:var(--primary-deep);color:var(--on-dark-muted);padding-block:32px;font-size:14px}
+.ak-footer .ak-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+.ak-footer strong{color:#fff}
+.ak-footer ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none}
+.ak-footer a:hover{color:#fff;text-decoration:underline}
+
+/* Page furniture. */
+.ak-skip{position:absolute;left:-9999px}
+.ak-skip:focus{left:8px;top:8px;z-index:10;padding:8px 12px;background:#fff;color:var(--primary)}
+.ak-preview{padding:6px 16px;background:var(--surface-3);color:var(--ink);font-size:13px;text-align:center}
+.ak-section{padding-block:clamp(40px,5vw,64px)}
+.ak-section--alt{background:var(--surface-2)}
+.ak-section--tint{background:var(--primary-tint)}
+.ak-band h1{max-width:24ch}
+.ak-band .ak-tag{margin-bottom:12px}
+.ak-band .ak-search{margin-top:24px}
+.ak-crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 20px;padding:0;list-style:none;font-size:13px;color:var(--on-dark-muted)}
+.ak-band--bright .ak-crumbs{color:#fff}
+.ak-crumbs li+li::before{content:'/';margin-right:8px}
+.ak-crumbs a{text-decoration:underline;text-underline-offset:3px}
+.ak-crumbs a:hover{color:#fff}
+.ak-crumbs span{display:inline-block;max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.ak-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;text-transform:uppercase;color:var(--primary-mid)}
+.ak-eyebrow svg{width:18px;height:18px}
+.asean .ak-band .ak-eyebrow{margin-top:0;color:#fff}
+.ak-lead{font-size:18px;line-height:1.55}
+.asean .ak-sub{margin:32px 0 12px;font-size:18px;font-weight:600}
+.ak-grid--wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+@media(max-width:400px){.ak-grid--wide{grid-template-columns:1fr}}
+
+/* Home: category tiles. The title link covers the tile. */
+.ak-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ak-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-top:3px solid var(--primary-mid);border-radius:var(--radius);background:var(--surface);transition:background-color .15s ease-out}
+.ak-tile:hover,.ak-tile:has(a:focus-visible){background:var(--primary-tint)}
+.ak-tile svg{width:28px;height:28px;margin-bottom:6px;color:var(--primary-mid);stroke-width:1.5}
+.asean .ak-tile h3{font-size:18px;font-weight:600}
+.ak-tile a::after{content:'';position:absolute;inset:0}
+.ak-tile .ak-small{margin-top:auto;padding-top:8px}
+
+/* Events: a date block, then the event. */
+.ak-events{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ak-event{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.ak-date{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:var(--radius);background:var(--primary);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
+.ak-date strong{font-family:var(--display);font-size:28px;line-height:1.1}
+.asean .ak-event :is(h2,h3){margin:8px 0 4px;font-size:18px;font-weight:600;line-height:1.35}
+.ak-event a:hover{color:var(--primary-mid);text-decoration:underline}
+
+/* Item detail. */
+.ak-article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+@media(max-width:820px){.ak-article{grid-template-columns:1fr}}
+.ak-points{margin:0;padding-left:20px;list-style:disc}
+.ak-points li+li{margin-top:8px}
+.ak-points li::marker{color:var(--primary-mid)}
+.ak-defs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14px}
+.ak-defs dt{color:var(--muted)}
+.ak-defs dd{margin:0}
+
+/* Digital Products. Not cards: a numbered journey, then one full panel per product. */
+.ak-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ak-step{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:var(--radius);background:var(--surface);transition:border-color .15s ease-out}
+.ak-step:hover,.ak-step:has(a:focus-visible){border-color:var(--primary-mid)}
+.ak-step>svg{width:32px;height:32px;margin-bottom:8px;color:var(--primary);stroke-width:1.5}
+.ak-step-no{position:absolute;top:12px;right:20px;font-family:var(--display);font-size:56px;font-weight:700;line-height:1;color:var(--primary-tint)}
+.ak-step .ak-eyebrow{margin:0}
+.ak-step a::after{content:'';position:absolute;inset:0}
+.ak-step .ak-meta{margin-top:auto;padding-top:10px}
+
+.ak-rail{border-bottom:1px solid var(--line);background:var(--surface)}
+.ak-rail ol{display:flex;flex-wrap:wrap;margin-block:0;list-style:none;counter-reset:none}
+.ak-rail li{flex:1 1 220px}
+.ak-rail a{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding:16px 16px 16px 0;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+.ak-rail a:hover{border-bottom-color:var(--primary-mid);color:var(--ink)}
+.ak-rail span{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--display);font-weight:700}
+.ak-rail strong{font-family:var(--display);font-size:16px;color:var(--primary)}
+
+.ak-product{padding-block:clamp(48px,6vw,88px);border-bottom:1px solid var(--line);scroll-margin-top:0}
+.ak-product:nth-of-type(even){background:var(--surface-2)}
+.ak-product>.ak-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:900px){.ak-product>.ak-wrap{grid-template-columns:1fr}}
+.ak-product-intro{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ak-product-no{font-family:var(--display);font-size:clamp(72px,9vw,120px);font-weight:700;line-height:.9;color:var(--primary-tint)}
+.ak-product:nth-of-type(even) .ak-product-no{color:var(--line)}
+.asean .ak-product h2{font-size:clamp(30px,4vw,44px);color:var(--primary)}
+.ak-product .ak-btn{margin-top:8px}
+
+/* The four answers every product gives. "Who leads it" is the filled cell. */
+.ak-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--line);overflow:hidden}
+.ak-facts--row{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.ak-facts--row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ak-facts,.ak-facts--row{grid-template-columns:1fr}}
+.ak-facts>div{padding:24px;background:var(--surface)}
+.ak-facts dt{margin-bottom:8px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--primary-mid)}
+.ak-facts dd{margin:0;font-size:15px;line-height:1.55}
+.ak-facts .ak-facts-lead{background:var(--primary);color:var(--on-dark-muted)}
+.ak-facts-lead dt{color:#fff}
+.ak-facts-lead dd{font-size:13px}
+.ak-facts-lead strong{display:block;margin-bottom:8px;font-family:var(--display);font-size:20px;line-height:1.25;color:#fff}
+
+/* Product page blocks. */
+.ak-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none}
+.ak-cells--stack{grid-template-columns:1fr;margin-top:0}
+.ak-cells li{padding:20px;border:1px solid var(--line);border-top:3px solid var(--primary-mid);border-radius:var(--radius);background:var(--surface)}
+.asean .ak-cells :is(h3,h4){margin-bottom:6px;font-size:17px;font-weight:600}
+.ak-inout{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 48px}
+.ak-numbered{margin:24px 0 0;padding:0;list-style:none;counter-reset:step}
+.ak-sub+.ak-numbered{margin-top:0}
+.ak-numbered li{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--line);counter-increment:step}
+.ak-section--tint .ak-numbered li{border-top-color:#fff}
+.ak-numbered li::before{content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--display);font-weight:700}
+.ak-numbered strong{display:block;padding-top:6px}
+.ak-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin:24px 0 12px}
+.ak-figures div{display:flex;flex-direction:column-reverse;padding-top:12px;border-top:3px solid var(--accent-red)}
+.ak-figures dd{margin:0;font-family:var(--display);font-size:36px;font-weight:700;line-height:1.1;color:var(--primary)}
+.ak-figures dt{font-size:14px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){.asean *{transition:none !important}}
+
+/* Design-system page only. */
+.ak-ds-section{padding-block:48px;border-top:1px solid var(--line)}
+.ak-ds-section>.ak-wrap>h2{margin-bottom:8px}
+.ak-ds-section>.ak-wrap>p{max-width:70ch;margin-bottom:28px;color:var(--muted)}
+.ak-ds-sub{margin:32px 0 12px;font-size:16px !important}
+.ak-ds-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.ak-ds-chip{height:72px;border:1px solid var(--line);border-radius:var(--radius)}
+.ak-ds-swatches code,.ak-ds-code{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.ak-ds-swatches dl{display:grid;grid-template-columns:auto 1fr;gap:0 8px;margin:6px 0 0;font-size:12px}
+.ak-ds-swatches dd{margin:0}
+.ak-ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.ak-ds-type>*+*{margin-top:20px}
+.ak-ds-note{padding:16px 20px;border-left:4px solid var(--accent-red);background:var(--surface-2)}
+.ak-ds-note li+li{margin-top:8px}
+.ak-ds-emblem{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 40px}
+.ak-ds-emblem figure{margin:0;text-align:center}
+.ak-ds-emblem img{display:block;margin:0 auto 8px}
+.ak-ds-clear{padding:24px;border:1px dashed var(--line)}

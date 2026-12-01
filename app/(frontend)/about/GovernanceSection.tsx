@@ -12,6 +12,30 @@ const committee = [
   { name: 'Vivek Kumar', role: 'Chief Executive Officer', organisation: 'World Wide Fund for Nature (WWF) Singapore', image: '/images/steering-committee/vivek.webp' },
 ] as const;
 
+// Member logos live in /images/coalition (shared with the coalition rail).
+const logos = {
+  'BirdLife International': 'Birdlife.png',
+  'Conservation International': 'CI.png',
+  'IDH': 'IDH-crop.png' /* cropped from the old diagram image; replace with an official file */,
+  'Mandai Nature': 'Mandai Nature.png',
+  'RECOFTC': 'Recoftc.png',
+  'The Nature Conservancy': 'TNC.png',
+  'Wildlife Conservation Society': 'WCS.png',
+  'WRI Indonesia': 'WRI Indonesia.png',
+  'WWF': 'WWF.png',
+  'Zoological Society of London': 'ZSL.png',
+} as const;
+type Member = keyof typeof logos;
+
+const groups: { name: string; members: Member[]; outputs: string[] }[] = [
+  { name: 'NbS Resources', members: ['WRI Indonesia', 'Wildlife Conservation Society', 'BirdLife International', 'The Nature Conservancy'], outputs: ['NbS Tool', 'NbS Criteria'] },
+  { name: 'NbS Portfolio', members: ['Mandai Nature', 'The Nature Conservancy', 'Zoological Society of London'], outputs: ['NbS Incubator'] },
+  { name: 'NbS Enablers', members: ['Conservation International', 'RECOFTC', 'WWF', 'IDH'], outputs: ['Policy & Capacity Building', 'Finance & Capacity Building'] },
+  { name: 'Fundraising', members: ['Wildlife Conservation Society', 'Mandai Nature', 'RECOFTC', 'The Nature Conservancy'], outputs: ['Relationship Management'] },
+];
+
+const Logo = ({ name }: { name: Member }) => <Image src={`/images/coalition/${logos[name]}`} alt={name} width={374} height={222} sizes="150px" />;
+
 export default function GovernanceSection() {
   return <section className="section governance focus-ink" id="coalition-governance">
     <div className="governance-intro"><h2>How the coalition works.</h2><p>Nine steering committee members guide four working groups. A secretariat keeps the shared work moving and connects decisions across the coalition.</p></div>
@@ -26,14 +50,25 @@ export default function GovernanceSection() {
       </div>
     </div>
     <figure className="governance-figure">
-      <a href="/images/governance-structure.png"><Image
-        src="/images/governance-structure.png"
-        alt="Governance structure. The Steering Committee, the executive leadership of all member organisations, is chaired by WWF with The Nature Conservancy as vice chair. Below it are four working groups: NbS Resources (NbS Tool and NbS Criteria), NbS Portfolio (NbS Incubator), NbS Enablers (policy, finance and capacity building) and Fundraising (relationship management)."
-        width={2672}
-        height={1998}
-        sizes="(max-width: 1240px) 100vw, 1100px"
-      /></a>
-      <figcaption>The Steering Committee guides four working groups: NbS Resources, NbS Portfolio, NbS Enablers and Fundraising. Each group is led by coalition members. Select the diagram to open it at full size.</figcaption>
+      <div className="gov-chart">
+        <h3>Governance structure</h3>
+        <div className="gov-steering">
+          <h4>Steering Committee</h4>
+          <p>Executive leadership of all member organisations</p>
+          <div className="gov-officers">
+            <div><p>Chair</p><Logo name="WWF" /></div>
+            <div><p>Vice Chair</p><Logo name="The Nature Conservancy" /></div>
+          </div>
+        </div>
+        <ul className="gov-groups">
+          {groups.map(group => <li key={group.name}>
+            <h4>{group.name}</h4>
+            <ul className="gov-logos" aria-label={`${group.name} members`}>{group.members.map(name => <li key={name}><Logo name={name} /></li>)}</ul>
+            <ul className="gov-outputs" aria-label={`${group.name} workstreams`}>{group.outputs.map(output => <li key={output}>{output}</li>)}</ul>
+          </li>)}
+        </ul>
+      </div>
+      <figcaption>The Steering Committee guides four working groups: NbS Resources, NbS Portfolio, NbS Enablers and Fundraising. Each group is led by coalition members.</figcaption>
     </figure>
   </section>;
 }

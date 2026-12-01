@@ -2,7 +2,7 @@ import { statSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Download } from 'lucide-react';
+import { BadgeCheck, ChartNoAxesCombined, Download, LandPlot } from 'lucide-react';
 import { audiences, counts, criteriaOf, meta, page, pillars } from '@/lib/nbs-criteria';
 import type { PillarId } from '@/lib/nbs-criteria';
 import { CRITERIA_PDF, products } from '@/lib/products';
@@ -18,6 +18,9 @@ export const metadata: Metadata = { title: `${meta.shortName} | SCeNe Coalition`
 const pdfMegabytes = Math.round(statSync(path.join(process.cwd(), 'public', CRITERIA_PDF)).size / 1e6);
 const tip = products.find((p) => p.slug === 'criteria')!.action!.tip;
 
+// One picture per audience, by what each does with the Criteria: a plot of land for those who run projects on it, a rising chart for
+// those who buy and invest, a badge for those who set and certify standards. Keyed by the audience ids in lib/nbs-criteria.json.
+const AUDIENCE_ICON: Record<string, typeof LandPlot> = { implementers: LandPlot, buyers: ChartNoAxesCombined, standards: BadgeCheck };
 const downloadIcon = <Download className="mr-2 size-4" aria-hidden="true" />;
 // TODO(design): traced from the page image in the PDF, which holds the overview graphic only as a picture. Replace with the designer's vector file when there is one.
 // TODO(design): the publication's cover photo, taken from the PDF at the size it has there (1164 by 1246). Confirm the right to use it on the
@@ -154,11 +157,12 @@ export default function NbsCriteria() {
         <p className="mb-0 mt-6 text-lead text-muted-foreground">{page.who.lead}</p>
       </div>
       <ul className="m-0 grid list-none gap-px border border-line bg-line p-0 md:grid-cols-3" lang="en">
-        {audiences.map((a) => <li key={a.id} className="bg-surface p-8">
+        {audiences.map((a) => { const Icon = AUDIENCE_ICON[a.id]; return <li key={a.id} className="bg-surface p-8">
+          {Icon && <Icon className="mb-6 size-10 text-primary" strokeWidth={1.5} aria-hidden="true" />}
           <h3 className="mb-4 mt-0">{a.label}</h3>
           <p className="m-0 text-sm leading-relaxed text-muted-foreground">{a.who}</p>
           <p className="mb-0 mt-5 border-t border-line pt-5 text-sm leading-relaxed">{a.use}</p>
-        </li>)}
+        </li>; })}
       </ul>
     </section>
 

@@ -61,6 +61,7 @@ export function AudienceFork({ closing=false }: { closing?: boolean }) {
   </section>;
 }
 
-export function PageHero({ title, intro, audience, image='/images/overview-bg.jpg' }: { title:string; intro:string; audience?:string; image?:string }) {
-  return <section className="page-hero"><Image src={image} alt="Southeast Asian landscape from SCeNe project assets" fill sizes="100vw" priority /><div className="page-hero-copy">{audience && <p className="audience-line">For {audience}</p>}<h1>{title}</h1><p>{intro}</p></div></section>;
+// `credit` is the photo credit as printed in its source; it sits bottom right in the same style as the other photo credits.
+export function PageHero({ title, intro, audience, image='/images/overview-bg.jpg', alt='Southeast Asian landscape from SCeNe project assets', credit }: { title:string; intro:string; audience?:string; image?:string; alt?:string; credit?:string }) {
+  return <section className="page-hero"><Image src={image} alt={alt} fill sizes="100vw" priority /><div className="page-hero-copy">{audience && <p className="audience-line">For {audience}</p>}<h1>{title}</h1><p>{intro}</p></div>{credit && <p className="absolute bottom-4 right-[var(--pad-x)] z-[1] m-0 text-xs text-on-dark-muted">{credit}</p>}</section>;
 }
