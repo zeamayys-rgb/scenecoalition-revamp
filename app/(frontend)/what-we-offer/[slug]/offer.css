@@ -1,0 +1,31 @@
+/* Hallmark · redesign: full · system: DESIGN.md (locked) · genre: editorial · job: try, the offer's own action in the hero and the closing band · shape: kept sequence · hero: kept PageHero, now with its action · nav: project · footer: project · signature: the three pilot countries set large (Incubator) · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R4 V3 · weakest: S, one template serves four offers; the Incubator gets its pilot countries at display size, the rest keep the shared path */
+/* Hallmark · waive 8 · kept sequence shared by the four offer pages · one template renders Tool, Criteria, Incubator and Portfolio and the order is the owner's */
+/* Hallmark · waive 26b · links only in these sections, no form control and no aria-disabled · the offer page actions are links to the product or to contact */
+/* Hallmark · dismissed F6 · the pilot list holds country names only, no figures to align */
+/* Hallmark · dropped "The current call to action reflects what is confirmed today." · an internal note in the public closing band */
+/* Hallmark · dropped the Incubator proof band · its line repeated the pilot section's seven pilots and three countries */
+
+/* Offer pages (/what-we-offer/[slug]). Class-scoped and unlayered; nothing here reaches another route. */
+
+/* How it works: a path of three steps on one rule, numbers set in the display face, no boxes. */
+.offer-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:0;list-style:none}
+.offer-steps li{min-width:0;padding-top:24px;border-top:2px solid var(--primary)}
+.offer-steps span{display:block;font-family:var(--display);font-weight:600;font-size:64px;line-height:1;color:var(--primary)}
+.offer-steps h3{margin:16px 0 0;overflow-wrap:break-word}
+.offer-steps p{max-width:36ch;margin:12px 0 0;font-size:var(--lead);color:var(--muted)}
+
+/* Incubator: the three pilot countries, set at display size on hairlines. */
+.pilot-countries{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pilot-countries li{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.05;overflow-wrap:break-word}
+
+/* The hero action is spring green, so a spring ring would read as a thicker button: white ring on the dark hero. */
+.page-hero .button-spring:focus-visible{outline-color:var(--surface)}
+
+@media(max-width:900px){
+  .offer-steps{grid-template-columns:1fr;gap:40px}
+}
+/* Phone: the closing band stacks, so the action never pushes past the screen edge. */
+@media(max-width:600px){
+  .offer-cta{flex-direction:column;align-items:flex-start}
+}

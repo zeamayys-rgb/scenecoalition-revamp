@@ -1,0 +1,48 @@
+/* Hallmark · build · system: DESIGN.md (locked) · genre: editorial · job: get in touch, the contact action in the hero and the closing band · shape: an index of four project cards, each leading to a profile page on one shared layout · hero: the shared PageHero over the Semendo rainbow · nav: project · footer: project · signature: the four landscapes as large cards, two by two · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the introduction is the team's full text and runs long; the project cards sit second so the entry is not buried */
+/* Hallmark · open 19 and 58 · the frontline statements keep their dashes and their full length · they are each organisation's own wording, quoted as written */
+/* Hallmark · waive 26b · links only on this page, no form control · the actions are links to the projects, contact, the Incubator, the Tool and the Criteria */
+
+/* NbS Portfolio: the index page and the project profiles. Sections are built with Tailwind utilities in page.tsx; this file holds what utilities cannot. */
+
+/* Benefit panels: the group colour is a top rule, never a text colour (DESIGN.md, criterion colours). */
+.benefit{border-top:6px solid var(--pillar)}
+
+/* Frontline statements keep their paragraphs as written. */
+.voice-quote p{margin:0}
+.voice-quote p+p{margin-top:1.1em}
+
+/* Running copy from the team's documents: even paragraph rhythm, lists on the same measure. */
+.portfolio-prose>p:first-child{margin-top:0}
+.portfolio-prose>p:last-child{margin-bottom:0}
+.portfolio-prose ul{margin:0;padding-left:1.2em}
+.portfolio-prose li+li{margin-top:.6em}
+
+/* The Tool and the Criteria, side by side under one rule each. */
+.resource{border-top:2px solid var(--primary)}
+
+/* Project cards (ProjectCards in projects.tsx). The heading's link covers the card, so the card is one target;
+   the photo eases in on hover and focus. Four cards sit two by two; the three on a profile page sit in one row. */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,64px) clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
+.project-grid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-card{position:relative;min-width:0}
+.project-card figure{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;border-radius:var(--radius-card);background:var(--forest)}
+.project-card img{object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.project-card figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:4px 8px;border-radius:var(--radius-control);background:var(--forest);color:var(--on-dark);font-size:12px}
+.project-card h3{margin:20px 0 0;font-size:clamp(1.75rem,2.6vw,2.5rem);overflow-wrap:break-word}
+.project-card h3 a::after{content:"";position:absolute;inset:0}
+.project-card h3 a:focus-visible{outline:none}
+.project-card:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:8px;border-radius:var(--radius-card)}
+.project-card dl{margin:16px 0 0;border-top:1px solid var(--line)}
+.project-card dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.project-card dt{font-size:14px;color:var(--muted)}
+.project-card dd{margin:2px 0 0;font-weight:600}
+.project-more{display:inline-block;margin:16px 0 0;color:var(--primary);font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:3px;transform-origin:left;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+@media(hover:hover){.project-card:hover img{transform:scale(1.04)}.project-card:hover .project-more{transform:translateX(6px)}}
+.project-card:focus-within img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.project-card img,.project-more{transition:none}.project-card:hover img,.project-card:focus-within img,.project-card:hover .project-more{transform:none}}
+@media(max-width:899px){.project-grid,.project-grid:has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+
+/* Source links: plain underlined links to the partner's own pages. */
+.source-link{font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.source-link:hover{color:var(--primary-deep)}

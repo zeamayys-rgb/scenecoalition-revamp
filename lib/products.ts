@@ -14,7 +14,7 @@ export type Product = {
 
 export const CRITERIA_PDF = '/products/nbs-criteria/NbS-Criteria-v1.0.pdf';
 
-// NbS Tool opens its mockup in public/products; Portfolio stays disabled until it launches, as in the NbS Tool.
+// NbS Tool opens its mockup in public/products; Portfolio opens its page under What we offer.
 export const products: readonly Product[] = [
   { slug: 'tool', name: 'NbS Tool', logo: '/images/products/nbs-tool.svg', width: 274, href: '/products/nbs-tool' },
   {
@@ -22,5 +22,5 @@ export const products: readonly Product[] = [
     links: [{ href: '#what', label: 'What' }, { href: '#why', label: 'Why' }, { href: '#how', label: 'How' }, { href: '#who', label: 'Who' }],
     action: { label: 'Download', href: CRITERIA_PDF, tip: 'Get the Full NbS Criteria developed by SCeNe Coalition' },
   },
-  { slug: 'portfolio', name: 'NbS Portfolio', logo: '/images/products/nbs-portfolio.svg', width: 356, soon: true },
+  { slug: 'portfolio', name: 'NbS Portfolio', logo: '/images/products/nbs-portfolio.svg', width: 356, href: '/what-we-offer/portfolio' },
 ];

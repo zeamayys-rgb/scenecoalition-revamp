@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import HeaderNavigation from './HeaderNavigation';
-import MaintenanceBanner from './MaintenanceBanner';
 import PersonaArt from './PersonaArt';
 
 export const offers = [
-  { slug: 'tool', name: 'NbS Tool', outcome: 'Understand your area with credible spatial data.', audience: 'Frontline organisations and project teams', detail: 'Assess your area with regional spatial data: baseline and estimated benefits, exportable for project documentation.' },
+  { slug: 'tool', name: 'NbS Tool', outcome: 'Understand your area with credible spatial data.', audience: 'Frontline organisations and project teams', detail: 'Assess your area with regional spatial data — baseline and estimated benefits, exportable for project documentation.' },
   { slug: 'criteria', name: 'NbS Criteria', outcome: 'Build climate, biodiversity and social integrity into the project.', audience: 'Implementers, funders and standards bodies', detail: 'Know the bar: minimum requirements and a progression pathway for high-integrity climate, biodiversity and social outcomes.' },
-  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations with a place to protect', detail: 'Hands-on support to scope, design and launch your project, from pre-feasibility through to carbon sales.' },
-  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects, directing market demand and climate finance to where it counts.' },
+  { slug: 'incubator', name: 'NbS Incubator', outcome: 'Turn an early idea into a fundable project.', audience: 'Frontline organisations protecting nature and supporting communities', detail: 'Hands-on support to scope, design and launch your project — from pre-feasibility through to carbon sales.' },
+  { slug: 'portfolio', name: 'NbS Portfolio', outcome: 'Find high-integrity nature-based projects in the region.', audience: 'Funders and investors', detail: 'A curated showcase of high-integrity, triple-benefit projects — directing market demand and climate finance to where it counts.' },
 ];
 
 // Knowledge Hub menu. Slugs match the CMS categories; descriptions are the categories' own.
@@ -37,14 +36,14 @@ export function Footer() {
 }
 
 // The skip link lands on an empty anchor just before the page's <main>, so no page has to carry an id for it.
-export function Shell({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main">Skip to main content</a><MaintenanceBanner /><Header /><div id="main" tabIndex={-1} />{children}<Footer /></>; }
+export function Shell({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main">Skip to main content</a><Header /><div id="main" tabIndex={-1} />{children}<Footer /></>; }
 
 export function ApprovalSlot({ title, detail, className='' }: { title: string; detail: string; className?: string }) {
   return <aside className={`approval-slot ${className}`} aria-label={`Content requiring confirmation: ${title}`}><span>Needs your confirmation</span><strong>{title}</strong><p>{detail}</p></aside>;
 }
 
 const forkPaths = [
-  { href: '/what-we-offer/tool', art: 'place' as const, product: 'NbS Tool', persona: 'I protect a place or community', action: 'Use data to shape the project' },
+  { href: '/what-we-offer/tool', art: 'place' as const, product: 'NbS Tool', persona: 'I protect a place or community', action: 'Use data to shape your project' },
   { href: '/what-we-offer/portfolio', art: 'pipeline' as const, product: 'NbS Portfolio', persona: 'I fund nature-based solutions', action: 'Explore the regional pipeline' },
   { href: '/what-we-offer/criteria', art: 'standards' as const, product: 'NbS Criteria', persona: 'I shape policy or standards', action: 'Use practical integrity guidance' },
 ];
@@ -62,6 +61,6 @@ export function AudienceFork({ closing=false }: { closing?: boolean }) {
 }
 
 // `credit` is the photo credit as printed in its source; it sits bottom right in the same style as the other photo credits.
-export function PageHero({ title, intro, audience, image='/images/overview-bg.jpg', alt='Southeast Asian landscape from SCeNe project assets', credit }: { title:string; intro:string; audience?:string; image?:string; alt?:string; credit?:string }) {
-  return <section className="page-hero"><Image src={image} alt={alt} fill sizes="100vw" priority /><div className="page-hero-copy">{audience && <p className="audience-line">For {audience}</p>}<h1>{title}</h1><p>{intro}</p></div>{credit && <p className="absolute bottom-4 right-[var(--pad-x)] z-[1] m-0 text-xs text-on-dark-muted">{credit}</p>}</section>;
+export function PageHero({ title, intro, action, image='/images/overview-bg.jpg', alt='Southeast Asian landscape from SCeNe project assets', credit }: { title:string; intro:string; action?:React.ReactNode; image?:string; alt?:string; credit?:string }) {
+  return <section className="page-hero"><Image src={image} alt={alt} fill sizes="100vw" priority /><div className="page-hero-copy"><h1>{title}</h1><p>{intro}</p>{action && <div className="mt-8">{action}</div>}</div>{credit && <p className="absolute bottom-4 right-[var(--pad-x)] z-[1] m-0 text-xs text-on-dark-muted">{credit}</p>}</section>;
 }

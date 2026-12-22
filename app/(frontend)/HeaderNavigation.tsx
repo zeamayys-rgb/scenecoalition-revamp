@@ -27,14 +27,6 @@ const offerIcons: Record<string, ReactNode> = {
 // "Other Product" switcher beside the SCeNe mark, same pattern as the NbS Tool's nav.sitenav. The products are listed in lib/products.ts.
 const caret = <svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 
-// Desktop nav only — see the note in the mobile bar below.
-function LanguageToggle() {
-  return <div className="lang-toggle" role="group" aria-label="Language">
-    <button type="button" className="lang-option" aria-pressed="true">EN</button>
-    <button type="button" className="lang-option" aria-pressed="false" disabled title="Bahasa Indonesia is not available yet">ID</button>
-  </div>;
-}
-
 export default function HeaderNavigation({ offers, hub }: { offers: readonly Offer[]; hub: readonly Offer[] }) {
   const switchRef = useRef<HTMLDetailsElement>(null);
   const hubMenuRef = useRef<HTMLDetailsElement>(null);
@@ -143,7 +135,7 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
         : <Link className="brand" href="/" aria-label="SCeNe Coalition home"><Image src="/images/scene-logo.png" alt="SCeNe Coalition" width={360} height={133} priority /></Link>}
       <span className="brand-rule" aria-hidden="true" />
       <details className="product-switch" ref={switchRef}>
-        <summary aria-describedby="product-switch-tip"><span>Other<br />Product</span>{caret}<span className="product-switch-tip" id="product-switch-tip" aria-hidden="true">See other SCeNe Coalition NbS digital products</span></summary>
+        <summary aria-describedby="product-switch-tip"><span>Explore<br />Our Work</span>{caret}<span className="product-switch-tip" id="product-switch-tip" aria-hidden="true">Explore the SCeNe Coalition’s NbS digital products</span></summary>
         <div className="product-switch-menu">
           <Link className="psm-item psm-scene" href="/" aria-current={current ? undefined : 'page'} onClick={closeDesktopMenu}><Image src="/images/scene-logo.png" alt="" width={360} height={133} />SCeNe Coalition{!current && <span className="psm-tag">Current</span>}</Link>
           <hr className="psm-rule" />
@@ -164,7 +156,6 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
         </div>
       </details>
       </>}
-      <LanguageToggle />
       {action
         // The tooltip sits beside the link, not inside it: it describes the link without becoming its name.
         ? <span className="nav-tip-host" data-dismissed={tipDismissed ? '' : undefined} onPointerLeave={() => setTipDismissed(false)} onBlur={() => setTipDismissed(false)}>
@@ -174,9 +165,6 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
         : <Link className="nav-action" href="/contact">Get involved</Link>}
     </nav>
     <div className="mobile-bar">
-      {/* No language toggle here: ID is not available yet, and a disabled control
-          is not worth a quarter of the mobile header. The footer already says
-          "Bahasa Indonesia next". Restore this when the translation ships. */}
       <details className="mobile-menu" ref={mobileMenuRef}>
         <summary aria-label="Open navigation"><span className="mobile-menu-icon" aria-hidden="true"><span /><span /><span /></span>Menu</summary>
         <nav>

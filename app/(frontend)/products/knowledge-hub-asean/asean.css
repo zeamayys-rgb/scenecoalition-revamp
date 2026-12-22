@@ -171,6 +171,7 @@
 .ak-product-intro{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .ak-product-no{font-family:var(--display);font-size:clamp(72px,9vw,120px);font-weight:700;line-height:.9;color:var(--primary-tint)}
 .ak-product:nth-of-type(even) .ak-product-no{color:var(--line)}
+.ak-product-logo{width:auto;height:56px;max-width:100%;object-fit:contain;object-position:left;margin-block:8px}
 .asean .ak-product h2{font-size:clamp(30px,4vw,44px);color:var(--primary)}
 .ak-product .ak-btn{margin-top:8px}
 
@@ -185,6 +186,7 @@
 .ak-facts .ak-facts-lead{background:var(--primary);color:var(--on-dark-muted)}
 .ak-facts-lead dt{color:#fff}
 .ak-facts-lead dd{font-size:13px}
+.ak-lead-logo{display:block;width:176px;height:52px;margin-bottom:12px;border-radius:var(--radius);background:#fff;object-fit:cover}
 .ak-facts-lead strong{display:block;margin-bottom:8px;font-family:var(--display);font-size:20px;line-height:1.25;color:#fff}
 
 /* Product page blocks. */

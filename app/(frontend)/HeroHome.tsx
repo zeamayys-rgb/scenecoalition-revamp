@@ -49,9 +49,9 @@ export default function HeroHome() {
     />)}
     <div className="hero-wash" />
     <div className="hero-content">
-      <h1><span className="hero-line">Create meaningful benefits for</span> <span className="hero-line"><Word pillar={nature} onActive={onActive} /> <Word pillar={people} onActive={onActive} /> and <Word pillar={climate} onActive={onActive} /></span></h1>
+      <h1><span className="hero-line">Create meaningful benefits for</span> <span className="hero-line"><Word pillar={nature} onActive={onActive} /><span className="hero-comma">,</span> <Word pillar={people} onActive={onActive} /><span className="hero-comma">,</span> and <Word pillar={climate} onActive={onActive} /></span></h1>
       <div className="hero-sub">
-        <p>We deliver tangible, net-positive impacts across Southeast Asia by supporting frontline organizations in scoping project areas, assessing technical capacity, and showcasing their initiatives to potential investors.</p>
+        <p>We support the development and scaling of high-integrity, community-led Nature-based Solutions across Southeast Asia by strengthening frontline organisations, improving project quality and readiness, developing knowledge products, and connecting promising initiatives with the technical, institutional and financial support needed to deliver lasting benefits for nature, people and climate.</p>
         <Link className="button button-light" href="#start-with-what-you-need">Start Making Impact</Link>
       </div>
     </div>

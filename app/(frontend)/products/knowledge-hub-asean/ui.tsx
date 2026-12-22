@@ -6,6 +6,10 @@ import { BASE, formatDate, formatWhen, hrefOf, type Item, type Product, productH
 
 export const categoryIcon: Record<string, typeof FileText> = { publications: FileText, articles: Newspaper, events: CalendarDays, gallery: Images, 'digital-products': AppWindow };
 export const productIcon: Record<string, typeof FileText> = { 'nbs-tool': Map, 'diversity-for-restoration': Sprout, 'my-farm-trees': Smartphone };
+// [file in /images/products, width, height]. The DfR and My Farm Trees logos belong to their owners: do not redraw or recolour them.
+// Keyed by Product.lead. A lead with no entry shows its name only. ponytail: Bioversity has no logo file in the repo yet, add it here when it arrives.
+export const leadLogo: Record<string, string> = { 'World Resources Institute (WRI) Indonesia': '/images/coalition/WRI Indonesia.png' };
+export const productLogo: Record<string, [string, number, number]> = { 'nbs-tool': ['nbs-tool.svg', 274, 76], 'diversity-for-restoration': ['diversity-for-restoration.png', 1000, 254], 'my-farm-trees': ['my-farm-trees.svg', 237, 68] };
 
 export function Crumbs({ trail }: { trail: [string, string?][] }) {
   return <nav aria-label="Breadcrumb"><ol className="ak-crumbs">
