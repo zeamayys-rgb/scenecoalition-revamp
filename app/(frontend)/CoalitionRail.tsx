@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const members = [
+export const members = [
   { name: 'BirdLife International', logo: 'Birdlife.png', url: 'https://www.birdlife.org/' },
   { name: 'Conservation International', logo: 'CI.png', url: 'https://www.conservation.org/' },
   { name: 'Mandai Nature', logo: 'Mandai Nature.png', url: 'https://www.mandainature.org/' },

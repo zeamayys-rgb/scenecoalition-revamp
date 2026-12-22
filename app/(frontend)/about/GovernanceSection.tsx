@@ -1,22 +1,21 @@
 import Image from 'next/image';
 
 const committee = [
-  { name: 'Allison Lewin', role: 'Director, APAC Climate Partnerships', organisation: 'The Nature Conservancy (TNC)', image: '/images/steering-committee/allison.webp' },
+  { name: 'Tamara Singh', role: 'Managing Director, Singapore & Senior Advisor, Regional Programmes', organisation: 'The Nature Conservancy (TNC)', image: '/images/steering-committee/tamara.webp' },
   { name: 'Jeffrey Silverman', role: 'Senior Director, Carbon Development, APAC Region', organisation: 'Conservation International (CI) Asia Pacific', image: '/images/steering-committee/jeffrey.webp' },
-  { name: 'Colin Moore', role: 'Regional Carbon Advisor for Southeast Asia', organisation: 'Wildlife Conservation Society (WCS)', image: '/images/steering-committee/colin.webp' },
+  { name: 'Heather D’Agnes', role: 'Regional Director, Southeast Asia Pacific', organisation: 'Wildlife Conservation Society (WCS)', image: '/images/steering-committee/heather.webp' },
   { name: 'Nirarta Samadhi', role: 'Country Director', organisation: 'World Resources Institute (WRI) Indonesia', image: '/images/steering-committee/nirarta.webp' },
-  { name: 'Regan Pairojmahakij', role: 'Climate Change Programme Lead', organisation: 'RECOFTC', image: '/images/steering-committee/regan.webp' },
+  { name: 'David Ganz', role: 'Executive Director', organisation: 'RECOFTC', image: '/images/steering-committee/david.webp' },
   { name: 'Sonja Luz', role: 'Chief Executive Officer', organisation: 'Mandai Nature', image: '/images/steering-committee/sonja.webp' },
-  { name: 'Tran Quynh Chi', role: 'Regional Director, Asia Landscape', organisation: 'IDH, the Sustainable Trade Initiative', image: '/images/steering-committee/tran.webp' },
   { name: 'Vinayagan Dharmarajah', role: 'Regional Director, Asia', organisation: 'BirdLife International', image: '/images/steering-committee/vinayagan.webp' },
-  { name: 'Vivek Kumar', role: 'Chief Executive Officer', organisation: 'World Wide Fund for Nature (WWF) Singapore', image: '/images/steering-committee/vivek.webp' },
+  { name: 'Rueban Manokara', role: 'Global Lead, Carbon Finance and Markets Taskforce', organisation: 'World Wide Fund for Nature (WWF) Singapore', image: '/images/steering-committee/rueban.webp' },
+  { name: 'Reuben Clements', role: 'Senior Sustainable Finance Specialist, Asia', organisation: 'Zoological Society of London (ZSL)', image: '/images/steering-committee/reuben.webp' },
 ] as const;
 
 // Member logos live in /images/coalition (shared with the coalition rail).
 const logos = {
   'BirdLife International': 'Birdlife.png',
   'Conservation International': 'CI.png',
-  'IDH': 'IDH-crop.png' /* cropped from the old diagram image; replace with an official file */,
   'Mandai Nature': 'Mandai Nature.png',
   'RECOFTC': 'Recoftc.png',
   'The Nature Conservancy': 'TNC.png',
@@ -28,9 +27,9 @@ const logos = {
 type Member = keyof typeof logos;
 
 const groups: { name: string; members: Member[]; outputs: string[] }[] = [
-  { name: 'NbS Resources', members: ['WRI Indonesia', 'Wildlife Conservation Society', 'BirdLife International', 'The Nature Conservancy'], outputs: ['NbS Tool', 'NbS Criteria'] },
+  { name: 'NbS Resources', members: ['WRI Indonesia', 'Wildlife Conservation Society', 'BirdLife International', 'The Nature Conservancy'], outputs: ['NbS Tool', 'NbS Criteria', 'NbS Guidebooks'] },
   { name: 'NbS Portfolio', members: ['Mandai Nature', 'The Nature Conservancy', 'Zoological Society of London'], outputs: ['NbS Incubator'] },
-  { name: 'NbS Enablers', members: ['Conservation International', 'RECOFTC', 'WWF', 'IDH'], outputs: ['Policy & Capacity Building', 'Finance & Capacity Building'] },
+  { name: 'NbS Enablers', members: ['Conservation International', 'RECOFTC', 'WWF'], outputs: ['Policy & Capacity Building', 'Finance & Capacity Building'] },
   { name: 'Fundraising', members: ['Wildlife Conservation Society', 'Mandai Nature', 'RECOFTC', 'The Nature Conservancy'], outputs: ['Relationship Management'] },
 ];
 

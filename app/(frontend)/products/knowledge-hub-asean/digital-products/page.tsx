@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { productHref, products } from '../content';
-import { Crumbs, productIcon } from '../ui';
+import { Crumbs, leadLogo, productIcon, productLogo } from '../ui';
 
 export const metadata: Metadata = { title: 'Digital Products | ASEAN Knowledge Hub', description: 'Three tools, one journey from idea to impact: plan a project, plant the right trees, and prove that they grow.' };
 
@@ -22,9 +23,11 @@ export default function DigitalProducts() {
 
     {products.map((p, i) => {
       const Icon = productIcon[p.slug];
+      const logo = productLogo[p.slug];
       return <section key={p.slug} id={p.slug} className="ak-product" aria-labelledby={`${p.slug}-name`}><div className="ak-wrap">
         <div className="ak-product-intro">
           <span className="ak-product-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {logo && <Image className="ak-product-logo" src={`/images/products/${logo[0]}`} alt="" width={logo[1]} height={logo[2]} unoptimized />}
           <p className="ak-eyebrow">{Icon && <Icon aria-hidden="true" />} Product {i + 1} of {products.length} · {p.stage}</p>
           <h2 id={`${p.slug}-name`}>{p.name}</h2>
           <p className="ak-lead">{p.tagline}</p>
@@ -32,7 +35,7 @@ export default function DigitalProducts() {
         </div>
         <dl className="ak-facts">
           <div><dt>What it is</dt><dd>{p.what}</dd></div>
-          <div className="ak-facts-lead"><dt>Who leads it</dt><dd><strong>{p.lead}</strong>{p.leadNote}</dd></div>
+          <div className="ak-facts-lead"><dt>Who leads it</dt><dd>{leadLogo[p.lead] && <Image className="ak-lead-logo" src={leadLogo[p.lead]} alt="" width={398} height={222} />}<strong>{p.lead}</strong>{p.leadNote}</dd></div>
           <div><dt>What it is for</dt><dd>{p.purpose}</dd></div>
           <div><dt>How it helps</dt><dd>{p.helps}</dd></div>
         </dl>

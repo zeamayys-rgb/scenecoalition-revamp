@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage: team GUI spec vs current code</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1b2a22}
+h1{margin-bottom:.2rem}h2{margin-top:2.2rem}.sub{color:#5a6b62}
+table{border-collapse:collapse;width:100%;margin:.6rem 0}
+th,td{border:1px solid #d5ddd8;padding:.5rem .6rem;vertical-align:top;text-align:left}
+th{background:#eef3f0}
+.tag{display:inline-block;padding:.05rem .5rem;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.diff{background:#fde8c8;color:#7a4300}.same{background:#dcefe2;color:#1d5a35}.flag{background:#f9d6d6;color:#8a1c1c}
+q{quotes:none}code{background:#f1f4f2;padding:0 .25rem}
+.box{background:#f6f9f7;border-left:4px solid #2f7d4f;padding:.6rem 1rem}
+</style></head><body>
+<h1>Homepage: team GUI spec vs current code</h1>
+<p class="sub">Spec: <em>SCeNe Coalition — Website Homepage GUI Specification.docx</em> (describes the deployed revamp site, with team status notes). Current: <code>app/(frontend)/page.tsx</code> and its components on branch <code>nbs-criteria</code>, working tree as of 16 Dec 2026.</p>
+
+<div class="box"><strong>Read this first.</strong> The docx is not a redesign brief. It describes what the team saw on the live Vercel site and flags what is unconfirmed. So most differences are (a) copy that changed in code since that snapshot, (b) sections reordered or replaced, and (c) open items the team wants answered. Nothing below was changed. I only compared.</div>
+
+<h2>1. Copy and content that differs</h2>
+<table>
+<tr><th>Section</th><th>Team spec says</th><th>Current code says</th><th></th></tr>
+<tr><td>Hero headline</td><td>“Create <b>real, meaningful, and measurable</b> benefits for nature, people, and climate”</td><td>“Create meaningful benefits for <b>nature people and climate</b>” (three hover words; no Oxford comma, no “real / measurable”)</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Hero paragraph</td><td>Long statement: community-led NbS, strengthening frontline organisations, quality and readiness, knowledge products, connecting to technical, institutional and financial support. Ends with a stray “.s” typo.</td><td>Short: “We deliver tangible, net-positive impacts… scoping project areas, assessing technical capacity, and showcasing their initiatives to potential investors.”</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Hero motion control</td><td>“Pause motion” button</td><td>No visible button. Video only pauses automatically for reduced-motion and hidden tabs.</td><td><span class="tag diff">Missing</span></td></tr>
+<tr><td>Impact heading</td><td>“Proof lives here, not promises.”</td><td>“Proof <b>will</b> live here, not promises.”</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Impact labels</td><td>Projects <b>scoped</b> · Frontline organisations <b>supported</b> · “Across all ASEAN Member States” · Hectares assessed</td><td>Projects <b>supported</b> · Frontline organisations <b>benefitted</b> · “Countries” (value 11) · Hectares assessed</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Impact values</td><td>Team saw <b>0</b> in page code for all five; says real values and data source are not confirmed</td><td>Hard-coded 2310 / 521 / 95 / 11 / 9,422,953. Server renders the real figure, count-up is only an animation, so no-JS users see numbers, not 0.</td><td><span class="tag flag">Check</span></td></tr>
+<tr><td>Facts heading</td><td>“…a <b>considerable</b> share of the world’s nature and carbon.”</td><td>“…an <b>outsized</b> share…”</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Facts numbers</td><td>Team text shows each number twice (15% 15%…), likely a count-up artefact in their extraction</td><td>Each number rendered once with a visually hidden full value</td><td><span class="tag same">Fine</span></td></tr>
+<tr><td>Incubator audience</td><td>“Frontline organisations protecting nature and supporting communities”</td><td>“Frontline organisations with a place to protect”</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Service card punctuation</td><td>Uses em dashes (“baseline and estimated benefits — exportable…”)</td><td>Uses colons and commas instead</td><td><span class="tag diff">Style</span></td></tr>
+<tr><td>Supporters line</td><td>“…serve as the coalition’s <b>knowledge partners and strategic advisors</b>.”</td><td>“…serve as the coalition’s <b>credibility layer</b>.”</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>First audience section</td><td>Titled “Choose your next step.” (one CTA section listed)</td><td>Top one is “Start with what you need.” (anchor target of the hero button). “Choose your next step.” is the closing one at the bottom.</td><td><span class="tag diff">Different</span></td></tr>
+<tr><td>Third path action</td><td>“Use data to shape <b>your</b> project”</td><td>“Use data to shape <b>the</b> project”</td><td><span class="tag diff">Minor</span></td></tr>
+</table>
+
+<h2>2. Structure and section order</h2>
+<table>
+<tr><th>#</th><th>Team spec order</th><th>Current code order</th></tr>
+<tr><td>1</td><td>Hero</td><td>Hero</td></tr>
+<tr><td>2</td><td>Coalition members</td><td>Coalition members (nine logos, marquee)</td></tr>
+<tr><td>3</td><td>Call to action (3 cards)</td><td>Audience fork “Start with what you need.” (3 cards)</td></tr>
+<tr><td>4</td><td>Impact numbers</td><td>Impact numbers</td></tr>
+<tr><td>5</td><td>Regional facts and finance gap</td><td>Regional facts and finance gap (plus project radar visual)</td></tr>
+<tr><td>6</td><td>Four services</td><td>Four services</td></tr>
+<tr><td>7</td><td><b>Featured field story</b>: placeholder “Needs your confirmation”, 4–6 credited photos, one organisation</td><td><b>“Fresh from the Knowledge Hub”</b>: latest hub items as cards. Hidden entirely when the hub is empty. No field-story placeholder.</td></tr>
+<tr><td>8</td><td>Partner quotes (4)</td><td>Partner quotes (4), same words, names and roles</td></tr>
+<tr><td>9</td><td>Funders and supporters</td><td>Funders and supporters (6 logos)</td></tr>
+<tr><td>10</td><td>(Not listed as a separate section)</td><td>Closing audience fork “Choose your next step.” (same 3 cards again)</td></tr>
+<tr><td>11</td><td>Footer</td><td>Footer, same text and links</td></tr>
+</table>
+<p>The biggest structural gap is <b>row 7</b>. The team expects a single named field story. The code replaced that slot with an automatic Knowledge Hub feed, so the story still has no confirmed content.</p>
+
+<h2>3. Already matching</h2>
+<ul>
+<li>Page title: “SCeNe Coalition | Nature-based solutions in Southeast Asia”.</li>
+<li>Nine member organisations and the heading “Nine organisations. One coalition.” (the spec’s own status line says “Ten”; that is a typo on their side).</li>
+<li>Menu: About, What we offer (four pages), Knowledge hub, Get involved, EN / ID. ID is disabled with a “not available yet” hint.</li>
+<li>Hero button label “Start Making Impact” and target <code>#start-with-what-you-need</code>.</li>
+<li>Four partner quotes, names, roles and countries.</li>
+<li>Footer: description, “Talk to the coalition”, menu groups, “Bahasa Indonesia next”, © 2026.</li>
+<li>Carbon-credit statement (635Mt by 2030, $8 to $32 billion) and the four regional facts (15%, 35%, 650m, ~97%).</li>
+</ul>
+
+<h2>4. Open items the team raised (still true in code)</h2>
+<table>
+<tr><th>Item</th><th>Why it matters</th></tr>
+<tr><td>Supporter count: “Six funders <b>and</b> BCG” but only six logos, and BCG is one of them</td><td>Copy says seven, page shows six. Same wording is in the current code. Content owner must confirm.</td></tr>
+<tr><td>Regional facts and the 635Mt / $8–32B figure</td><td>No source, year or calculation shown on the page. Needs a citation before sign-off.</td></tr>
+<tr><td>Impact numbers</td><td>No dataset, reporting period or definition given. Hard-coded in <code>page.tsx</code>.</td></tr>
+<tr><td>Partner quotes and photos</td><td>Team says permissions are not confirmed.</td></tr>
+<tr><td>Member logos</td><td>Team says logo use still needs approval.</td></tr>
+<tr><td>Bahasa Indonesia</td><td>Not ready; do not imply it is.</td></tr>
+<tr><td>Hero statement</td><td>Team treats it as a website claim, not approved.</td></tr>
+</table>
+
+<h2>5. Suggested next decisions (yours to make)</h2>
+<ol>
+<li>Which hero wording wins: the spec’s longer, “real, meaningful, and measurable” version, or the shorter current one?</li>
+<li>Keep the Knowledge Hub feed, or restore the field-story placeholder in that slot?</li>
+<li>Add a visible “Pause motion” button to the hero? (Accessibility: reasonable to add, since the video runs for everyone except reduced-motion users.)</li>
+<li>Align impact labels (“scoped / supported”, “Across all ASEAN Member States”) with the spec, or tell the team the code wording is intended.</li>
+<li>Rename “Proof will live here” back to “Proof lives here” only if the numbers are confirmed.</li>
+</ol>
+<p class="sub">Caveat: the spec was written against the deployed site, not this working tree. Some differences may already be fixed or deliberate on a branch the team has not seen.</p>
+</body></html>

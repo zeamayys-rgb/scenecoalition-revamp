@@ -8,8 +8,14 @@ type ImpactFigure = {
   format?: 'hectares';
 };
 
-const ANIMATION_DURATION = 900;
-const STAGGER_DELAY = 140;
+// Digit reels, as on nbstool.scenecoalition.org: each digit is a column of
+// 0-9 that rolls to its place. The roll itself is CSS (.count-reel in
+// globals.css), started by data-counter-sequence="running" on the grid, so the
+// server, no-JS visitors and reduced-motion visitors all get the real figure.
+const REEL_TURNS = 3; // full 0-9 turns before the digit lands
+const REEL = Array.from({ length: (REEL_TURNS + 1) * 10 }, (_, i) => i % 10).join('\n');
+const COUNTER_STAGGER = 0.08; // seconds between counters, and between digits
+const REEL_DELAY = 0.15;
 
 // One locale for the whole row. The page is lang="en", so 'id-ID' was printing
 // 9.422.953 next to an unseparated 2310 — two number formats in five figures.
@@ -18,45 +24,20 @@ function formatValue(value: number, format?: ImpactFigure['format']) {
   return format === 'hectares' ? `${n} ha` : n;
 }
 
-function AnimatedCounter({ figure, index, active }: { figure: ImpactFigure; index: number; active: boolean }) {
-  // null until the animation takes over, so the server renders the real figure.
-  // Seeding 0 meant no-JS visitors read "0 projects supported" permanently.
-  const [value, setValue] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!active) return;
-
-    // Under reduced motion there is nothing to do: value stays null and the
-    // span below renders the real figure.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let frame = 0;
-    let startTime = 0;
-    const timeout = window.setTimeout(() => {
-      const tick = (time: number) => {
-        if (!startTime) startTime = time;
-        const progress = Math.min((time - startTime) / ANIMATION_DURATION, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setValue(figure.target * eased);
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, index * STAGGER_DELAY);
-
-    return () => {
-      window.clearTimeout(timeout);
-      cancelAnimationFrame(frame);
-    };
-  }, [active, figure.target, index]);
-
+function AnimatedCounter({ figure, index }: { figure: ImpactFigure; index: number }) {
   const finalValue = formatValue(figure.target, figure.format);
+  let digitIndex = 0;
   return <div>
-    {/* The hidden copy of the final figure fixes the box width, so the
-        max-content column never resizes while the digits count up. */}
-    <span className="count-stack">
-      <span className="sr-only">{finalValue}</span>
-      <span aria-hidden="true">{finalValue}</span>
-      <span aria-hidden="true">{value === null ? finalValue : formatValue(value, figure.format)}</span>
+    <span className="sr-only">{finalValue}</span>
+    <span className="count-reels" aria-hidden="true">
+      {[...finalValue].map((char, i) => {
+        if (char < '0' || char > '9') return <span key={i}>{char}</span>;
+        const landing = ((REEL_TURNS * 10 + Number(char)) / ((REEL_TURNS + 1) * 10)) * 100;
+        const delay = REEL_DELAY + (index + digitIndex++) * COUNTER_STAGGER;
+        return <span key={i} className="count-reel">
+          <span style={{ transform: `translateY(-${landing}%)`, animationDelay: `${delay}s` }}>{REEL}</span>
+        </span>;
+      })}
     </span>
     <p>{figure.label}</p>
   </div>;
@@ -81,6 +62,6 @@ export default function ImpactCounters({ figures }: { figures: readonly ImpactFi
   }, []);
 
   return <div className="counter-grid" ref={gridRef} data-counter-sequence={active ? 'running' : 'waiting'}>
-    {figures.map((figure, index) => <AnimatedCounter key={figure.label} figure={figure} index={index} active={active} />)}
+    {figures.map((figure, index) => <AnimatedCounter key={figure.label} figure={figure} index={index} />)}
   </div>;
 }
