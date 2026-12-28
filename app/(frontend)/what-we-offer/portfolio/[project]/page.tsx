@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
       intro={p.intro}
       image={p.hero.src}
       alt={p.hero.alt}
-      credit={p.credit}
+      credit={p.hero.credit ?? p.credit}
       action={<div className="flex flex-wrap gap-3"><Link className="button button-spring whitespace-nowrap" href="/what-we-offer/portfolio#projects">All projects</Link><Link className="button button-light whitespace-nowrap" href="/contact">Get in touch</Link></div>}
     />
 
@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
 
     <figure className="relative m-0 aspect-[16/7] min-h-[320px] w-full overflow-hidden bg-forest">
       <Image src={p.wide.src} alt={p.wide.alt} fill sizes="100vw" className="object-cover" />
-      <figcaption className="absolute bottom-4 right-[var(--pad-x)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{p.credit}</figcaption>
+      <figcaption className="absolute bottom-4 right-[var(--pad-x)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{p.wide.credit ?? p.credit}</figcaption>
     </figure>
 
     <section className="section" aria-labelledby="benefits-title">
@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: Props) {
     <section className="grid lg:grid-cols-2" aria-label={`${place} in photographs`}>
       {p.pair.map(photo => <figure key={photo.src} className="relative m-0 aspect-[3/2] min-w-0 overflow-hidden bg-forest">
         <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
-        <figcaption className="absolute bottom-4 left-[var(--gutter)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{p.credit}</figcaption>
+        <figcaption className="absolute bottom-4 left-[var(--gutter)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{photo.credit ?? p.credit}</figcaption>
       </figure>)}
     </section>
 
@@ -102,6 +102,6 @@ export default async function ProjectPage({ params }: Props) {
       <ProjectCards items={projects.filter(x => x !== p)} sizes="(max-width: 899px) 100vw, 33vw" />
     </section>
 
-    <ClosingCta id="project-cta" title="Want to talk about this project?" image={p.hero.src} credit={p.credit}><Link className="button button-light shrink-0 self-start whitespace-nowrap md:self-end" href="/contact">Get in touch</Link></ClosingCta>
+    <ClosingCta id="project-cta" title="Want to talk about this project?" image={p.hero.src} credit={p.hero.credit ?? p.credit}><Link className="button button-light shrink-0 self-start whitespace-nowrap md:self-end" href="/contact">Get in touch</Link></ClosingCta>
   </main></Shell>;
 }

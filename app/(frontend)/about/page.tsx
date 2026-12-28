@@ -12,12 +12,11 @@ import './about.css';
 export const metadata: Metadata = { title:'About SCeNe Coalition', description:'Why nine conservation NGOs formed SCeNe Coalition to help frontline organisations build credible nature-based solutions.' };
 
 // Supporters as listed on scenecoalition.org/about/scene ("With support from" and "Strategic advisor"), in that order.
-// TODO(content): no logo file for Quant Edge Advancement Initiative yet, so it is set in type. Add the official logo as /images/funders/quant-edge.png.
-const funders: { name: string; logo?: string }[] = [
+const funders: { name: string; logo: string }[] = [
   { name: 'Google.org', logo: '/images/funders/google.png' },
   { name: 'UBS Optimus Foundation', logo: '/images/funders/ubs.png' },
   { name: 'The Silent Foundation', logo: '/images/funders/tsf-1.png' },
-  { name: 'Quant Edge Advancement Initiative' },
+  { name: 'Quantedge Advancement Initiative', logo: '/images/funders/qai.png' },
   { name: 'United Kingdom Mission to ASEAN', logo: '/images/funders/uk-mission-to-asean.png' },
   { name: 'UK International Development', logo: '/images/funders/ukid.png' },
 ];
@@ -86,9 +85,7 @@ export default function About(){return <Shell><main>
         <h3 className="mb-4 mt-0 font-sans text-base font-semibold">With support from</h3>
         <ul className={logoGrid}>
           {funders.map(f => <li key={f.name} className={`h-28 ${logoCell}`}>
-            {f.logo
-              ? <Image src={f.logo} alt={f.name} fill sizes="(max-width: 640px) 50vw, 240px" className="object-contain p-6" />
-              : <span className="flex h-full items-center justify-center p-4 text-center text-sm font-semibold">{f.name}</span>}
+            <Image src={f.logo} alt={f.name} fill sizes="(max-width: 640px) 50vw, 240px" className="object-contain p-6" />
           </li>)}
         </ul>
       </div>
