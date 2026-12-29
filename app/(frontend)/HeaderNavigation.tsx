@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
 import { Download } from 'lucide-react';
 import { products } from '@/lib/products';
 import { hubIcons } from './hub-icons';
@@ -15,19 +14,10 @@ type Offer = {
   outcome: string;
 };
 
-// Menu icons keyed by offer slug. Inline SVG so the nav carries no icon dependency.
-const offerIcons: Record<string, ReactNode> = {
-  tool: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z" /><path d="M9 3v15" /><path d="M15 6v15" /></svg>,
-  criteria: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>,
-  incubator: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21v-8" /><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z" /><path d="M12 13c0-3.9 3.1-7 7-7 0 3.9-3.1 7-7 7Z" /></svg>,
-  portfolio: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>,
-};
-
-
 // "Other Product" switcher beside the SCeNe mark, same pattern as the NbS Tool's nav.sitenav. The products are listed in lib/products.ts.
 const caret = <svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 
-export default function HeaderNavigation({ offers, hub }: { offers: readonly Offer[]; hub: readonly Offer[] }) {
+export default function HeaderNavigation({ hub }: { hub: readonly Offer[] }) {
   const switchRef = useRef<HTMLDetailsElement>(null);
   const hubMenuRef = useRef<HTMLDetailsElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
@@ -173,8 +163,6 @@ export default function HeaderNavigation({ offers, hub }: { offers: readonly Off
           <span className="mobile-menu-label">Knowledge hub</span>
           <Link href="/knowledge-hub" onClick={closeMobileMenu}><span className="mobile-offer-icon" aria-hidden="true">{hubIcons.all}</span>Everything in the hub</Link>
           {hub.map((c) => <Link key={c.slug} href={`/knowledge-hub/${c.slug}`} onClick={closeMobileMenu}><span className="mobile-offer-icon" aria-hidden="true">{hubIcons[c.slug]}</span>{c.name}</Link>)}
-          <span className="mobile-menu-label">What we offer</span>
-          {offers.map((offer) => <Link key={offer.slug} href={`/what-we-offer/${offer.slug}`} onClick={closeMobileMenu}><span className="mobile-offer-icon" aria-hidden="true">{offerIcons[offer.slug]}</span>{offer.name}</Link>)}
           </>}
           {action
             // No hover on touch, so the tooltip text is a visible line under the button.
