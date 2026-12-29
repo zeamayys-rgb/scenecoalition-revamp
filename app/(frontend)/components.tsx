@@ -23,7 +23,7 @@ export const hubCategories = [
 
 export function Header() {
   return <header className="site-header">
-    <HeaderNavigation offers={offers} hub={hubCategories} />
+    <HeaderNavigation hub={hubCategories} />
   </header>;
 }
 
