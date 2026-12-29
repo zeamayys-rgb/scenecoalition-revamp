@@ -7,13 +7,15 @@ import Link from 'next/link';
 // Content source: the "Website Overview" folder from the SCeNe team (one Project Overview document and one image
 // folder per project, Dec 2026). The wording is the coalition's and each frontline organisation's own: do not add
 // facts or figures. Spelling follows the site (organisation); statements in `voice` are quoted exactly as written.
-// Photo credits are the ones named on each image folder.
+// Photo credits are the ones named on each image folder; a photo's own `credit` overrides its project's.
+// `hidden: true` keeps a project off the site (card, profile page and sitemap) until its team approves it: delete the line to publish.
 
-type Photo = { src: string; alt: string };
+type Photo = { src: string; alt: string; credit?: string };
 type Block = string | readonly string[]; // a paragraph, or a list
 
 export type Project = {
   slug: string;
+  hidden?: true;
   name: string; // place and country, as the project is titled
   intro: string; // one sentence under the title
   org: string;
@@ -32,7 +34,7 @@ export type Project = {
 
 const img = (name: string) => `/images/portfolio/${name}.jpg`;
 
-export const projects: readonly Project[] = [
+const allProjects: readonly Project[] = [
   {
     slug: 'teluk-pambang',
     name: 'Teluk Pambang, Indonesia',
@@ -42,7 +44,7 @@ export const projects: readonly Project[] = [
     stage: 'Feasibility assessment ongoing',
     credit: 'Photo: LPHD Teluk Pambang for WRI Indonesia/SCeNe Coalition',
     hero: { src: img('teluk-pambang-hero'), alt: 'Mangrove trees along a muddy shoreline at low tide in Teluk Pambang' },
-    wide: { src: img('teluk-pambang-river'), alt: 'Mangrove forest lining a river, with a small boat moored at the bank, in Teluk Pambang' },
+    wide: { src: img('teluk-pambang-river'), alt: 'Mangrove forest lining a river, with a small boat moored at the bank, in Teluk Pambang', credit: 'Photo: Gabrielle Malcolm for the SCeNe Coalition' },
     pair: [
       { src: img('teluk-pambang-fishing'), alt: 'A man in a wooden boat tending a fishing line on the water in Teluk Pambang' },
       { src: img('teluk-pambang-mapping'), alt: 'Community members drawing a map together around a table at a workshop in Teluk Pambang' },
@@ -81,6 +83,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'mbeliling',
+    hidden: true, // waiting for approval (Kaylee, 23 Dec 2026)
     name: 'Mbeliling, Indonesia',
     intro: 'A landscape-wide, community-governance approach to conservation in a globally important Key Biodiversity Area.',
     org: 'Burung Indonesia',
@@ -165,6 +168,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'kibongcog',
+    hidden: true, // waiting for approval (Kaylee, 23 Dec 2026)
     name: 'Kibongcog, Philippines',
     intro: 'Restoring degraded areas and strengthening the protection of critical forest habitats under Indigenous stewardship.',
     org: 'Philippine Eagle Foundation (PEF)',
@@ -199,13 +203,15 @@ export const projects: readonly Project[] = [
   },
 ];
 
+export const projects = allProjects.filter(p => !p.hidden);
+
 // Project cards: the whole card is one link, made by the heading's link. Styles in portfolio.css.
 export function ProjectCards({ items, sizes = '(max-width: 899px) 100vw, 50vw' }: { items: readonly Project[]; sizes?: string }) {
   return <ul className="project-grid">
     {items.map(p => <li key={p.slug} className="project-card">
       <figure>
         <Image src={p.hero.src} alt={p.hero.alt} fill sizes={sizes} />
-        <figcaption>{p.credit}</figcaption>
+        <figcaption>{p.hero.credit ?? p.credit}</figcaption>
       </figure>
       <h3><Link href={`/what-we-offer/portfolio/${p.slug}`}>{p.name}</Link></h3>
       <dl>

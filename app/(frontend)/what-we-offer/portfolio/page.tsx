@@ -7,15 +7,14 @@ import '../[slug]/offer.css';
 import './portfolio.css';
 import { ProjectCards, projects } from './projects';
 
-// The NbS Portfolio's main entry: the introduction and the four project cards, each leading to its profile at
+// The NbS Portfolio's main entry: the introduction and the project cards, each leading to its profile at
 // /what-we-offer/portfolio/<slug> (see projects.tsx). Copy source: "NbS Portfolio Introduction Text" in the SCeNe team's
 // "Website Overview" folder (Dec 2026). The wording is the coalition's own.
-const rainbowCredit = 'Photo: Mushaful Imam, Hutan Kita Institute/SCeNe Coalition';
-const droneCredit = 'Photo: Reinaldo Budijaya Ngolong, Burung Indonesia/SCeNe Coalition';
+const semendoCredit = 'Photo: Mushaful Imam, Hutan Kita Institute/SCeNe Coalition';
 
 export const metadata: Metadata = {
   title: 'NbS Portfolio | SCeNe Coalition',
-  description: 'High-integrity, community-led nature-based solutions projects developed with support from the SCeNe Coalition: Teluk Pambang, Mbeliling and Semendo in Indonesia, and Kibongcog in the Philippines.',
+  description: 'High-integrity, community-led nature-based solutions projects supported by the SCeNe Coalition: Teluk Pambang and Semendo in Indonesia.',
 };
 
 const support = ['Literature reviews', 'Carbon standards benchmarking', 'Gap analyses', 'Field visits', 'Participatory mapping', 'Early biodiversity and community baseline data collection', 'Land cover validation', 'Targeted training for frontline partners'];
@@ -27,10 +26,10 @@ export default function PortfolioPage() {
   return <Shell><main>
     <PageHero
       title="Frontline-led projects for climate, nature and people."
-      intro="High-integrity, community-led nature-based solutions projects, developed with support from the SCeNe Coalition."
+      intro="High-integrity, community-led nature-based solutions projects, supported by the SCeNe Coalition."
       image="/images/portfolio/semendo-rainbow.jpg"
       alt="A rainbow over forested hills in Semendo, Indonesia"
-      credit={rainbowCredit}
+      credit={semendoCredit}
       action={<div className="flex flex-wrap gap-3"><Link className="button button-spring whitespace-nowrap" href="#projects">See the projects</Link><Link className="button button-light whitespace-nowrap" href="/contact">Get in touch</Link></div>}
     />
 
@@ -38,13 +37,13 @@ export default function PortfolioPage() {
       <h2 id="portfolio-intro" className="min-w-0 [overflow-wrap:break-word]">The SCeNe NbS Portfolio.</h2>
       <div className={prose}>
         <p>Across Southeast Asia, frontline organisations are protecting and restoring some of the region’s most important landscapes, working hand in hand with communities, Indigenous Peoples, local institutions and government partners to deliver nature-based solutions where they matter most.</p>
-        <p>The SCeNe Coalition’s second workstream, the NbS Portfolio, brings these efforts into view. It showcases high-integrity, community-led NbS projects being developed with support from the SCeNe Coalition, demonstrating how local leadership, strong technical foundations and long-term partnership can move promising project ideas towards feasibility, investment readiness and scale.</p>
-        <p>The first four projects featured here have received support through SCeNe’s NbS Incubator, a core pillar of the Coalition that connects frontline organisations to the technical guidance, capacity support and financing pathways they need to strengthen and scale their work.</p>
+        <p>The NbS Portfolio brings these efforts into view by showcasing high-integrity, community-led NbS projects supported by the SCeNe Coalition, demonstrating how local leadership, strong technical foundations and long-term partnership can move promising project ideas towards scale.</p>
+        <p>The first projects featured here have received support through SCeNe’s NbS Incubator, a core pillar of the Coalition that connects frontline organisations to the technical guidance, capacity support and financing pathways they need to strengthen and scale their work.</p>
       </div>
     </section>
 
     <section id="projects" className="section focus-ink bg-surface-2" aria-labelledby="projects-title">
-      <div className="section-heading"><h2 id="projects-title">The first featured projects.</h2><p>The first SCeNe NbS Portfolio features four Incubator-supported pilot projects.</p></div>
+      <div className="section-heading"><h2 id="projects-title">The first featured projects.</h2><p>The first SCeNe NbS Portfolio features Incubator-supported pilot projects.</p></div>
       <ProjectCards items={projects} />
       <div className={`${prose} mt-[var(--heading-gap)]`}>
         <p>Together, these projects show the diversity of Southeast Asia’s NbS opportunity, from mangrove and peatland restoration, to community forestry, forest protection, agroforestry and Indigenous-led conservation.</p>
@@ -62,8 +61,8 @@ export default function PortfolioPage() {
     </section>
 
     <figure className="relative m-0 aspect-[16/7] min-h-[320px] w-full overflow-hidden bg-forest">
-      <Image src="/images/portfolio/mbeliling-hills.jpg" alt="Aerial view of forested hills with a village along a road in the Mbeliling landscape, Indonesia" fill sizes="100vw" className="object-cover" />
-      <figcaption className="absolute bottom-4 right-[var(--pad-x)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{droneCredit}</figcaption>
+      <Image src="/images/portfolio/semendo-terraces.jpg" alt="Rice terraces below forested hills in Semendo, Indonesia" fill sizes="100vw" className="object-cover" />
+      <figcaption className="absolute bottom-4 right-[var(--pad-x)] m-0 rounded-control bg-forest px-2 py-1 text-xs text-on-dark">{semendoCredit}</figcaption>
     </figure>
 
     <section className="section focus-ink" aria-labelledby="portfolio-resources">
@@ -93,7 +92,7 @@ export default function PortfolioPage() {
         <Link className="text-link" href="/what-we-offer/incubator">About the NbS Incubator</Link>
       </div>
       <div className="min-w-0">
-        <p className="m-0 text-sm text-muted-foreground">For the first four portfolio projects, Incubator support has included:</p>
+        <p className="m-0 text-sm text-muted-foreground">For the first portfolio projects, Incubator support has included:</p>
         <ul className="m-0 mt-4 list-none border-t border-line p-0">
           {support.map(item => <li key={item} className="border-b border-line px-1 py-5 font-semibold">{item}</li>)}
         </ul>
@@ -110,6 +109,6 @@ export default function PortfolioPage() {
       </div>
     </section>
 
-    <ClosingCta id="portfolio-cta" title="Would you like to get in touch?" image="/images/portfolio/semendo-rainbow.jpg" credit={rainbowCredit}><Link className="button button-light shrink-0 self-start whitespace-nowrap md:self-end" href="/contact">Get in touch</Link></ClosingCta>
+    <ClosingCta id="portfolio-cta" title="Would you like to get in touch?" image="/images/portfolio/semendo-rainbow.jpg" credit={semendoCredit}><Link className="button button-light shrink-0 self-start whitespace-nowrap md:self-end" href="/contact">Get in touch</Link></ClosingCta>
   </main></Shell>;
 }
